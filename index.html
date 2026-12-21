@@ -588,7 +588,7 @@
     ].join('\n');
 
     function initGL() {
-      gl = stage.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: false });
+      gl = stage.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: true });
       if (!gl) return false;
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
       prog = gl.createProgram();
@@ -623,9 +623,11 @@
     }
 
     function upload(unit, tex, src) {
-      gl.activeTexture(gl.TEXTURE0 + unit);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+      try {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      } catch (e) {}
     }
 
     function render(srcA, kA, srcB, kB, mix) {
@@ -710,7 +712,7 @@
       const clampedT = clamp(t, 0, Math.max(0.01, clip.dur - 0.04));
       clip.target = clampedT;
 
-      if (!clip.ready || clip.v.readyState < 2) {
+      if (!clip.ready || clip.v.readyState < 2 || !clip.v.videoWidth) {
         if (poster && clip === clip1) {
           if (shown !== 'poster' || needDraw) {
             render(poster, 'poster', poster, 'poster', 0);
@@ -1039,7 +1041,7 @@
 
     /* WebGL chroma-blue keyer */
     let gl = null, prog, tex, uR, haveTex = false, texFrame = -1, texSize = '';
-    try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) {}
+    try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: true }); } catch (e) {}
     if (gl) {
       const vs = 'attribute vec2 p;uniform vec4 r;varying vec2 v;void main(){v=p;vec2 q=r.xy+p*r.zw;gl_Position=vec4(q.x*2.0-1.0,1.0-q.y*2.0,0.0,1.0);}';
       const fs = 'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){vec4 c=texture2D(t,v);float m=max(c.r,c.g);float d=c.b-m;float a=1.0-smoothstep(0.12,0.34,d);vec3 col=vec3(c.r,c.g,min(c.b,m*0.97+0.02));gl_FragColor=vec4(col*a,a);}';
