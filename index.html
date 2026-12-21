@@ -911,8 +911,9 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
     setTimeout(go, 400);
     scrollReveals();
-    // Preload Rubelle-1 first (1.6 MB) into RAM, then Rubelle-2 (3.0 MB) immediately after
-    clip1.start().then(() => clip2.start());
+    // Preload all 3 ultra-light MP4s (~1.8 MB total) in parallel into RAM
+    clip1.start();
+    clip2.start();
     requestAnimationFrame(frame);
   })();
 
@@ -1175,6 +1176,8 @@
     if (window.ResizeObserver) new ResizeObserver(() => { if (document.documentElement.clientWidth !== W) layout(); }).observe(document.documentElement);
     layout();
     apply(fOf(cur));
+    // Start preloading orchard.mp4 (623 KB) right after initial paint so it's ready in RAM before scrolling
+    setTimeout(startVideo, 600);
     requestAnimationFrame(tick);
   })();
 
