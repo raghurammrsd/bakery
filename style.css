@@ -974,8 +974,7 @@ body.light-rail .rail-track { background: rgba(42, 14, 12, 0.55); }
 }
 
 .oc-wrap.oc-m .oc-rail {
-  left: 10px;
-  gap: 9px;
+  display: none;
 }
 
 .oc-wrap.oc-m .oc-rail i {
