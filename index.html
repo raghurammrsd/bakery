@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500;1,6..96,600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="fetch" href="assets/rubelle-1.mp4" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -911,9 +912,9 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
     setTimeout(go, 400);
     scrollReveals();
-    // Preload all 3 ultra-light MP4s (~1.8 MB total) in parallel into RAM
+    // Give Rubelle-1 (394 KB) priority head-start so Section 1 & 2 load first, then warm Rubelle-2
     clip1.start();
-    clip2.start();
+    setTimeout(() => clip2.start(), 350);
     requestAnimationFrame(frame);
   })();
 
@@ -1176,8 +1177,8 @@
     if (window.ResizeObserver) new ResizeObserver(() => { if (document.documentElement.clientWidth !== W) layout(); }).observe(document.documentElement);
     layout();
     apply(fOf(cur));
-    // Start preloading orchard.mp4 (623 KB) right after initial paint so it's ready in RAM before scrolling
-    setTimeout(startVideo, 600);
+    // Start preloading orchard.mp4 (623 KB) after Rubelle-1 has priority bandwidth
+    setTimeout(startVideo, 900);
     requestAnimationFrame(tick);
   })();
 
