@@ -1027,8 +1027,8 @@ body.light-rail .rail-track { background: rgba(42, 14, 12, 0.55); }
   left: 0;
   width: 100%;
   text-align: center;
-  top: calc(100vh * 100 / 844);
-  font-size: calc(50 * var(--oc-s));
+  top: calc(100vh * 118 / 844);
+  font-size: clamp(2.3rem, 11vw, 3.4rem);
 }
 
 .oc-wrap.oc-m .oc-s4 .oc-prices {
@@ -1040,18 +1040,21 @@ body.light-rail .rail-track { background: rgba(42, 14, 12, 0.55); }
 }
 
 .oc-wrap.oc-m .oc-badge {
-  left: calc(50% - 142 * var(--oc-s));
-  top: calc(100vh * 100 / 844 + 224 * var(--oc-s));
-  width: calc(96 * var(--oc-s));
-  height: calc(96 * var(--oc-s));
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100vh * 118 / 844 + 126 * var(--oc-s));
+  width: 96px;
+  height: 90px;
 }
 
 .oc-wrap.oc-m .oc-cta {
-  left: calc(50% - 30 * var(--oc-s));
-  top: calc(100vh * 100 / 844 + 248 * var(--oc-s));
-  height: calc(46 * var(--oc-s));
-  font-size: calc(14 * var(--oc-s));
-  padding: 0 calc(18 * var(--oc-s));
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100vh * 118 / 844 + 226 * var(--oc-s));
+  height: 44px;
+  font-size: 0.82rem;
+  padding: 0 22px;
+  white-space: nowrap;
 }
 
 /* ============================================================
@@ -1812,10 +1815,10 @@ html.pt .side-ind {
 }
 
 html.pt .hero-copy {
-  left: 24px;
-  right: 24px;
+  left: 20px;
+  right: 20px;
   width: auto;
-  top: 96px;
+  top: 112px;
   transform: none;
 }
 
@@ -1824,40 +1827,40 @@ html.pt .rb-label {
 }
 
 html.pt .h1-rb {
-  font-size: clamp(54px, 15.5vw, 108px);
+  font-size: clamp(50px, 14.5vw, 102px);
   margin-top: 8px;
 }
 
 html.pt .rb-copy {
-  font-size: clamp(14px, 3.8vw, 18px);
-  margin-top: 12px;
+  font-size: clamp(14px, 3.7vw, 17px);
+  margin-top: 10px;
   text-shadow: 0 1px 6px rgba(30, 4, 8, 0.85);
 }
 
 html.pt .mini-berry {
   left: auto;
-  right: 24px;
-  top: 80px;
-  width: 56px;
+  right: 20px;
+  top: 108px;
+  width: 52px;
   filter: blur(3px);
 }
 
 html.pt .band-copy {
-  left: 24px;
-  right: 24px;
-  top: calc(var(--H) * 0.05);
-  font-size: clamp(28px, 8vw, 50px);
+  left: 20px;
+  right: 20px;
+  top: calc(var(--H) * 0.06);
+  font-size: clamp(26px, 7.6vw, 48px);
 }
 
 html.pt .cream-copy {
-  left: 24px;
-  right: 24px;
+  left: 20px;
+  right: 20px;
   width: auto;
-  top: calc(var(--H) * 0.12);
+  top: calc(var(--H) * 0.14);
 }
 
 html.pt .cream-copy .h2-rb {
-  font-size: clamp(58px, 16.5vw, 110px);
+  font-size: clamp(52px, 15.5vw, 104px);
 }
 
 html.pt .cream-word {
@@ -1865,32 +1868,32 @@ html.pt .cream-word {
 }
 
 html.pt .t3 {
-  left: 24px;
-  right: 24px;
-  top: 96px;
+  left: 20px;
+  right: 20px;
+  top: 112px;
   bottom: auto;
 }
 
 html.pt .t3 .h3-rb {
-  font-size: clamp(46px, 13vw, 92px);
+  font-size: clamp(44px, 12.5vw, 88px);
 }
 
 html.pt .rb-cta {
-  left: 24px;
-  right: 24px;
-  top: 96px;
+  left: 20px;
+  right: 20px;
+  top: 112px;
 }
 
 html.pt .rb-cta .h2-rb {
-  font-size: clamp(46px, 13vw, 92px);
+  font-size: clamp(44px, 12.5vw, 88px);
   white-space: normal;
 }
 
 html.pt .cta-berry {
   left: auto;
-  right: 20px;
-  top: 190px;
-  width: 82px;
+  right: 18px;
+  top: 215px;
+  width: 76px;
 }
 
 @media (max-width: 960px) {
@@ -1913,28 +1916,94 @@ html.pt .cta-berry {
 }
 
 @media (max-width: 720px) {
+  .section-inner {
+    width: min(1240px, 100% - 28px);
+  }
+
   .rr-nav {
     height: auto;
     flex-wrap: wrap;
-    padding: 10px 16px;
+    padding: 10px 14px;
     gap: 8px;
+  }
+
+  .rr-brand .logo-rr {
+    font-size: 1.35rem;
+  }
+
+  .rr-brand .logo-bakery {
+    font-size: 1.18rem;
+  }
+
+  .rr-mobile-menu {
+    top: 98px;
+    left: 12px;
+    right: 12px;
+    min-width: 0;
   }
 
   .header-offer {
     order: 3;
     flex: 0 0 100%;
-    font-size: 0.8rem;
-    padding: 5px 12px;
+    font-size: 0.76rem;
+    padding: 4px 10px;
   }
 
   .offer-badge {
-    font-size: 0.7rem;
+    font-size: 0.66rem;
+    padding: 2px 8px;
   }
 
   .rr-order-btn {
-    height: 36px;
+    height: 34px;
     padding: 0 14px;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
+  }
+
+  .wa-fab {
+    width: 48px;
+    height: 48px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .pill-rb {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 0.88rem;
+  }
+
+  /* 3D Cylinder Gallery Mobile */
+  #gallery.rr-section {
+    padding: 54px 0 60px;
+  }
+
+  .cyl-stage {
+    height: clamp(270px, 44vh, 360px);
+  }
+
+  .cyl-nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
+  }
+
+  .cyl-nav-btn.prev { left: 2px; }
+  .cyl-nav-btn.next { right: 2px; }
+
+  .cyl-meta {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding-top: 14px;
+  }
+
+  .cyl-caption {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+    font-size: 0.84rem;
   }
 
   .category-grid,
@@ -1953,16 +2022,77 @@ html.pt .cta-berry {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .bulk-img {
+    height: 240px;
+  }
+
+  .bulk-quote {
+    position: static;
+    border-radius: 0 0 22px 22px;
+    padding: 18px;
+  }
+
   .orchard-section {
-    padding: 72px 0;
+    padding: 64px 0;
   }
 
   .orchard-video-card video {
-    height: 320px;
+    height: 280px;
+  }
+
+  .orchard-video-badge {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 14px;
+  }
+
+  .orchard-video-badge h3 {
+    font-size: 1.1rem;
+  }
+
+  .orchard-video-badge p {
+    font-size: 0.8rem;
+  }
+
+  .orchard-actions {
+    gap: 16px;
+    justify-content: flex-start;
+  }
+
+  .orchard-badge {
+    width: 96px;
+    height: 88px;
+  }
+
+  .orchard-cta {
+    height: 48px;
+    padding: 0 24px;
+    font-size: 0.84rem;
   }
 
   .rr-section {
-    padding: 64px 0;
+    padding: 54px 0;
+  }
+
+  .rr-footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .rr-footer-inner > div:last-child {
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .special-card {
+    grid-template-columns: 1fr;
+  }
+
+  .special-card img {
+    height: 170px;
   }
 }
 
