@@ -107,9 +107,9 @@ button {
   justify-content: space-between;
   gap: 20px;
   color: var(--textL);
-  background: rgba(24, 6, 7, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(24, 6, 7, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(248, 238, 230, 0.1);
   transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease;
 }

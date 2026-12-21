@@ -622,24 +622,35 @@
       return true;
     }
 
+    let texASize = '', texBSize = '';
     function upload(unit, tex, src) {
       try {
         gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        const sz = (src.videoWidth || src.naturalWidth || src.width) + 'x' + (src.videoHeight || src.naturalHeight || src.height);
+        if (unit === 0 && texASize === sz) {
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        } else if (unit === 1 && texBSize === sz) {
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        } else {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+          if (unit === 0) texASize = sz; else texBSize = sz;
+        }
       } catch (e) {}
     }
 
     function render(srcA, kA, srcB, kB, mix) {
       if (!gl) return;
       if (kA !== keyA) {
-        if (kA === keyB) {
+        if (mix > 0 && kA === keyB) {
           [texA, texB] = [texB, texA]; [keyA, keyB] = [keyB, keyA];
+          [texASize, texBSize] = [texBSize, texASize];
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA);
           gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB);
         } else { upload(0, texA, srcA); keyA = kA; }
       }
-      if (kB !== keyB) { upload(1, texB, srcB); keyB = kB; }
+      // Skip duplicate second 1080p GPU upload when mix is 0 (live video mode)
+      if (mix > 0 && kB !== keyB) { upload(1, texB, srcB); keyB = kB; }
       gl.viewport(0, 0, stage.width, stage.height);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(uMix, mix);
@@ -744,10 +755,10 @@
       ch = cw * 9 / 16;
       stage.style.width = cw + 'px';
       stage.style.height = ch + 'px';
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       const bw = Math.round(Math.min(cw * dpr, 1920)), bh = Math.round(bw * 9 / 16);
       if (stage.width !== bw || stage.height !== bh) {
-        stage.width = bw; stage.height = bh; keyA = keyB = null; needDraw = true;
+        stage.width = bw; stage.height = bh; keyA = keyB = null; texASize = texBSize = ''; needDraw = true;
       }
     }
 
