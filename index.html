@@ -534,7 +534,8 @@
 
     /* ---------- Scroll Choreography (units: viewport heights of scroll) ---------- */
     const CREAM_TOP = 1.58, CAKE_TOP = 2.77, PIN_LEN = 1.15, P_MAX = 1.17;
-    const V1_MAP = [[0, 0], [.12, 1.0], [.33, 1.85], [.98, 2.4], [1.25, 3.0], [1.6, 3.62], [1.735, 3.75], [2.77, 6.12]];
+    // Finish V1 at s = 2.52 so it holds its completed frame before V2 starts at s = 2.77
+    const V1_MAP = [[0, 0], [.12, 1.0], [.33, 1.85], [.92, 2.4], [1.18, 3.0], [1.5, 3.62], [1.65, 3.75], [2.52, 6.12], [2.77, 6.12]];
     const V2_MAP = [[0, 0], [.32, .8], [.80, 2.6], [1, 4.2]];
     const mapLin = (m, x) => {
       if (x <= m[0][0]) return m[0][1];
@@ -952,7 +953,7 @@
     'use strict';
     const VIDEO = 'assets/orchard.mp4';
     const POSTER = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261218_120109_18f5a787-4b33-4912-82c6-a4c0150fa056.png&w=1600&q=85';
-    const FPS = 25, NF = 178, F0 = 20, F1 = 224, PXF = 16, VMAX = 120;
+    const FPS = 25, NF = 178, F0 = 20, F1 = 224, PXF = 28, VMAX = 120;
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const P = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,10,15,25,35,50,65,85,105,125,150,175,205,235,265,300,335,370,400,430,460,490,515,540,565,585,605,620,635,650,665,675,685,695,705,715,730,745,765,790,815];
@@ -1025,7 +1026,7 @@
     let W = 0, H = 0, mobile = false, u = 1, vu = 1;
     function layout() {
       H = innerHeight;
-      wrap.style.height = (H + UNITS * PXF * H / 900 + H * 1.25) + 'px';
+      wrap.style.height = (H + UNITS * PXF * H / 900 + H * 1.0) + 'px';
       W = document.documentElement.clientWidth;
       mobile = !(W >= 820 && W / H >= 1.0);
       wrap.classList.toggle('oc-m', mobile);
