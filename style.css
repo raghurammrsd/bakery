@@ -1,4782 +1,1439 @@
 /* ============================================================
-   PREMIUM 3D BAKERY STYLES - LUXURY EDITION
+   RR BAKERY — COMBINED RUBELLE + ORCHARD CAKE DESIGN
+   Palette:
+     Rubelle: #1e0708 (night) · #631112 (ruby) · #F7E5D9 (cream) · #8A2520 (fruit) · #D28A6A (accent)
+     Orchard: #FBE3CC (apricot) · #48213B (plum-ink) · #E8913A (orange) · #5A2C4A (plum)
    ============================================================ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --brown:   #2a1600;
-  --gold:    #d49a37;
-  --gold-light: #fbe6c2;
-  --cream:   #faf4eb;
-  --warm:    #fdfbf7;
-  --accent:  #f5b041;
-  --wa:      #25d366;
-  --text:    #3e2723;
-  --muted:   #8d6e63;
-  --card-bg: rgba(255, 255, 255, 0.6);
-  --shadow-sm: 0 4px 16px rgba(42, 22, 0, 0.06);
-  --shadow:  0 12px 40px rgba(42, 22, 0, 0.08);
-  --shadow-lg: 0 24px 60px rgba(42, 22, 0, 0.12);
-  --radius:  24px;
-  --radius-sm: 16px;
+  /* Rubelle tokens */
+  --night: #1e0708;
+  --stage: #631112;
+  --cream: #F7E5D9;
+  --fruit: #8A2520;
+  --accent: #D28A6A;
+  --textL: #F8EEE6;
+  --textD: #2A0E0C;
+  --creamHead: #4A1210;
+
+  /* Orchard / Wildroot tokens */
+  --apricot: #FBE3CC;
+  --plum-ink: #48213B;
+  --orange: #E8913A;
+  --plum: #5A2C4A;
+
+  --H: 100vh;
+  --u: min(calc(100vw / 1440), calc(var(--H) / 635));
 }
 
-html { scroll-behavior: smooth; overflow-x: hidden; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--night);
+  overflow-x: hidden;
+}
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: var(--cream);
-  color: var(--text);
-  overflow-x: hidden;
+  background: var(--night);
+  color: var(--textL);
+  font-family: "Inter", "Outfit", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* Premium noise texture overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
+img {
+  max-width: 100%;
+  display: block;
 }
 
-/* 3-D canvas background */
-#bg-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.6;
-  mix-blend-mode: multiply;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Moving Mesh Gradient Backgrounds for Sections */
-.mesh-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: 
-    radial-gradient(circle at 15% 50%, rgba(212, 154, 55, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 85% 30%, rgba(251, 230, 194, 0.15) 0%, transparent 50%);
-  filter: blur(60px);
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
-/* ============================================================
-   TYPOGRAPHY
-   ============================================================ */
-h1,h2,h3 { font-family: 'Playfair Display', serif; line-height: 1.15; letter-spacing: -0.02em; }
-
-.gold        { color: var(--gold); }
-.stroke-text {
-  -webkit-text-stroke: 1.5px var(--gold);
-  color: transparent;
-  text-shadow: 2px 2px 10px rgba(212, 154, 55, 0.2);
+.serif-rb {
+  font-family: "Bodoni Moda", "Didot", Georgia, serif;
+  font-weight: 500;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
 }
 
-.section-label {
-  display: inline-block;
-  background: linear-gradient(135deg, #e8c37d, #d49a37);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
+.serif-or {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
 }
 
-.section-title {
-  font-size: clamp(2rem, 7vw, 3.5rem);
-  color: var(--brown);
-  margin-bottom: 16px;
-  position: relative;
-}
-
-.section-sub {
-  font-size: 1.05rem;
-  color: var(--muted);
-  max-width: 600px;
-  line-height: 1.7;
-  margin: 0 auto 40px;
+.serif-or em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--orange);
+  letter-spacing: -0.025em;
 }
 
 .section-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 1200px;
+  width: min(1240px, 100% - 48px);
   margin: 0 auto;
-  padding: 80px 24px;
-  text-align: center;
 }
 
 /* ============================================================
-   BUTTONS (Premium 3D feel)
+   FIXED NAVBAR (RR Bakery Brand + Locations Marquee + Order)
    ============================================================ */
-.btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: linear-gradient(135deg, #25d366, #128C7E);
-  color: #fff;
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 14px 28px;
-  border-radius: 50px;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.2);
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(37,211,102,.3), inset 0 2px 4px rgba(255,255,255,0.3);
-  transition: all .3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  white-space: nowrap;
-}
-.btn-whatsapp:hover { 
-  transform: translateY(-3px) scale(1.02); 
-  box-shadow: 0 12px 32px rgba(37,211,102,.4), inset 0 2px 4px rgba(255,255,255,0.4); 
-}
-.btn-whatsapp.small { font-size: .85rem; padding: 10px 20px; }
-.btn-whatsapp.large { font-size: 1.1rem; padding: 18px 36px; }
-.btn-whatsapp.full-btn { width: 100%; justify-content: center; margin-top: 16px; }
-
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255,255,255,0.5);
-  backdrop-filter: blur(10px);
-  color: var(--brown);
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 14px 28px;
-  border-radius: 50px;
-  border: 1px solid rgba(42, 22, 0, 0.15);
-  text-decoration: none;
-  cursor: pointer;
-  transition: all .3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  white-space: nowrap;
-  box-shadow: var(--shadow-sm);
-}
-.btn-outline:hover { 
-  background: var(--brown); 
-  color: #fff; 
-  border-color: var(--brown);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
-}
-.btn-outline.large { font-size: 1.1rem; padding: 18px 36px; }
-
-.wa-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: #fff;
-  animation: pulse 1.5s infinite;
-  flex-shrink: 0;
-  box-shadow: 0 0 8px rgba(255,255,255,0.8);
-}
-@keyframes pulse {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: .5; transform: scale(.8); }
-}
-
-/* ============================================================
-   NAVBAR
-   ============================================================ */
-#navbar {
+.rr-nav {
   position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  background: rgba(250, 244, 235, 0.7);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  transition: all .4s ease;
-}
-#navbar.scrolled { 
-  box-shadow: 0 10px 30px rgba(42, 22, 0, 0.05); 
-  background: rgba(250, 244, 235, 0.9);
-}
-
-.nav-inner {
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 70px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
-  gap: 16px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px 24px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--brown);
-  flex-shrink: 0;
-}
-.logo em { color: var(--gold); font-style: italic; font-weight: 600; }
-.logo-icon { font-size: 1.6rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
-
-.nav-links {
-  display: none; 
-  list-style: none;
-  gap: 32px;
-  flex: 1;
-  justify-content: center;
-}
-.nav-links a {
-  text-decoration: none;
-  color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 500;
-  position: relative;
-  transition: color .3s;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px; left: 0; right: 0;
-  height: 2px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform .3s ease;
-}
-.nav-links a:hover { color: var(--gold); }
-.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
-
-.nav-wa { display: none; }
-
-.hamburger {
-  margin-left: auto;
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 4px;
-}
-.hamburger span {
-  width: 28px; height: 2px;
-  background: var(--brown);
-  border-radius: 4px;
-  transition: all .3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  display: block;
-}
-.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-.mobile-menu {
-  position: absolute;
-  top: 100%; left: 0; right: 0;
-  background: rgba(250, 244, 235, 0.95);
-  backdrop-filter: blur(20px);
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease;
-  border-bottom: 1px solid rgba(255,255,255,0.5);
-  box-shadow: var(--shadow);
-}
-.mobile-menu.open { max-height: 400px; padding: 12px 24px 24px; }
-.mobile-menu a {
-  text-decoration: none;
-  color: var(--brown);
-  font-weight: 600;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(42, 22, 0, 0.05);
-  font-size: 1rem;
-}
-.mobile-menu .btn-whatsapp { margin-top: 16px; justify-content: center; }
-
-/* ============================================================
-   HERO (Immersive 3D)
-   ============================================================ */
-#hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 120px 24px 80px;
-  background: linear-gradient(160deg, #faf4eb 0%, #fdfbf7 50%, #fbe6c2 100%);
-  overflow: hidden;
-  text-align: center;
-}
-
-.floaty {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  font-size: var(--s, 2.5rem);
-  animation: float var(--d, 6s) ease-in-out infinite alternate;
-  pointer-events: none;
-  z-index: 1;
-  filter: drop-shadow(0 12px 24px rgba(42, 22, 0, 0.15));
-}
-@keyframes float {
-  0% { transform: translateY(0) rotate(-5deg) scale(1); }
-  100% { transform: translateY(-24px) rotate(5deg) scale(1.05); }
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(8px);
-  color: var(--brown);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 8px 20px;
-  border-radius: 50px;
-  border: 1px solid rgba(255,255,255,0.8);
-  margin-bottom: 24px;
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-title {
-  font-size: clamp(2.8rem, 10vw, 5.5rem);
-  line-height: 1.05;
-  color: var(--brown);
-  margin-bottom: 24px;
-  position: relative;
-  z-index: 2;
-  font-weight: 900;
-}
-
-.hero-sub {
-  font-size: clamp(1rem, 3.5vw, 1.15rem);
-  color: var(--text);
-  line-height: 1.8;
-  max-width: 540px;
-  margin: 0 auto 36px;
-  position: relative;
-  z-index: 2;
-  font-weight: 400;
-}
-
-.hero-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  justify-content: center;
-  margin-bottom: 48px;
-  position: relative;
-  z-index: 2;
-}
-
-/* Glass Trust Strip */
-.trust-strip {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 10px 4px 20px;
-  width: 100%;
-  max-width: 700px;
-  scrollbar-width: none;
-  position: relative;
-  z-index: 2;
-}
-.trust-strip::-webkit-scrollbar { display: none; }
-
-.trust-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-width: 100px;
-  background: rgba(255,255,255,0.4);
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--textL);
+  background: rgba(30, 7, 8, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.6);
-  border-radius: 20px;
-  padding: 16px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--brown);
-  flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid rgba(248, 238, 230, 0.1);
+  transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease;
 }
-.trust-icon { font-size: 1.8rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
 
-.hero-card-wrap { display: none; }
+body.light-nav .rr-nav {
+  color: var(--textD);
+  background: rgba(247, 229, 217, 0.88);
+  border-bottom-color: rgba(42, 14, 12, 0.1);
+}
 
-.scroll-hint {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
+body.plum-nav .rr-nav {
+  color: var(--apricot);
+  background: rgba(90, 44, 74, 0.88);
+  border-bottom-color: rgba(251, 227, 204, 0.12);
+}
+
+.rr-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.rr-brand .logo-rr {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  color: var(--orange);
+  letter-spacing: -0.02em;
+}
+
+.rr-brand .logo-bakery {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: currentColor;
+}
+
+/* Locations Marquee in center of header */
+.header-marquee-container {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.header-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: rrMarquee 26s linear infinite;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  opacity: 0.92;
+}
+
+.header-marquee span {
+  display: inline-block;
+  padding-right: 12px;
+}
+
+.header-marquee .star {
+  color: var(--orange);
+  margin: 0 12px;
+  font-size: 0.75rem;
+}
+
+@keyframes rrMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.rr-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.rr-order-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #25D366;
+  color: #0e1f14;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rr-order-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+}
+
+.wa-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.rr-burger {
+  width: 30px;
+  height: 22px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 0.8rem;
+  justify-content: space-between;
+  padding: 1px 0;
+}
+
+.rr-burger i {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.rr-mobile-menu {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  z-index: 65;
+  min-width: 220px;
+  background: var(--cream);
+  color: var(--textD);
+  border-radius: 18px;
+  padding: 14px 20px;
+  box-shadow: 0 18px 40px rgba(30, 7, 8, 0.32);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rr-mobile-menu.open {
+  display: flex;
+}
+
+.rr-mobile-menu a {
+  padding: 9px 4px;
+  font-size: 0.95rem;
   font-weight: 600;
-  z-index: 2;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  border-bottom: 1px solid rgba(42, 14, 12, 0.08);
 }
-.scroll-dot {
-  width: 4px; height: 16px;
-  background: var(--gold);
-  border-radius: 4px;
-  animation: bounce 2s infinite ease-in-out;
-}
-@keyframes bounce {
-  0%,100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(8px); opacity: 1; }
+
+.rr-mobile-menu a:last-child {
+  border-bottom: 0;
+  margin-top: 6px;
+  justify-content: center;
 }
 
 /* ============================================================
-   WHAT ARE YOU LOOKING FOR (Premium Grid)
+   RUBELLE STRAWBERRY SLOW MELT — SCROLL EXPERIENCE
    ============================================================ */
-#looking-for { position: relative; background: var(--warm); }
+.rubelle-wrap {
+  position: relative;
+  z-index: 2;
+}
 
+.rail {
+  position: fixed;
+  z-index: 40;
+  left: calc(29 * var(--u));
+  top: 0;
+  bottom: 0;
+  width: calc(16 * var(--u));
+  color: var(--textL);
+  pointer-events: none;
+  transition: color 0.35s, opacity 0.35s;
+}
+
+.rail.is-hidden {
+  opacity: 0;
+}
+
+.rail-label {
+  position: absolute;
+  left: 0;
+  top: 29.1%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 500;
+  font-size: max(11px, calc(15 * var(--u)));
+  letter-spacing: 0.19em;
+  line-height: calc(16 * var(--u));
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.rail-track {
+  position: absolute;
+  left: calc(7 * var(--u));
+  top: 47.6%;
+  width: 2px;
+  height: calc(125 * var(--u));
+  background: rgba(210, 138, 106, 0.8);
+}
+
+.rail-fill {
+  position: absolute;
+  left: -0.5px;
+  top: 0;
+  width: 3px;
+  height: 50%;
+  background: currentColor;
+}
+
+body.light-rail .rail { color: var(--textD); }
+body.light-rail .rail-track { background: rgba(42, 14, 12, 0.55); }
+
+.side-ind {
+  position: fixed;
+  z-index: 38;
+  right: calc(36 * var(--u));
+  top: 32%;
+  height: 36%;
+  width: 1px;
+  background: rgba(248, 238, 230, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.side-ind svg {
+  position: absolute;
+  left: 50%;
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  transform: translate(-50%, -50%);
+  top: 0;
+}
+
+/* Floating WhatsApp chat button (matches Rubelle chat bubble) */
+.wa-fab {
+  position: fixed;
+  z-index: 55;
+  right: 22px;
+  bottom: 22px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.wa-fab:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: var(--orange);
+}
+
+/* Fixed WebGL green-screen canvas for Rubelle clips */
+#stage {
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+#stage.ready {
+  opacity: 1;
+}
+
+#stage.is-past {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
+/* Rubelle sections */
+.s-hero {
+  position: relative;
+  height: var(--H);
+  background: radial-gradient(ellipse 62% 78% at 31% 52%, #4c0e0f 0%, #2f0a0b 46%, var(--night) 100%);
+  overflow: hidden;
+}
+
+.s-band {
+  position: relative;
+  height: calc(var(--H) * 0.58);
+  background: linear-gradient(var(--night), #1c0607);
+}
+
+.s-cream {
+  position: relative;
+  height: calc(var(--H) * 1.19);
+  background: radial-gradient(ellipse 60% 55% at 40% 50%, #fbeee5 0%, var(--cream) 70%);
+  color: var(--textD);
+}
+
+.s-cake {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--H) * 2.1);
+  background: #170707;
+  box-shadow: 0 -2px 0 var(--accent);
+}
+
+.cake-bg {
+  position: sticky;
+  top: 0;
+  height: var(--H);
+  background: radial-gradient(ellipse 62% 72% at 50% 40%, #5a1315 0%, #3d0c0e 44%, #170707 100%);
+}
+
+.cake-bg2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 92%, #521012 0%, #2a0809 50%, #1c0607 100%);
+  opacity: 0;
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 30;
+  left: calc(50% + 115 * var(--u));
+  top: 54%;
+  transform: translateY(-50%);
+  width: calc(490 * var(--u));
+}
+
+.rb-label {
+  font-size: max(11px, calc(22 * var(--u)));
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.rb-label b {
+  font-weight: 500;
+}
+
+.h1-rb {
+  margin: calc(13 * var(--u)) 0 0 calc(-6 * var(--u));
+  font-size: calc(126 * var(--u));
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--textL);
+}
+
+.h1-rb span {
+  display: block;
+}
+
+.rb-copy {
+  margin: calc(18 * var(--u)) 0 0;
+  font-size: max(13px, calc(19.5 * var(--u)));
+  line-height: 1.5;
+  color: rgba(248, 238, 230, 0.9);
+}
+
+.pill-rb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: calc(50 * var(--u));
+  min-height: 40px;
+  padding: 0 calc(31 * var(--u));
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: max(13px, calc(18 * var(--u)));
+  line-height: 1;
+  white-space: nowrap;
+  margin-top: calc(20 * var(--u));
+  transition: background 0.3s, color 0.3s;
+}
+
+.pill-rb:hover {
+  background: var(--textL);
+  color: var(--night);
+}
+
+.mini-berry {
+  position: absolute;
+  z-index: 20;
+  left: calc(108 * var(--u));
+  top: 16%;
+  width: calc(107 * var(--u));
+  filter: blur(calc(4.5 * var(--u)));
+  opacity: 0;
+  transition: opacity 0.8s;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+.mini-berry.ok {
+  opacity: 0.82;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) rotate(0); }
+  to { transform: translate(calc(26 * var(--u)), calc(-20 * var(--u))) rotate(14deg); }
+}
+
+.dots {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 91%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+}
+
+.dots i {
+  display: block;
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  border-radius: 99px;
+  background: #86716f;
+  transition: width 0.35s ease, height 0.35s ease;
+}
+
+.dots i:first-child { background: var(--textL); }
+.dots.dash i { width: calc(20 * var(--u)); height: calc(3 * var(--u)); }
+
+.band-copy {
+  position: absolute;
+  z-index: 30;
+  left: calc(50% + 180 * var(--u));
+  top: calc(var(--H) * 0.08);
+  margin: 0;
+  font-size: calc(48 * var(--u));
+  line-height: 1.08;
+  color: var(--textL);
+}
+
+.cream-copy {
+  position: absolute;
+  z-index: 30;
+  left: calc(50% + 180 * var(--u));
+  top: calc(var(--H) * 0.16);
+  width: calc(440 * var(--u));
+}
+
+.cream-copy .h2-rb {
+  margin: calc(14 * var(--u)) 0 0;
+  font-size: calc(108 * var(--u));
+  line-height: 0.92;
+  color: var(--creamHead);
+  letter-spacing: -0.05em;
+}
+
+.cream-copy .rb-copy {
+  color: var(--textD);
+}
+
+.cream-word {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: calc(var(--H) * 0.655);
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: calc(220 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--fruit);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pinned Rubelle overlays — auto-hidden once scrolled past Rubelle */
+.t3, .rb-cta, .cta-berry {
+  position: fixed;
+  z-index: 32;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.t3.is-past, .rb-cta.is-past, .cta-berry.is-past {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+.t3 {
+  left: calc(100 * var(--u));
+  bottom: calc(10.2% - 12 * var(--u));
+}
+
+.t3 .rb-label { opacity: 0; }
+
+.t3 .h3-rb {
+  margin: calc(6 * var(--u)) 0 0;
+  font-size: calc(86 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.05em;
+  opacity: 0;
+}
+
+.rb-cta {
+  left: calc(103 * var(--u));
+  top: calc(16% - 3 * var(--u));
+  opacity: 0;
+}
+
+.rb-cta.on {
+  pointer-events: auto;
+}
+
+.rb-cta .h2-rb {
+  margin: 0;
+  font-size: calc(100 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.014em;
+  white-space: nowrap;
+}
+
+.rb-cta .pill-rb {
+  margin-top: calc(22 * var(--u));
+  height: calc(54 * var(--u));
+  padding: 0 calc(36 * var(--u));
+}
+
+.cta-berry {
+  left: calc(50% + 205 * var(--u));
+  top: 11%;
+  width: calc(145 * var(--u));
+  opacity: 0;
+}
+
+/* ============================================================
+   ORCHARD CAKE SECTION (From Wildroot / orchard-pie, Pie -> Cake)
+   ============================================================ */
+.orchard-section {
+  position: relative;
+  z-index: 35;
+  background: var(--plum);
+  color: var(--apricot);
+  padding: 110px 0;
+  border-top: 2px solid var(--orange);
+}
+
+.orchard-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.orchard-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.orchard-title {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height: 0.95;
+  color: var(--apricot);
+  margin-bottom: 24px;
+}
+
+.orchard-title span {
+  display: block;
+}
+
+.orchard-sub {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: rgba(251, 227, 204, 0.86);
+  max-width: 48ch;
+  margin-bottom: 34px;
+}
+
+.orchard-prices {
+  max-width: 430px;
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin-bottom: 36px;
+}
+
+.orchard-price-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1.5px solid rgba(251, 227, 204, 0.35);
+}
+
+.orchard-price-row:first-child {
+  border-top: 1.5px solid rgba(251, 227, 204, 0.35);
+}
+
+.orchard-price-row span:last-child {
+  color: var(--orange);
+}
+
+.orchard-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.orchard-badge {
+  width: 128px;
+  height: 116px;
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.orchard-badge:hover {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.orchard-badge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orchard-badge text {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  fill: var(--apricot);
+}
+
+.orchard-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 34px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--plum-ink);
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.orchard-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(232, 145, 58, 0.32);
+}
+
+.orchard-visual {
+  position: relative;
+}
+
+.orchard-video-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 227, 204, 0.22);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
+  background: #3d1d32;
+}
+
+.orchard-video-card video {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.orchard-video-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(72, 33, 59, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(251, 227, 204, 0.22);
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+
+.orchard-video-badge h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--apricot);
+  margin-bottom: 4px;
+}
+
+.orchard-video-badge p {
+  font-size: 0.88rem;
+  color: rgba(251, 227, 204, 0.84);
+}
+
+/* ============================================================
+   APRICOT / CREAM RR BAKERY SECTIONS
+   ============================================================ */
+.rr-section {
+  position: relative;
+  z-index: 35;
+  background: var(--apricot);
+  color: var(--plum-ink);
+  padding: 86px 0;
+  border-top: 1px solid rgba(72, 33, 59, 0.12);
+}
+
+.rr-section.alt {
+  background: var(--cream);
+}
+
+.rr-section-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  line-height: 1.05;
+  color: var(--plum-ink);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.rr-section-sub {
+  font-size: 1.02rem;
+  color: rgba(72, 33, 59, 0.72);
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Category cards */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 40px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .cat-card {
-  background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4));
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: var(--radius);
-  padding: 32px 20px;
-  cursor: pointer;
-  transition: all .4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  text-align: center;
-  box-shadow: var(--shadow-sm);
   position: relative;
+  background: #fff;
+  border-radius: 20px;
   overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-}
-.cat-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(212, 154, 55, 0.1), transparent);
-  opacity: 0;
-  transition: opacity .4s;
-}
-.cat-card:hover::before { opacity: 1; }
-.cat-card:hover { 
-  transform: translateY(-8px); 
-  box-shadow: var(--shadow-lg); 
-  border-color: rgba(212, 154, 55, 0.3);
+  border: 1px solid rgba(72, 33, 59, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.cat-emoji { font-size: 3rem; margin-bottom: 16px; display: block; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1)); }
-.cat-card h3 { font-size: 1.1rem; font-family: 'Playfair Display', serif; font-weight: 800; color: var(--brown); margin-bottom: 6px; }
-.cat-card p  { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
-.cat-arrow   { position: absolute; right: 16px; top: 16px; font-size: 1.2rem; color: var(--gold); opacity: 0.5; transition: all .3s; }
-.cat-card:hover .cat-arrow { transform: translate(4px, -4px); opacity: 1; }
-
-/* ============================================================
-   PRODUCTS SHOWCASE (No Prices, Premium Look)
-   ============================================================ */
-#products { position: relative; background: var(--cream); z-index: 2; }
-
-.tab-bar {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 4px 4px 12px;
-  margin-bottom: 32px;
-  justify-content: flex-start;
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(72, 33, 59, 0.12);
 }
-.tab-bar::-webkit-scrollbar { display: none; }
 
-.tab-btn {
-  white-space: nowrap;
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.8);
-  color: var(--text);
+.cat-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.cat-info {
+  padding: 20px 22px;
+  position: relative;
+}
+
+.cat-info h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.32rem;
+  color: var(--plum-ink);
+  margin-bottom: 4px;
+}
+
+.cat-info p {
   font-size: 0.9rem;
-  font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all .3s;
-  flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
-}
-.tab-btn.active, .tab-btn:hover {
-  background: var(--brown);
-  border-color: var(--brown);
-  color: #fff;
-  box-shadow: var(--shadow);
+  color: rgba(72, 33, 59, 0.72);
+  padding-right: 34px;
 }
 
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  text-align: left;
-}
-.product-grid.hidden { display: none; }
-
-.product-card {
-  background: rgba(255,255,255,0.7);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.9);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: all .4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  display: flex;
-  flex-direction: column;
-}
-.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
-
-.product-img {
-  background: linear-gradient(135deg, #fdfbf7, #fbe6c2);
-  font-size: 4rem;
-  text-align: center;
-  padding: 32px 10px;
+.cat-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--apricot);
+  color: var(--plum-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1;
-  overflow: hidden;
-}
-.product-img.photo { padding: 0; background: #fff; }
-.product-img.photo img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform .6s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-.product-card:hover .product-img.photo img { transform: scale(1.08); }
-
-.product-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-.product-info h3 { font-size: 1.1rem; font-family: 'Playfair Display', serif; font-weight: 800; color: var(--brown); margin-bottom: 8px; }
-.product-info p  { font-size: 0.85rem; color: var(--muted); line-height: 1.5; margin-bottom: 20px; flex: 1; }
-
-.product-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-.btn-customize {
-  background: transparent;
-  border: 1px solid var(--brown);
-  color: var(--brown);
-  font-size: 0.8rem;
   font-weight: 700;
-  padding: 10px 16px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all .3s;
-  flex: 1;
-  text-align: center;
 }
-.btn-customize:hover { background: var(--brown); color: #fff; }
-.btn-wa-small {
-  background: var(--brown);
-  color: #fff;
-  border: 1px solid var(--brown);
-  font-size: 0.8rem;
+
+/* Why Direct */
+.why-flex {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.why-item {
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid rgba(72, 33, 59, 0.1);
+}
+
+.why-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--apricot);
+  color: var(--plum-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.why-item h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.12rem;
+  margin-bottom: 6px;
+  color: var(--plum-ink);
+}
+
+.why-item p {
+  font-size: 0.88rem;
+  color: rgba(72, 33, 59, 0.74);
+  line-height: 1.45;
+}
+
+.why-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.route-box {
+  border-radius: 20px;
+  padding: 26px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.route-box.traditional {
+  background: rgba(72, 33, 59, 0.06);
+  border: 1px solid rgba(72, 33, 59, 0.14);
+}
+
+.route-box.our-route {
+  background: var(--plum);
+  color: var(--apricot);
+  box-shadow: 0 18px 36px rgba(90, 44, 74, 0.24);
+}
+
+.route-header {
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 10px 16px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all .3s;
-  flex: 1;
-  text-align: center;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  color: var(--orange);
 }
-.btn-wa-small:hover { background: var(--gold); border-color: var(--gold); }
 
-/* ============================================================
-   GALLERY (Masonry/Grid)
-   ============================================================ */
-#gallery { background: var(--warm); position: relative; }
+.route-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+}
 
+.route-flow .arr {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* Gallery */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  margin: 40px 0;
 }
-.gallery-item {
-  background: linear-gradient(135deg, #fdfbf7, #fbe6c2);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  aspect-ratio: 1;
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: all .4s;
-  grid-column: span var(--span, 1);
-  grid-row: span var(--row, 1);
-  border: 1px solid rgba(255,255,255,0.8);
+
+.gallery-frame {
+  border-radius: 18px;
   overflow: hidden;
-}
-.gallery-item.photo { background: #fff; padding: 0; font-size: 0; }
-.gallery-item.photo img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform .6s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-.gallery-item:hover { transform: scale(1.02); box-shadow: var(--shadow-lg); z-index: 10; }
-.gallery-item:hover img { transform: scale(1.1); }
-
-/* ============================================================
-   SPECIALS / OFFERS (No Order Now buttons)
-   ============================================================ */
-#specials { background: var(--cream); }
-
-.specials-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 40px;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(72, 33, 59, 0.12);
 }
 
-.special-card {
-  background: #ffffff !important;
-  border-radius: 20px !important;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.05) !important;
-  border: 1px solid rgba(0,0,0,0.03) !important;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  transition: transform 0.3s ease;
-}
-.special-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-.special-card::after {
-  content: '';
-  position: absolute;
-  top: 0; right: 0;
-  width: 120px; height: 120px;
-  background: linear-gradient(135deg, var(--gold), transparent);
-  opacity: .1;
-  border-radius: 0 var(--radius) 0 100%;
-}
-
-.special-badge {
-  position: absolute;
-  top: 20px; right: 20px;
-  background: linear-gradient(135deg, var(--gold), #e8c37d);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 6px 14px;
-  border-radius: 50px;
-  box-shadow: 0 4px 10px rgba(212, 154, 55, 0.3);
-}
-.special-emoji { font-size: 3rem; margin-bottom: 16px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
-.special-card h3 { font-size: 1.3rem; font-family: 'Playfair Display', serif; font-weight: 800; color: var(--brown); margin-bottom: 10px; }
-.special-card p  { font-size: 0.95rem; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
-.special-tag { font-size: 0.85rem; color: var(--gold); font-weight: 700; margin-bottom: 0; display: inline-flex; align-items: center; gap: 4px; }
-.special-tag::after { content: '→'; transition: transform 0.2s; }
-.special-card:hover .special-tag::after { transform: translateX(4px); }
-
-/* Hide desktop specific elements by default */
-.gsap-reveal { opacity: 0; visibility: hidden; }
-
-/* Responsive Adjustments */
-@media (min-width: 768px) {
-  .product-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .category-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .specials-grid { flex-direction: row; }
-  .special-card {
-  background: #ffffff !important;
-  border-radius: 20px !important;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.05) !important;
-  border: 1px solid rgba(0,0,0,0.03) !important;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  transition: transform 0.3s ease;
-}
-}
-
-@media (min-width: 1024px) {
-  .nav-links { display: flex; }
-  .nav-wa { display: inline-flex; }
-  .hamburger { display: none; }
-  .product-grid { grid-template-columns: repeat(4, 1fr); }
-  
-  #hero { flex-direction: row; text-align: left; justify-content: space-between; gap: 40px; }
-  .hero-content { flex: 1; max-width: 600px; }
-  .hero-btns { justify-content: flex-start; }
-  .trust-strip { justify-content: flex-start; }
-  
-  .hero-card-wrap {
-    display: flex; flex: 0 0 420px;
-    align-items: center; justify-content: center;
-  }
-  .hero-card { width: 360px; perspective: 1200px; }
-  .hero-card-inner {
-    background: rgba(255,255,255,0.7);
-    backdrop-filter: blur(24px);
-    border: 1px solid rgba(255,255,255,0.9);
-    border-radius: 30px;
-    padding: 40px 30px;
-    box-shadow: var(--shadow-lg);
-    position: relative;
-    overflow: hidden;
-  }
-}
-
-/* ============================================================
-   TRENDY HERO BLOB IMAGE
-   ============================================================ */
-.hero-image-wrap {
-  display: flex;
-  flex: 0 0 500px;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-}
-
-.hero-blob-img {
-  width: 100%;
-  max-width: 550px;
-  height: auto;
-  filter: drop-shadow(0 20px 40px rgba(42, 22, 0, 0.15));
-  animation: floatSlow 8s ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
-@keyframes floatSlow {
-  0% { transform: translateY(0) rotate(0deg) scale(1); }
-  50% { transform: translateY(-15px) rotate(2deg) scale(1.02); }
-  100% { transform: translateY(5px) rotate(-1deg) scale(1); }
-}
-
-@media (max-width: 1024px) {
-  .hero-image-wrap {
-    flex: 1;
-    margin-top: 40px;
-    display: flex; /* ensure it shows on mobile too, looks great! */
-  }
-  .hero-blob-img {
-    max-width: 100%;
-    width: 90%;
-  }
-}
-
-
-/* ============================================================
-   PATCHES FOR 100% PHOTO LAYOUT
-   ============================================================ */
-.hero-blob-img {
-  mix-blend-mode: multiply; /* Removes white background */
-}
-
-.cat-photo {
-  width: 100%;
-  aspect-ratio: 16/9;
-  overflow: hidden;
-  border-radius: 12px;
-  margin-bottom: 16px;
-}
-.cat-photo img {
+.gallery-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
-.cat-card:hover .cat-photo img {
-  transform: scale(1.08);
-}
-
-.bulk-right {
-  display: flex;
-  min-height: 250px;
-}
-
-/* ============================================================
-   EXACT MOCKUP HERO RECREATION
-   ============================================================ */
-
-.hero-content {
-  max-width: 600px;
-  margin: 0;
-  text-align: left;
-}
-.hero-title {
-  font-size: 5rem;
-  color: #3d1f00;
-  line-height: 1.1;
-  font-weight: 800;
-}
-.hero-title .stroke-text {
-  -webkit-text-stroke: 0;
-  color: #3d1f00; /* Revert outline text to solid brown to match mockup perfectly */
-}
-.hero-title .gold {
-  color: #3d1f00; /* Solid brown */
-}
-.hero-sub {
-  margin: 24px 0 36px 0;
-  font-size: 1.1rem;
-}
-.hero-btns {
-  justify-content: flex-start;
-  margin-bottom: 20px;
-}
-.trust-strip {
-  justify-content: flex-start;
-  margin-top: auto;
-  border-top: 1px solid rgba(42, 22, 0, 0.1);
-  padding-top: 20px;
-}
-.trust-item {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-}
-.trust-item span {
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-@media (max-width: 1024px) {
-  
-  .hero-content {
-    text-align: center;
-  }
-  .hero-btns {
-    justify-content: center;
-  }
-  .trust-strip {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-}
-
-/* ============================================================
-   EXACT DESIGN PATCHES
-   ============================================================ */
-.category-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-}
-.cat-card-new {
-  background: #fff;
-  border-radius: 12px;
-  border: 1px solid rgba(0,0,0,0.05);
-  box-shadow: 0 4px 12px rgba(42,22,0,0.04);
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s;
-  display: flex;
-  flex-direction: column;
-}
-.cat-card-new:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(42,22,0,0.08);
-}
-.cat-card-new img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-}
-.cat-info-new {
-  padding: 16px;
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.cat-info-new h3 {
-  font-size: 1rem;
-  color: #3d1f00;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
-.cat-info-new p {
-  font-size: 0.75rem;
-  color: #8d6e63;
-  line-height: 1.4;
-  margin-bottom: 24px;
-}
-.cat-arrow-new {
-  position: absolute;
-  bottom: 16px;
-  right: 16px;
-  width: 24px;
-  height: 24px;
-  background: #5D3A1A;
-  color: #fff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.7rem;
-}
-
-.why-flex {
-  display: flex;
-  gap: 40px;
-  align-items: center;
-}
-.why-left {
-  flex: 2;
-}
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-.why-item {
-  text-align: left;
-}
-.why-icon-circle {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: 2px solid #3d1f00;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  margin-bottom: 12px;
-}
-.why-item h3 {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #3d1f00;
-  margin-bottom: 8px;
-}
-.why-item p {
-  font-size: 0.8rem;
-  color: #5D3A1A;
-  line-height: 1.4;
-}
-
-.why-right {
-  flex: 1.5;
-  display: flex;
-  gap: 16px;
-}
-.route-box {
-  flex: 1;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: center;
-  border: 1px solid rgba(0,0,0,0.05);
-}
-.route-header {
-  padding: 10px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #fff;
-}
-.traditional .route-header { background: #555; }
-.traditional .route-flow { background: #eee; }
-.our-route .route-header { background: #5D3A1A; }
-.our-route .route-flow { background: #FCF5EE; }
-
-.route-flow {
-  padding: 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 0.85rem;
-  color: #333;
-  height: 100%;
-}
-.route-flow .arr {
-  margin: 6px 0;
-  font-size: 1rem;
-}
-
-@media (max-width: 1024px) {
-  .category-row { grid-template-columns: repeat(3, 1fr); }
-  .why-flex { flex-direction: column; }
-  .why-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .category-row { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* ============================================================
-   ULTRA TRENDY HERO STYLES
-   ============================================================ */
-.trendy-hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  background-color: #FDF4E3; /* Matches the mock's cream */
-  padding: 0 5%;
-}
-
-.hero-image-container {
-  position: absolute;
-  top: 0;
-  right: -5%;
-  width: 65%;
-  height: 100%;
-  z-index: 1;
-}
-
-.hero-cake-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  mix-blend-mode: multiply; /* MAGICAL FRONTEND TRICK: removes white bg */
-  filter: contrast(1.1) brightness(1.05); /* Make the cake pop more */
-}
-
-.hero-fade {
-  position: absolute;
-  top: 0;
-  left: -2%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(to right, #FDF4E3 0%, #FDF4E3 30%, rgba(253,244,227,0) 100%);
-  z-index: 2;
-}
-
-.hero-content-glass {
-  position: relative;
-  z-index: 10;
-  max-width: 700px;
-  padding-top: 80px;
-}
-
-.hero-badge-glossy {
-  display: inline-block;
-  background: #ffffff;
-  color: #3d1f00;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 10px 24px;
-  border-radius: 50px;
-  margin-bottom: 24px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08), inset 0 2px 5px rgba(255,255,255,1);
-  border: 1px solid rgba(255,255,255,0.5);
-  text-transform: uppercase;
-}
-
-.trendy-hero .hero-title {
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
-  line-height: 1.05;
-  color: #3d1f00;
-  margin-bottom: 24px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-
-.trendy-hero .hero-sub {
-  font-size: 1.15rem;
-  color: #555;
-  line-height: 1.6;
-  max-width: 550px;
-  margin-bottom: 40px;
-  font-weight: 500;
-}
-
-.hero-btns {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-
-.btn-whatsapp-glossy {
-  background: linear-gradient(135deg, #2ED76E, #18A64F);
-  color: #fff;
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 16px 32px;
-  border-radius: 50px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 12px 24px rgba(46, 215, 110, 0.4), inset 0 2px 6px rgba(255,255,255,0.5);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  border: 1px solid rgba(255,255,255,0.2);
-}
-.btn-whatsapp-glossy:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 32px rgba(46, 215, 110, 0.5), inset 0 2px 6px rgba(255,255,255,0.6);
-}
-
-.wa-dot-glow {
-  width: 8px; height: 8px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #fff;
-  animation: pulseGlow 1.5s infinite;
-}
-@keyframes pulseGlow {
-  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px #fff; }
-  50% { opacity: 0.5; transform: scale(0.8); box-shadow: 0 0 2px #fff; }
-}
-
-.btn-outline-glossy {
-  background: #ffffff;
-  color: #3d1f00;
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 16px 32px;
-  border-radius: 50px;
-  text-decoration: none;
-  box-shadow: 0 12px 24px rgba(0,0,0,0.06), inset 0 2px 5px rgba(255,255,255,1);
-  transition: all 0.3s;
-  border: 1px solid rgba(0,0,0,0.05);
-}
-.btn-outline-glossy:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 32px rgba(0,0,0,0.1), inset 0 2px 5px rgba(255,255,255,1);
-}
-
-.trust-strip-glass {
-  display: flex;
-  gap: 24px;
-  margin-top: 60px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(61, 31, 0, 0.1);
-}
-.trust-strip-glass .trust-item {
-  background: transparent; border: none; box-shadow: none; padding: 0; font-size: 0.85rem; font-weight: 700; color: #3d1f00;
-}
-
-.scroll-explore {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  z-index: 10;
-}
-.scroll-line {
-  width: 2px;
-  height: 24px;
-  background: #d49a37;
-  animation: bounceLine 2s infinite ease-in-out;
-}
-.scroll-explore span {
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  color: #3d1f00;
-}
-@keyframes bounceLine {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(8px); opacity: 1; }
-}
-
-@media (max-width: 1024px) {
-  .hero-image-container { width: 100%; right: 0; top: 10%; opacity: 0.4; mix-blend-mode: multiply; }
-  .hero-fade { display: none; }
-  .hero-content-glass { text-align: center; margin: 0 auto; padding-top: 120px; }
-  .hero-btns { justify-content: center; flex-wrap: wrap; }
-  .trust-strip-glass { flex-wrap: wrap; justify-content: center; border-top: none; }
-}
-
-
-/* ============================================================
-   FRONTEND POLISH: WHY DIRECT SECTION
-   ============================================================ */
-#why-direct {
-  position: relative;
-  overflow: hidden;
-  padding: 80px 0;
-  background-color: #FDF4E3 !important;
-}
-
-.confetti-wrap {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-.sq {
-  position: absolute;
-  background: #D5B085; /* Soft golden brown */
-  opacity: 0.4;
-}
-.sq-1 { width: 12px; height: 12px; top: 10%; left: 10%; transform: rotate(15deg); }
-.sq-2 { width: 6px; height: 6px; top: 25%; left: 5%; }
-.sq-3 { width: 8px; height: 8px; top: 80%; left: 15%; }
-.sq-4 { width: 10px; height: 10px; top: 15%; left: 45%; }
-.sq-5 { width: 14px; height: 14px; top: 75%; left: 60%; }
-.sq-6 { width: 6px; height: 6px; top: 10%; left: 80%; }
-.sq-7 { width: 10px; height: 10px; top: 85%; left: 90%; }
-.sq-8 { width: 8px; height: 8px; top: 40%; left: 95%; transform: rotate(45deg); }
-
-.why-flex {
-  position: relative;
-  z-index: 2;
-  align-items: flex-start !important; /* Align top */
-}
-
-/* Make route boxes extremely polished */
-.route-box {
-  border-radius: 8px !important;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-  border: 1px solid rgba(0,0,0,0.03) !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.route-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
-}
-
-.traditional .route-header { 
-  background: #5c5c5c !important; 
-  padding: 12px !important;
-  font-size: 0.95rem !important;
-}
-.traditional .route-flow { 
-  background: #f0f0f0 !important; 
-  color: #444 !important;
-  padding: 30px 15px !important;
-}
-
-.our-route .route-header { 
-  background: #5D3A1A !important; 
-  padding: 12px !important;
-  font-size: 0.95rem !important;
-}
-.our-route .route-flow { 
-  background: #FCF5EE !important; 
-  color: #3d1f00 !important;
-  padding: 30px 15px !important;
-}
-
-.route-flow span {
-  margin-bottom: 4px;
-}
-.route-flow .arr {
-  color: #888;
-  font-size: 1.1rem;
-  margin: 8px 0;
-}
-
-.route-heart {
-  background: rgba(255,255,255,0.6);
-  padding: 8px 16px;
-  border-radius: 20px;
-  display: inline-block;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.why-icon-circle {
-  background: #fff;
-  border-color: rgba(61, 31, 0, 0.8) !important;
-  border-width: 1.5px !important;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-}
-
-/* Adjust Our Work spacing */
-#gallery {
-  padding-top: 40px;
-}
-
-
-/* ============================================================
-   ADVANCED 3D SCROLLING GALLERY
-   ============================================================ */
-.scroller-3d-wrap {
-  perspective: 1200px; /* 3D depth */
-  width: 100vw;
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 40px 0;
-  /* Mask edges for a fading effect */
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-
-.scroller-3d-track {
-  display: flex;
-  gap: 50px;
-  width: max-content;
-  transform-style: preserve-3d;
-  animation: infiniteScroll3D 30s linear infinite;
-}
-
-/* Pause animation on hover so they can view the cake */
-.scroller-3d-track:hover {
-  animation-play-state: paused;
-}
-
-.cake-3d {
-  width: 280px !important;
-  height: 400px !important;
-  border-radius: 24px;
-  overflow: hidden;
-  /* Start with a slight 3D tilt */
-  transform: rotateY(-20deg) scale(0.9) translateZ(-50px);
-  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.6s ease, box-shadow 0.6s ease;
-  box-shadow: -20px 20px 40px rgba(0,0,0,0.5);
-  filter: brightness(0.6) contrast(1.1);
-  background: #000;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-/* Pop out on hover */
-.cake-3d:hover {
-  transform: rotateY(0deg) scale(1.05) translateZ(80px);
-  filter: brightness(1.1) contrast(1.05);
-  box-shadow: 0 30px 60px rgba(0,0,0,0.8);
-  z-index: 10;
-}
-
-.cake-3d img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1s ease;
-}
-
-/* Internal image slight scale on hover for extra depth */
-.cake-3d:hover img {
-  transform: scale(1.05);
-}
-
-@keyframes infiniteScroll3D {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    /* Translate exactly one-third since we duplicated the images 3 times */
-    transform: translateX(calc(-33.333333% - 16.6666px)); 
-  }
-}
-
-@media (max-width: 1024px) {
-  .cake-3d {
-    width: 260px;
-    height: 360px;
-    transform: rotateY(-10deg) scale(0.9) translateZ(-30px);
-  }
-  .cake-3d:hover {
-    transform: rotateY(0deg) scale(1.05) translateZ(40px);
-  }
-}
-@media (max-width: 600px) {
-  .cake-3d {
-    width: 200px;
-    height: 280px;
-    transform: rotateY(-5deg) scale(0.95);
-  }
-  .scroller-3d-wrap {
-    padding: 20px 0;
-  }
-}
-
-/* ============================================================
-   ULTRA 3D FLUID BACKGROUND
-   ============================================================ */
-body {
-  background-color: #FDF4E3;
-  /* Darken slightly so glowing orbs pop */
-}
-
-.background-3d-wrap {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
-  background: radial-gradient(circle at center, #FDF4E3 0%, #f7e6ce 100%);
-}
-
-.blob-3d {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.6;
-  animation: float3D 15s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.blob-1 {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(212,154,55,0.4) 0%, rgba(212,154,55,0) 70%);
-  top: -10%;
-  left: -10%;
-  animation-delay: 0s;
-}
-
-.blob-2 {
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(141,110,99,0.3) 0%, rgba(141,110,99,0) 70%);
-  bottom: -20%;
-  right: -10%;
-  animation-delay: -5s;
-}
-
-.blob-3 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
-  top: 40%;
-  left: 40%;
-  animation-delay: -10s;
-}
-
-@keyframes float3D {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  33% { transform: translate(50px, -50px) scale(1.1) rotate(120deg); }
-  66% { transform: translate(-30px, 30px) scale(0.9) rotate(240deg); }
-  100% { transform: translate(0, 0) scale(1) rotate(360deg); }
-}
-
-/* Fix sections so they are glassy and let the 3D background show */
-#looking-for, #why-direct {
-  background: transparent !important;
-}
-
-.cat-card-new, .why-icon-circle, .route-box {
-  background: rgba(255, 255, 255, 0.7) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.8) !important;
-  box-shadow: 0 15px 35px rgba(61, 31, 0, 0.05), inset 0 2px 5px rgba(255,255,255,0.5) !important;
-}
-
-.cat-card-new:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 25px 50px rgba(61, 31, 0, 0.1), inset 0 2px 5px rgba(255,255,255,0.8) !important;
-}
-
-.our-route .route-flow {
-  background: rgba(252, 245, 238, 0.5) !important;
-}
-.traditional .route-flow {
-  background: rgba(240, 240, 240, 0.5) !important;
-}
-
-/* Remove the fade completely, let the multiply blend mode do the magic */
-.hero-fade {
-    display: none !important;
-}
-
-
-
-.hero-cake-img {
-    width: auto !important;
-    height: 120% !important;
-    max-height: 800px;
-    object-fit: contain !important;
-    mix-blend-mode: multiply;
-    transform: translateX(10%);
-}
-
-.hero-content-glass {
-    max-width: 600px !important;
-    z-index: 10 !important;
-}
-
-
-/* ============================================================
-   FLAWLESS HERO IMAGE BLEND
-   ============================================================ */
-#hero {
-  background: #FDF4E3 !important; /* Solid cream, no background images */
-}
-
-.hero-image-container {
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  width: 50% !important;
-  height: 100% !important;
-  z-index: 1 !important;
-  display: block !important;
-  /* This creates a flawless soft edge on the left side of the container */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%) !important;
-  mask-image: linear-gradient(to right, transparent 0%, black 25%) !important;
-}
-
-.hero-cake-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  mix-blend-mode: multiply !important; /* Melts the white background perfectly into the cream */
-  border: none !important;
-}
-
-@media (max-width: 1024px) {
-  .hero-image-container {
-    width: 100% !important;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%) !important;
-    mask-image: linear-gradient(to bottom, transparent 0%, black 25%) !important;
-  }
-}
-
-/* ============================================================
-   PREMIUM SWIPER 3D GALLERY
-   ============================================================ */
-.dark-spotlight-section {
-  background: #0a0500 !important;
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 600px at var(--x, 50%) var(--y, 50%), rgba(212,154,55,0.15) 0%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-  transition: background 0.1s;
-}
-
-.swiper {
-  width: 100%;
-  padding: 60px 0 !important;
-  overflow: visible !important;
-}
-
-.swiper-slide {
-  width: 280px !important;
-  height: 400px !important;
-  transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-  transform-style: preserve-3d;
-}
-
-.tilt-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 24px;
-  overflow: hidden;
-  filter: brightness(0.4);
-  transition: filter 0.6s, box-shadow 0.6s;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
-
-.swiper-slide-active .tilt-inner {
-  filter: brightness(1.1);
-  box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(212, 154, 55, 0.15);
-  transform: scale(1.08);
-}
-
-.tilt-inner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.drag-text {
-  text-align: center;
-  color: #888;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  margin-top: 20px;
-  transition: opacity 0.3s;
-}
-
-
-/* ============================================================
-   ULTIMATE GLASSMORPHIC BLEND (FIXED EDGES)
-   ============================================================ */
-.hero-image-container {
-  width: 100% !important; /* Full width so no hard edges! */
-  left: 0 !important;
-  right: 0 !important;
-  -webkit-mask-image: none !important; /* Remove the old broken mask */
-  mask-image: none !important;
-}
-
-.hero-cake-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: right center !important; 
-  /* Push cake to the right side of the screen */
-  padding-left: 20%; /* Keep cake mostly on right */
-}
-
-.hero-glass-fade {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 2 !important;
-  /* Massive gradient covering the left side fully, fading out seamlessly on the right */
-  background: linear-gradient(to right, #FDF4E3 45%, rgba(253, 244, 227, 0.7) 65%, rgba(253, 244, 227, 0) 90%) !important;
-  
-  /* Apply glassmorphic blur to the left side */
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  
-  /* Mask out the right side so the cake itself remains razor sharp */
-  -webkit-mask-image: linear-gradient(to right, black 50%, transparent 85%);
-  mask-image: linear-gradient(to right, black 50%, transparent 85%);
-}
-
-@media (max-width: 1024px) {
-  .hero-glass-fade {
-    background: linear-gradient(to bottom, #FDF4E3 40%, rgba(253, 244, 227, 0.7) 60%, rgba(253, 244, 227, 0) 90%) !important;
-    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 85%);
-    mask-image: linear-gradient(to bottom, black 50%, transparent 85%);
-  }
-}
-
-/* FINAL OVERRIDE FOR CAKE IMAGE */
-.hero-cake-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important; /* contain ensures the cake isn't massively cropped */
-  object-position: right center !important; 
-  padding-left: 0 !important;
-  mix-blend-mode: multiply !important; /* Drops the white background */
-  transform: translateX(5%) !important; /* Push slightly to the right edge */
-}
-
-
-@media (max-width: 1024px) {
-  #hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .hero-image-container {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    z-index: 0 !important; /* Put behind text */
-  }
-  .hero-glass-fade {
-    /* Make the glass fade cover the entire screen slightly to ensure text is readable */
-    background: linear-gradient(to right, rgba(253, 244, 227, 0.95) 0%, rgba(253, 244, 227, 0.8) 50%, rgba(253, 244, 227, 0.4) 100%) !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
-  }
-  .hero-cake-img {
-    object-position: right center !important;
-    transform: translateX(20%) !important;
-    opacity: 0.6 !important; /* Make it subtle so text is readable */
-  }
-  .hero-content-glass {
-    position: relative !important;
-    z-index: 10 !important; /* Text on top */
-    padding: 20px !important;
-    text-align: center;
-    margin: 0 auto !important;
-  }
-  .hero-btns {
-    justify-content: center;
-  }
-}
-
-
-/* FORCE GALLERY STYLES */
-
-
-.swiper-slide {
-  width: 280px !important;
-  height: 400px !important;
-}
-
-.tilt-inner img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-@media (max-width: 768px) {
-  .swiper-slide {
-    width: 220px !important;
-    height: 320px !important;
-  }
-}
-
-
-/* Make Swiper continuous smooth scroll */
-.mySwiper .swiper-wrapper {
-  transition-timing-function: linear !important;
-}
-
-
-/* ============================================================
-   BOTTOM SECTIONS (BULK, SPECIALS, EXPERIENCE)
-   ============================================================ */
-.bottom-section {
-  padding: 60px 0;
-  background-color: transparent;
-  position: relative;
-  z-index: 10;
-}
-
-.bottom-title {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #3d1f00;
-  margin-bottom: 8px;
-  line-height: 1.1;
-}
 
-.bottom-sub {
-  font-size: 0.95rem;
-  color: #555;
-  margin-bottom: 24px;
+.gallery-frame:hover img {
+  transform: scale(1.06);
 }
 
-/* ── Bulk Orders ── */
+/* Bulk Orders */
 .bulk-grid {
-  display: flex;
-  gap: 40px;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
 }
-.bulk-left {
-  flex: 1.2;
-}
+
 .bulk-icons {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
-  margin-top: 30px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
 }
+
 .b-icon {
   background: #fff;
-  border: 1px solid rgba(61, 31, 0, 0.1);
-  border-radius: 12px;
-  padding: 16px 8px;
+  border: 1px solid rgba(72, 33, 59, 0.1);
+  border-radius: 16px;
+  padding: 18px 10px;
   text-align: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  transition: transform 0.2s;
-}
-.b-icon:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
-.icon-emoji {
-  font-size: 1.5rem;
-  filter: sepia(1) hue-rotate(-20deg) saturate(3) brightness(0.7); /* Turns emojis brownish */
-}
-.b-icon small {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #3d1f00;
-  line-height: 1.2;
+  font-weight: 600;
+  font-size: 0.85rem;
 }
 
 .bulk-right {
-  flex: 1;
-  display: flex;
-  gap: 20px;
-  align-items: center;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
 }
+
 .bulk-img {
-  width: 200px;
-  height: 100%;
+  width: 100%;
+  height: 360px;
   object-fit: cover;
-  border-radius: 16px;
 }
+
 .bulk-quote {
-  flex: 1;
-  padding: 10px 0;
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  background: rgba(72, 33, 59, 0.9);
+  color: var(--apricot);
+  border-radius: 18px;
+  padding: 22px;
+  backdrop-filter: blur(8px);
 }
+
 .bulk-quote h3 {
-  font-size: 1.2rem;
-  color: #3d1f00;
-  margin-bottom: 8px;
-  font-weight: 800;
-  line-height: 1.2;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
 }
+
 .bulk-quote p {
-  font-size: 0.8rem;
-  color: #555;
-  margin-bottom: 16px;
-  line-height: 1.4;
+  font-size: 0.9rem;
+  color: rgba(251, 227, 204, 0.85);
+  margin-bottom: 14px;
 }
-.btn-dark-brown {
-  background: #4a2c11;
-  color: #fff;
-  padding: 14px 24px;
-  border-radius: 50px;
+
+.btn-plum-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--plum-ink);
   font-weight: 700;
   font-size: 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  transition: all 0.2s;
-  box-shadow: 0 4px 12px rgba(74, 44, 17, 0.3);
 }
-.btn-dark-brown:hover {
-  background: #3d1f00;
-  transform: translateY(-2px);
-}
-.wa-icon { font-size: 1.1rem; }
 
-/* ── Specials ── */
+/* Specials */
 .specials-header {
   display: flex;
-  justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 30px;
-}
-.btn-outline-small {
-  border: 1px solid #3d1f00;
-  color: #3d1f00;
-  padding: 10px 20px;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-.btn-outline-small:hover {
-  background: #3d1f00;
-  color: #fff;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
 }
 
 .specials-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.special-card {
-  background: #ffffff !important;
-  border-radius: 20px !important;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.05) !important;
-  border: 1px solid rgba(0,0,0,0.03) !important;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  transition: transform 0.3s ease;
-}
-.special-card:hover { transform: translateY(-4px); }
-.sc-content {
-  flex: 1;
-  padding: 24px;
-}
-.sc-content h3 {
-  color: #3d1f00 !important;
-  font-size: 1.25rem !important;
-  margin-bottom: 6px;
-}
-.sc-content p {
-  color: #666 !important;
-  margin-bottom: 16px;
-}
-.sc-link {
-  color: #d49a37 !important;
-  font-weight: 700;
-  text-decoration: none;
-}
-.sc-link:hover { text-decoration: underline; }
-.special-card img {
-  width: 140px;
-  height: 100%;
-  object-fit: cover;
-  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+  gap: 22px;
 }
 
-/* ── Experience ── */
-.exp-grid {
-  display: flex;
-  gap: 30px;
-  align-items: stretch;
+.special-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(72, 33, 59, 0.1);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  min-height: 200px;
 }
-.exp-col-1 {
-  flex: 1.2;
-}
-.exp-col-1 img {
-  width: 100%;
-  height: 100%;
-  min-height: 300px;
-  object-fit: cover;
-  border-radius: 16px;
-}
-.exp-col-2 {
-  flex: 1;
+
+.sc-content {
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 20px 0;
-}
-.exp-col-2 p {
-  font-size: 0.85rem;
-  color: #555;
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-.btn-dark-brown-small {
-  background: #4a2c11;
-  color: #fff;
-  padding: 10px 24px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  align-self: flex-start;
-  transition: all 0.2s;
-}
-.btn-dark-brown-small:hover { background: #3d1f00; }
-.exp-col-3 {
-  flex: 1;
-  display: flex;
-  gap: 16px;
-}
-.exp-side {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.exp-side img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 12px;
-}
-.exp-side small {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #3d1f00;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .bulk-grid { flex-direction: column; }
-  .specials-grid { grid-template-columns: repeat(2, 1fr); }
-  .exp-grid { flex-direction: column; }
-}
-@media (max-width: 768px) {
-  .bulk-icons { grid-template-columns: repeat(3, 1fr); }
-  .specials-grid { grid-template-columns: 1fr; }
-  .bulk-right { flex-direction: column; }
-  .bulk-img { width: 100%; height: 200px; }
-  .exp-col-3 { flex-direction: column; }
-}
-
-
-/* ============================================================
-   ULTRA-PREMIUM OVERRIDES FOR BOTTOM SECTIONS
-   ============================================================ */
-
-/* Advanced overlapping Bulk Layout */
-.bulk-grid {
-  align-items: center;
-}
-.bulk-right {
-  position: relative;
-  margin-top: 20px;
-}
-.bulk-img {
-  width: 100%;
-  height: 450px !important;
-  object-fit: cover;
-  border-radius: 24px !important;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.1);
-}
-.bulk-quote.glass-card {
-  position: absolute;
-  bottom: -30px;
-  left: -40px;
-  background: rgba(253, 244, 227, 0.95);
-  backdrop-filter: blur(20px);
-  padding: 40px;
-  border-radius: 24px;
-  box-shadow: 0 25px 50px rgba(61, 31, 0, 0.15), inset 0 2px 5px rgba(255,255,255,0.8);
-  border: 1px solid rgba(255,255,255,0.6);
-  max-width: 350px;
-  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-.bulk-quote.glass-card:hover {
-  transform: translateY(-10px) scale(1.02);
-}
-
-/* Polished Icons */
-.b-icon {
-  background: rgba(255,255,255,0.6) !important;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,1) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 10px 20px rgba(61, 31, 0, 0.04) !important;
-  padding: 24px 10px !important;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
-}
-.b-icon:hover {
-  transform: translateY(-8px) !important;
-  box-shadow: 0 20px 40px rgba(61, 31, 0, 0.08) !important;
-  background: #fff !important;
-}
-.icon-emoji {
-  font-size: 2rem !important;
+.sc-content h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.32rem;
+  color: var(--plum-ink);
   margin-bottom: 8px;
 }
 
-/* Premium Special Cards */
-.special-card {
-  background: #ffffff !important;
-  border-radius: 20px !important;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.05) !important;
-  border: 1px solid rgba(0,0,0,0.03) !important;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  transition: transform 0.3s ease;
-}
-/* Glass reflection overlay */
-.special-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(to bottom right, rgba(255,255,255,0.1), transparent 50%);
-  pointer-events: none;
-}
-.sc-content h3 {
-  color: #3d1f00 !important;
-  font-size: 1.25rem !important;
-  margin-bottom: 6px;
-}
 .sc-content p {
-  color: #666 !important;
-  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: rgba(72, 33, 59, 0.74);
+  margin-bottom: 14px;
+  line-height: 1.45;
 }
+
 .sc-link {
-  color: #d49a37 !important;
   font-weight: 700;
-  text-decoration: none;
+  font-size: 0.88rem;
+  color: var(--fruit);
 }
+
 .special-card img {
-  filter: drop-shadow(-10px 0 20px rgba(0,0,0,0.5)); /* Deep shadow on the food */
-  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-.special-card:hover img {
-  transform: scale(1.1) translateX(-10px);
-}
-
-/* Experience Image Upgrades */
-.exp-col-1 img, .exp-side img {
-  box-shadow: 0 20px 50px rgba(61, 31, 0, 0.15);
-  transition: transform 0.6s ease;
-}
-.exp-col-1:hover img, .exp-side:hover img {
-  transform: scale(1.02);
-}
-
-@media (max-width: 1024px) {
-  .bulk-quote.glass-card {
-    position: relative;
-    bottom: 0;
-    left: 0;
-    max-width: 100%;
-    margin-top: -50px; /* Still overlap upwards */
-  }
-}
-
-/* Hide reveal elements before GSAP initializes */
-
-
-@media (max-width: 1024px) {
-  .gallery-clean-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-}
-@media (max-width: 600px) {
-  .gallery-clean-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-
-/* === BEAUTIFUL COMPACT MOBILE DESIGN === */
-.cat-card-new img {
-  height: 220px !important; /* Make gallery images shorter and uniform */
   width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-@media (max-width: 768px) {
-  /* Convert huge stacked grids into beautiful horizontal swiping carousels */
-  .gallery-clean-grid, .specials-grid {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory;
-    gap: 15px !important;
-    padding-bottom: 20px;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
-    /* Hide scrollbar */
-    scrollbar-width: none; 
-  }
-  .gallery-clean-grid::-webkit-scrollbar, .specials-grid::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .cat-card-new, .special-card {
-    flex: 0 0 85% !important; /* Cards take up 85% of screen width, peeking next card */
-    scroll-snap-align: center;
-  }
-  
-  .cat-card-new img {
-    height: 180px !important; /* Even shorter on mobile */
-  }
-  
-  /* Make Bulk icons a neat scrollable row too instead of a massive block */
-  .bulk-icons {
-    display: flex !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory;
-    gap: 10px !important;
-    padding-bottom: 10px;
-    scrollbar-width: none;
-  }
-  .bulk-icons::-webkit-scrollbar { display: none; }
-  .b-icon {
-    flex: 0 0 40% !important;
-    scroll-snap-align: start;
-    padding: 15px 5px !important;
-  }
-
-  /* Make bottom sections overall padding tighter */
-  .bottom-section, #gallery {
-    padding: 40px 0 !important;
-  }
-  
-  /* Adjust fonts for compact elegance */
-  .section-title, .bottom-title {
-    font-size: 1.8rem !important;
-  }
-}
-
-
-/* === GALLERY: IMAGE-ONLY COMPACT CARDS === */
-.cat-card-new {
-  border-radius: 16px !important;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-}
-.cat-card-new:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
-}
-.cat-card-new img {
-  height: 180px !important;
-  width: 100% !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-/* Make gallery 4 cols but smaller overall */
-.gallery-clean-grid {
-  max-width: 900px !important;
-  margin: 0 auto !important;
-  gap: 16px !important;
-}
-
-@media (max-width: 768px) {
-  .cat-card-new img {
-    height: 150px !important;
-  }
-  .cat-card-new {
-    flex: 0 0 45% !important; /* Two cards visible on mobile swipe */
-  }
-}
-
-/* === ULTIMATE PARALLAX GALLERY === */
-#gallery {
-  background-color: transparent !important; /* Let the beautiful cream body bg show */
-  padding: 80px 0 !important;
-}
-
-.parallax-grid {
+/* Experience */
+.exp-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  max-width: 1100px;
-  margin: 0 auto;
+  grid-template-columns: 1fr 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
 }
 
-.plx-frame {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  height: 350px;
-  box-shadow: 0 15px 35px rgba(61, 31, 0, 0.08);
-  cursor: pointer;
-  transform: translateZ(0); /* Force hardware acceleration */
-}
-
-.plx-img {
-  position: absolute;
-  top: -15%; /* Start slightly above */
-  left: 0;
+.exp-col-1 img {
   width: 100%;
-  height: 130%; /* Taller than frame for parallax room */
+  height: 360px;
   object-fit: cover;
-  will-change: transform;
-}
-
-/* Optional: subtle hover zoom on top of parallax */
-.plx-frame:hover .plx-img {
-  filter: brightness(1.1);
-}
-
-@media (max-width: 900px) {
-  .parallax-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-  }
-  .plx-frame { height: 250px; }
-}
-@media (max-width: 500px) {
-  .parallax-grid {
-    grid-template-columns: 1fr; /* Single column on tiny phones for maximum impact */
-  }
-  .plx-frame { height: 280px; }
-}
-
-
-/* ============================================================
-   PERFECT CATEGORY SECTION (ISOLATED)
-   ============================================================ */
-.category-row-final {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 15px;
-}
-.category-card-final {
-  background: #fff !important;
-  border-radius: 16px !important;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(61, 31, 0, 0.05) !important;
-  cursor: pointer;
-  transition: transform 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-.category-card-final:hover { transform: translateY(-5px); }
-.category-card-final img {
-  width: 100% !important;
-  height: 140px !important;
-  object-fit: cover !important;
-  display: block;
-}
-.category-info-final {
-  padding: 15px !important;
-  text-align: center !important;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.category-info-final h3 {
-  font-size: 1.05rem !important;
-  color: #3d1f00 !important;
-  margin-bottom: 6px !important;
-  font-weight: 800 !important;
-}
-.category-info-final p {
-  font-size: 0.75rem !important;
-  color: #777 !important;
-  margin-bottom: 12px !important;
-  flex: 1;
-}
-.cat-arrow-final {
-  background: #4a2c11 !important;
-  color: #fff !important;
-  width: 24px !important;
-  height: 24px !important;
-  line-height: 24px !important;
-  text-align: center !important;
-  border-radius: 50% !important;
-  font-size: 0.7rem !important;
-  margin: 0 auto !important;
-}
-
-/* Make it a swipeable carousel on mobile like the others */
-@media (max-width: 1024px) {
-  .category-row-final { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-}
-@media (max-width: 768px) {
-  .category-row-final {
-    display: flex !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 20px !important;
-    gap: 15px !important;
-    scrollbar-width: none;
-  }
-  .category-row-final::-webkit-scrollbar { display: none; }
-  .category-card-final {
-    flex: 0 0 60% !important;
-    scroll-snap-align: center;
-  }
-}
-
-
-/* === MOBILE FRIENDLY EXPERIENCE SECTION === */
-@media (max-width: 1024px) {
-  .exp-grid {
-    flex-direction: column !important;
-    text-align: center;
-  }
-  .exp-col-1 img {
-    height: 350px !important;
-  }
-  .exp-col-2 {
-    align-items: center !important;
-  }
-  .exp-col-3 {
-    flex-direction: row !important;
-    gap: 15px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .exp-col-1 img {
-    height: 250px !important;
-  }
-  .exp-col-3 {
-    flex-direction: row !important; /* Keep them side-by-side even on mobile for better look */
-  }
-  .exp-side img {
-    height: 180px !important;
-  }
-}
-
-/* ============================================================
-   ULTIMATE 3D & GLASSMORPHIC HERO OVERRIDES
-   ============================================================ */
-
-/* 1. Make the Cake float in 3D */
-@keyframes float3D {
-  0% { transform: translateY(0px) rotateZ(0deg) scale(1); }
-  50% { transform: translateY(-15px) rotateZ(1deg) scale(1.02); }
-  100% { transform: translateY(0px) rotateZ(0deg) scale(1); }
-}
-
-.hero-cake-img {
-  animation: float3D 6s ease-in-out infinite;
-  filter: drop-shadow(-20px 20px 30px rgba(61, 31, 0, 0.15)); /* Realistic 3D shadow */
-  object-fit: contain !important; /* Ensure the whole cake is visible */
-  object-position: right center !important;
-}
-
-/* 2. Frosted Glass Container for Text */
-.hero-content-glass {
-  background: rgba(255, 255, 255, 0.4) !important;
-  backdrop-filter: blur(25px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(25px) saturate(150%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.8) !important;
-  box-shadow: 0 30px 60px rgba(61, 31, 0, 0.08), inset 0 2px 10px rgba(255, 255, 255, 1) !important;
-  padding: 50px 60px !important;
-  border-radius: 32px !important;
-  max-width: 700px !important;
-  text-align: left !important;
-  position: relative;
-  z-index: 20;
-}
-
-/* Update button for 3D pop */
-.btn-whatsapp-glossy {
-  box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3), inset 0 2px 5px rgba(255,255,255,0.5) !important;
-  transform: translateZ(0);
-  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-.btn-whatsapp-glossy:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 25px 40px rgba(37, 211, 102, 0.4), inset 0 2px 5px rgba(255,255,255,0.5) !important;
-}
-
-/* 3. Perfect Mobile Friendly Design */
-@media (max-width: 1024px) {
-  .hero-content-glass {
-    padding: 30px !important;
-    margin-top: 60px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  #hero {
-    height: auto !important;
-    min-height: 100vh !important;
-    display: flex !important;
-    flex-direction: column !important;
-    padding-top: 80px !important;
-  }
-  
-  /* Fix the section-inner wrapper on mobile so it stacks */
-  #hero .section-inner {
-    height: auto !important;
-    flex-direction: column !important;
-    align-items: center !important;
-  }
-
-  .hero-content-glass {
-    text-align: center !important;
-    padding: 30px 20px !important;
-    margin-top: 20px !important;
-    width: 100% !important;
-  }
-  
-  .hero-btns {
-    justify-content: center !important;
-  }
-
-  /* Fix the Cake Image on Mobile so it sits perfectly below text */
-  .hero-image-container {
-    position: relative !important;
-    width: 100% !important;
-    height: 350px !important;
-    margin-top: -30px !important; /* Pull it slightly under the glass card for overlap effect */
-    z-index: 5 !important;
-  }
-  
-  .hero-cake-img {
-    object-position: center !important;
-    transform: scale(1.1) !important; /* Pop it a bit more on mobile */
-  }
-  
-  /* Remove the side fade mask on mobile so the whole cake is visible */
-  .hero-glass-fade {
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
-  }
-}
-
-/* GUARANTEE MOBILE LAYOUT ORDER */
-@media (max-width: 768px) {
-  #hero {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-  /* Force text wrapper to be first, cake image to be second */
-  #hero > .section-inner {
-    order: 1 !important;
-  }
-  #hero > .hero-image-container {
-    order: 2 !important;
-  }
-}
-
-
-/* === BULLETPROOF HERO ALIGNMENT === */
-/* Force absolute left alignment for desktop and tablet screens (anything larger than a phone) */
-@media (min-width: 769px) {
-  #hero .section-inner {
-    justify-content: flex-start !important;
-    padding-left: 20px !important; /* Match logo padding */
-  }
-  .hero-content-glass {
-    margin: 0 !important; /* Remove any centering margins */
-    text-align: left !important;
-  }
-  .hero-btns {
-    justify-content: flex-start !important;
-  }
-}
-
-/* On pure mobile, center the text nicely since it stacks above the image */
-@media (max-width: 768px) {
-  #hero .section-inner {
-    justify-content: flex-start !important;
-    padding-top: 100px !important;
-  }
-  .hero-content-glass {
-    margin: 0 auto !important;
-    text-align: center !important;
-  }
-}
-
-
-/* === CRITICAL HEADER FIX === */
-.nav-inner {
-  justify-content: space-between !important; /* Pushes Logo to left, Button to right */
-}
-
-/* === CRITICAL HERO ALIGNMENT FIX === */
-#hero .section-inner {
-  width: 100% !important; /* Forces it to fill screen, allowing contents to align left */
-}
-
-/* Optional: Add some abstract 3D floating glass orbs in the background since cake is gone */
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
-  backdrop-filter: blur(10px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.05), inset 0 0 20px rgba(255,255,255,0.5);
-  animation: float3D 8s infinite ease-in-out alternate;
-  z-index: 1;
-}
-.orb-1 {
-  width: 300px; height: 300px;
-  top: 10%; right: 15%;
-  animation-delay: 0s;
-}
-.orb-2 {
-  width: 150px; height: 150px;
-  bottom: 20%; right: 40%;
-  animation-delay: -3s;
-}
-.orb-3 {
-  width: 200px; height: 200px;
-  top: 40%; left: 10%;
-  animation-delay: -5s;
-}
-
-
-/* === EPIC HERO UPGRADES === */
-
-/* 1. Vibrant Mesh Gradient Background to make Glassmorphism Pop */
-#hero {
-  background: 
-    radial-gradient(at 10% 0%, rgba(247, 219, 167, 0.8) 0px, transparent 50%),
-    radial-gradient(at 90% 10%, rgba(255, 201, 168, 0.7) 0px, transparent 50%),
-    radial-gradient(at 90% 90%, rgba(255, 228, 204, 0.8) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(230, 210, 180, 0.6) 0px, transparent 50%),
-    #FDF4E3 !important;
-  background-size: 200% 200% !important;
-  animation: meshFlow 15s ease infinite !important;
-  overflow: hidden;
-}
-
-@keyframes meshFlow {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
-}
-
-/* 2. The 3D Showcase Container */
-.hero-3d-showcase {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 50vw;
-  max-width: 650px;
-  height: 80vh;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-/* 3. The Majestic Floating Cake */
-.epic-floating-cake {
-  width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 40px 50px rgba(61, 31, 0, 0.35)); /* Massive, soft, realistic shadow */
-  animation: epicLevitate 6s ease-in-out infinite;
-  z-index: 3;
-}
-
-@keyframes epicLevitate {
-  0% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-30px) rotate(2deg); filter: drop-shadow(0 60px 60px rgba(61, 31, 0, 0.25)); }
-  100% { transform: translateY(0) rotate(-2deg); }
-}
-
-/* 4. Glowing Aura Behind Cake */
-.cake-aura {
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
-  border-radius: 50%;
-  z-index: 2;
-  animation: pulseAura 4s ease-in-out infinite alternate;
-}
-
-@keyframes pulseAura {
-  0% { transform: scale(1); opacity: 0.5; }
-  100% { transform: scale(1.2); opacity: 0.8; }
-}
-
-/* 5. Depth of Field Floating Glass Elements */
-.glass-float {
-  position: absolute;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.5);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-  z-index: 4;
-}
-
-.float-sm1 {
-  width: 40px; height: 40px;
-  top: 15%; left: 10%;
-  animation: floatFast 4s ease-in-out infinite;
-}
-.float-sm2 {
-  width: 60px; height: 60px;
-  bottom: 20%; right: 15%;
-  animation: floatFast 5s ease-in-out infinite reverse;
-}
-.float-md {
-  width: 120px; height: 120px;
-  top: 25%; right: 5%;
-  filter: blur(3px); /* Out of focus foreground effect */
-  animation: floatSlow 8s ease-in-out infinite;
-  z-index: 6; /* Over cake */
-}
-
-@keyframes floatFast {
-  0% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-20px) rotate(10deg); }
-  100% { transform: translateY(0) rotate(0); }
-}
-@keyframes floatSlow {
-  0% { transform: translate(0, 0); }
-  50% { transform: translate(-30px, 30px); }
-  100% { transform: translate(0, 0); }
-}
-
-/* 6. Perfect Mobile Layout for Epic Showcase */
-@media (max-width: 1024px) {
-  .hero-3d-showcase { width: 45vw; right: 2%; }
-}
-@media (max-width: 768px) {
-  .hero-3d-showcase {
-    position: relative;
-    width: 100%;
-    right: 0;
-    top: 0;
-    transform: none;
-    height: 400px;
-    margin-top: 20px;
-  }
-  .epic-floating-cake { width: 80%; }
-}
-
-
-/* === BULLETPROOF HERO STRUCTURE === */
-
-/* DESKTOP LAYOUT */
-@media (min-width: 769px) {
-  .hero-inner-wrapper {
-    height: 100vh !important;
-    display: flex !important;
-    align-items: center !important;
-    position: relative;
-    z-index: 10;
-  }
-}
-
-/* MOBILE LAYOUT - TOTAL OVERRIDE */
-@media (max-width: 768px) {
-  #hero {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    height: auto !important;
-    min-height: 100vh !important;
-    padding-top: 100px !important; /* Space for navbar */
-    overflow-x: hidden !important;
-  }
-  
-  /* 1. TEXT ON TOP */
-  .hero-inner-wrapper {
-    order: 1 !important;
-    position: relative !important;
-    width: 100% !important;
-    height: auto !important; /* NO MORE 100VH ON MOBILE */
-    display: block !important; /* Remove flex centering so it stacks naturally */
-    padding: 0 20px !important;
-    z-index: 10 !important;
-  }
-  
-  .hero-content-glass {
-    position: relative !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    text-align: center !important; /* Perfectly centered text */
-    padding: 30px 20px !important;
-  }
-
-  .hero-btns {
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-    gap: 15px !important;
-  }
-  
-  /* 2. CAKE ON BOTTOM */
-  .hero-3d-showcase {
-    order: 2 !important; /* Force it below text */
-    position: relative !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 320px !important;
-    right: auto !important;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
-    margin: 30px auto 40px !important;
-    z-index: 5 !important;
-  }
-  
-  .epic-floating-cake {
-    width: 80% !important;
-    max-width: 280px !important;
-    margin: 0 auto !important;
-  }
-  
-  .cake-aura {
-    width: 250px !important;
-    height: 250px !important;
-  }
-}
-
-
-/* ============================================================
-   ULTRA CLEAN, PREMIUM HERO (NO GLASS, PERFECT RESPONSIVENESS)
-   ============================================================ */
-
-/* 1. Reset the Background to Clean Cream */
-#hero {
-  background: #FDF4E3 !important; /* Beautiful pure cream */
-  animation: none !important; /* No crazy moving colors */
-}
-
-/* Remove all floating orbs and auras */
-.cake-aura, .glass-float, .hero-orb {
-  display: none !important;
-}
-
-/* 2. Strip the Glass Card and Make the Content Box Smaller */
-.hero-content-glass {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  max-width: 550px !important; /* Made the box significantly smaller and tighter */
-}
-
-/* 3. Style the Rectangular Cake Photo to look Premium */
-.hero-3d-showcase {
-  position: relative !important;
-  top: auto !important;
-  right: auto !important;
-  transform: none !important;
-  width: 45vw !important; /* Scale dynamically */
-  max-width: 550px !important;
-  height: auto !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.epic-floating-cake {
-  width: 100% !important;
-  height: auto !important;
-  border-radius: 24px !important; /* Smooth premium corners */
-  object-fit: cover !important;
-  filter: none !important;
-  box-shadow: 0 25px 50px rgba(61, 31, 0, 0.15) !important; /* Clean photo shadow */
-  animation: elegantFloat 6s ease-in-out infinite !important; /* Subtle, professional float */
-}
-
-@keyframes elegantFloat {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-15px); }
-  100% { transform: translateY(0px); }
-}
-
-/* 4. Desktop Layout Enforcement */
-@media (min-width: 1025px) {
-  #hero {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 100px 5% 50px !important; /* Clean spacing */
-  }
-  .hero-inner-wrapper {
-    width: auto !important;
-    flex: 1 !important;
-    padding-left: 20px !important;
-  }
-}
-
-/* 5. Tablet Layout Enforcement (iOS/Android Tabs) */
-@media (min-width: 769px) and (max-width: 1024px) {
-  #hero {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 100px 20px 50px !important;
-  }
-  .hero-inner-wrapper {
-    flex: 1 !important;
-    padding-left: 0 !important;
-  }
-  .hero-content-glass {
-    max-width: 450px !important;
-  }
-  .hero-3d-showcase {
-    width: 40vw !important;
-  }
-}
-
-/* 6. Mobile Layout Enforcement (iOS/Android Phones) */
-@media (max-width: 768px) {
-  #hero {
-    display: flex !important;
-    flex-direction: column !important;
-    padding: 120px 20px 60px !important; /* Push below header */
-  }
-  
-  .hero-inner-wrapper {
-    width: 100% !important;
-    padding: 0 !important;
-    order: 1 !important;
-  }
-  
-  .hero-content-glass {
-    max-width: 100% !important;
-    text-align: center !important;
-    margin: 0 auto !important;
-  }
-  
-  .hero-btns {
-    justify-content: center !important;
-  }
-  
-  .hero-3d-showcase {
-    order: 2 !important;
-    width: 90% !important;
-    max-width: 400px !important;
-    margin: 40px auto 0 !important; /* Space between text and image */
-  }
-}
-
-/* GUARANTEE DESKTOP/TABLET ORDER */
-@media (min-width: 769px) {
-  #hero .hero-inner-wrapper {
-    order: 1 !important;
-  }
-  #hero .hero-3d-showcase {
-    order: 2 !important;
-    margin-left: auto !important;
-  }
-}
-
-
-/* === COOL PREMIUM BACKGROUND & TEXT FIX === */
-
-/* 1. Cool Aurora Background */
-#hero {
-  /* A very soft, slow-moving, elegant multi-color cream gradient */
-  background: linear-gradient(-45deg, #FDF4E3, #fff8f0, #f7e8cf, #fdf8f0) !important;
-  background-size: 400% 400% !important;
-  animation: coolAurora 15s ease infinite !important;
-}
-
-@keyframes coolAurora {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* 2. Hide scroll-explore in CSS just in case regex missed it */
-.scroll-explore {
-  display: none !important;
-}
-
-/* 3. Give the trust strip some breathing room so it doesn't look cramped */
-.trust-strip-glass {
-  margin-top: 40px !important;
-  padding-top: 30px !important;
-  border-top: 1px solid rgba(61, 31, 0, 0.1) !important;
-}
-
-.trust-item span {
-  font-weight: 700 !important; /* Make the text slightly bolder and cleaner */
-  color: #5c2f10 !important;
-}
-
-/* ============================================================
-   MASTER MOBILE, TABLET & SPACING OVERRIDES
-   ============================================================ */
-
-/* 1. REDUCE SPACE BETWEEN SECTIONS GLOBALLY */
-section, #hero, #looking-for, #gallery, #bulk, #specials, #experience {
-  padding: 60px 0 !important; /* Tighter on desktop */
-}
-
-@media (max-width: 1024px) {
-  section, #hero, #looking-for, #gallery, #bulk, #specials, #experience {
-    padding: 40px 0 !important; /* Very tight on mobile/tablet */
-  }
-  .section-title { margin-bottom: 5px !important; font-size: 2rem !important; }
-  .section-sub { margin-bottom: 25px !important; }
-}
-
-/* 2. FLAWLESS MOBILE/TABLET HERO */
-@media (max-width: 1024px) {
-  #hero {
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-height: 85vh !important;
-    overflow: hidden !important;
-  }
-  
-  /* Cake becomes background */
-  #hero .hero-3d-showcase {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    z-index: 1 !important;
-    margin: 0 !important;
-    opacity: 0.15 !important; /* Heavily faded for text readability */
-    pointer-events: none !important;
-  }
-  
-  #hero .epic-floating-cake {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    animation: none !important;
-  }
-  
-  /* Text strict on top */
-  #hero .hero-inner-wrapper {
-    position: relative !important;
-    z-index: 10 !important;
-    width: 100% !important;
-    height: auto !important;
-    padding: 0 20px !important;
-  }
-  
-  #hero .hero-content-glass {
-    background: transparent !important;
-    width: 100% !important;
-    max-width: 500px !important;
-    margin: 0 auto !important;
-    text-align: center !important;
-  }
-  #hero .hero-btns { justify-content: center !important; }
-}
-
-/* 3. APP-STYLE CATEGORY CARDS (Text over Image) */
-@media (max-width: 1024px) {
-  .category-row-final {
-    display: flex !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory;
-    gap: 15px !important;
-    padding-bottom: 15px !important;
-    scrollbar-width: none;
-  }
-  .category-row-final::-webkit-scrollbar { display: none; }
-  
-  .category-card-final {
-    flex: 0 0 65% !important;
-    scroll-snap-align: center;
-    position: relative !important;
-    height: 250px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-end !important;
-    border: none !important;
-  }
-  
-  .category-card-final img {
-    position: absolute !important;
-    top: 0 !important; left: 0 !important;
-    width: 100% !important; height: 100% !important;
-    object-fit: cover !important;
-    z-index: 1 !important;
-  }
-  
-  .category-info-final {
-    position: relative !important;
-    z-index: 2 !important;
-    background: linear-gradient(to top, rgba(30,15,0,0.9) 0%, rgba(30,15,0,0.4) 60%, transparent 100%) !important;
-    padding: 15px !important;
-    text-align: center !important;
-    height: auto !important;
-  }
-  
-  .category-info-final h3 { color: #fff !important; font-size: 1.1rem !important; margin-bottom: 4px !important; }
-  .category-info-final p { color: #f0e6d2 !important; font-size: 0.8rem !important; margin-bottom: 8px !important; display: block !important; }
-  .cat-arrow-final { display: none !important; /* Hide arrow to save space */ }
-}
-
-/* 4. GALLERY & SPECIALS (Fix Mobile Layout) */
-@media (max-width: 1024px) {
-  .gallery-clean-grid, .specials-grid, .bulk-icons {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory;
-    gap: 15px !important;
-    padding-bottom: 15px !important;
-    scrollbar-width: none;
-  }
-  .gallery-clean-grid::-webkit-scrollbar, .specials-grid::-webkit-scrollbar, .bulk-icons::-webkit-scrollbar { display: none; }
-  
-  /* Make gallery just clean images */
-  .cat-card-new {
-    flex: 0 0 50% !important;
-    scroll-snap-align: center;
-    height: 180px !important;
-  }
-  .cat-card-new img {
-    height: 100% !important;
-  }
-  
-  /* Make specials clean white cards */
-  .special-card {
-    flex: 0 0 75% !important;
-    scroll-snap-align: center;
-    background: #fff !important;
-    padding: 15px !important;
-  }
-}
-
-
-/* === ULTRA COOL 3D BACKGROUND & EFFECTS === */
-
-/* 1. Deep 3D Apple-Style Background Aura */
-#hero {
-  position: relative !important;
-  background: #FDF4E3 !important;
-  overflow: hidden !important;
-  z-index: 1;
-}
-
-#hero::before, #hero::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  z-index: -1; /* Strictly behind all content */
-  animation: floatAura 20s infinite ease-in-out alternate;
-  pointer-events: none;
-}
-
-#hero::before {
-  width: 70vw; height: 70vw;
-  max-width: 800px; max-height: 800px;
-  background: radial-gradient(circle, rgba(235, 185, 130, 0.4) 0%, rgba(253, 244, 227, 0) 70%);
-  top: -20%; left: -10%;
-}
-
-#hero::after {
-  width: 60vw; height: 60vw;
-  max-width: 600px; max-height: 600px;
-  background: radial-gradient(circle, rgba(255, 210, 160, 0.35) 0%, rgba(253, 244, 227, 0) 70%);
-  bottom: -10%; right: -5%;
-  animation-delay: -10s;
-}
-
-@keyframes floatAura {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(5%, 10%) scale(1.1); }
-  100% { transform: translate(-5%, 5%) scale(0.9); }
-}
-
-/* 2. Genuine 3D Tilt levitation for the Cake Photo (Desktop Only) */
-@media (min-width: 1025px) {
-  .hero-3d-showcase {
-    perspective: 1200px !important; /* Enables 3D space */
-  }
-  
-  .epic-floating-cake {
-    transform-style: preserve-3d !important;
-    animation: true3DLevitate 8s ease-in-out infinite !important;
-    box-shadow: 
-      -20px 30px 60px rgba(61, 31, 0, 0.15),
-      inset 0 0 0 1px rgba(255,255,255,0.4) !important; /* Premium 3D lighting edge */
-  }
-  
-  @keyframes true3DLevitate {
-    0% { transform: translateY(0) rotateX(6deg) rotateY(-8deg); }
-    50% { transform: translateY(-20px) rotateX(-2deg) rotateY(4deg); box-shadow: -10px 40px 70px rgba(61, 31, 0, 0.1); }
-    100% { transform: translateY(0) rotateX(6deg) rotateY(-8deg); }
-  }
-}
-
-/* === FIX: REMOVE WEIRD 3D TILT FROM PHOTO === */
-@media (min-width: 1025px) {
-  .hero-3d-showcase {
-    perspective: none !important;
-  }
-  .epic-floating-cake {
-    transform-style: flat !important;
-    animation: elegantFloat 6s ease-in-out infinite !important;
-    box-shadow: 0 25px 50px rgba(61, 31, 0, 0.15) !important;
-  }
-}
-
-
-/* ============================================================
-   ULTIMATE PREMIUM POLISH (THE "BEST WEBSITE" DESIGN SYSTEM)
-   ============================================================ */
-
-:root {
-  --primary-brown: #3d1f00;
-  --gold-accent: #c18f59;
-  --cream-bg: #FDF4E3;
-  --pure-white: #ffffff;
-  --premium-shadow: 0 15px 35px rgba(61, 31, 0, 0.06);
-  --hover-shadow: 0 20px 45px rgba(61, 31, 0, 0.12);
-  --radius: 24px;
-}
-
-/* 1. Global Smoothing & Colors */
-body, html {
-  background-color: var(--cream-bg) !important;
-  color: var(--primary-brown) !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-  overflow-x: hidden !important;
-}
-
-h1, h2, h3, h4 {
-  color: var(--primary-brown) !important;
-  letter-spacing: -0.02em !important;
-}
-
-/* 2. Standardize ALL Cards across the entire website for absolute perfection */
-.special-card, .cat-card-new, .category-card-final, .bulk-image-card {
-  border-radius: var(--radius) !important;
-  box-shadow: var(--premium-shadow) !important;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease !important;
-  background: var(--pure-white) !important;
-  border: none !important;
-  overflow: hidden !important;
-}
-
-/* Hover lift effect for Desktop only */
-@media (min-width: 1025px) {
-  .special-card:hover, .cat-card-new:hover, .category-card-final:hover, .bulk-image-card:hover {
-    transform: translateY(-8px) !important;
-    box-shadow: var(--hover-shadow) !important;
-  }
-}
-
-/* 3. Premium Buttons */
-.btn-primary, .nav-wa {
-  background: linear-gradient(135deg, #25D366, #1db954) !important;
-  border-radius: 50px !important;
-  border: none !important;
-  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3) !important;
-  font-weight: 700 !important;
-  transition: all 0.3s ease !important;
-}
-
-.btn-primary:hover, .nav-wa:hover {
-  transform: translateY(-3px) scale(1.02) !important;
-  box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4) !important;
-}
-
-.btn-secondary {
-  background: var(--pure-white) !important;
-  color: var(--primary-brown) !important;
-  border-radius: 50px !important;
-  box-shadow: var(--premium-shadow) !important;
-  font-weight: 700 !important;
-  transition: all 0.3s ease !important;
-}
-
-.btn-secondary:hover {
-  transform: translateY(-3px) scale(1.02) !important;
-  box-shadow: var(--hover-shadow) !important;
-}
-
-/* 4. Scrollbar Elegance */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--cream-bg); }
-::-webkit-scrollbar-thumb { background: rgba(193, 143, 89, 0.5); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--gold-accent); }
-
-
-/* ============================================================
-   CENTERED HERO WITH FLUID 3D BACKGROUND
-   ============================================================ */
-
-/* Force Centered Layout */
-#hero {
-  position: relative !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 100vh !important;
-  overflow: hidden !important;
-  padding: 0 20px !important;
-  background-color: #FDF4E3 !important;
-}
-
-.hero-inner-wrapper {
-  position: relative !important;
-  z-index: 10 !important;
-  width: 100% !important;
-  max-width: 900px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  order: unset !important;
-}
-
-.hero-content-glass {
-  width: 100% !important;
-  max-width: 100% !important;
-  text-align: center !important;
-  padding: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-/* Make text huge and premium */
-.hero-content-glass h1 {
-  font-size: clamp(3.5rem, 8vw, 6rem) !important;
-  line-height: 1.05 !important;
-  text-align: center !important;
-  margin-bottom: 20px !important;
-}
-
-.hero-content-glass p {
-  text-align: center !important;
-  max-width: 600px !important;
-  margin: 0 auto 30px auto !important;
-  font-size: 1.2rem !important;
-}
-
-.hero-btns {
-  justify-content: center !important;
-  gap: 20px !important;
-}
-
-/* FLUID 3D ORGANIC BACKGROUND BLOBS */
-.hero-blob {
-  position: absolute !important;
-  border-radius: 50% !important;
-  filter: blur(80px) !important;
-  z-index: 0 !important;
-  animation: morphBlob 20s infinite alternate ease-in-out !important;
-  pointer-events: none !important;
-}
-
-.blob-1 {
-  width: 50vw !important; height: 50vw !important;
-  max-width: 800px !important; max-height: 800px !important;
-  background: rgba(220, 165, 100, 0.4) !important; /* Deep Gold/Brown */
-  top: -10% !important; left: -10% !important;
-}
-
-.blob-2 {
-  width: 60vw !important; height: 60vw !important;
-  max-width: 900px !important; max-height: 900px !important;
-  background: rgba(255, 230, 190, 0.6) !important; /* Soft Peach */
-  bottom: -20% !important; right: -10% !important;
-  animation-delay: -7s !important;
-}
-
-.blob-3 {
-  width: 40vw !important; height: 40vw !important;
-  max-width: 600px !important; max-height: 600px !important;
-  background: rgba(255, 255, 255, 0.7) !important; /* Bright Highlight */
-  top: 40% !important; left: 40% !important;
-  animation-delay: -14s !important;
-}
-
-@keyframes morphBlob {
-  0% { transform: scale(1) translate(0, 0) rotate(0deg); }
-  50% { transform: scale(1.3) translate(10vw, 5vw) rotate(90deg); }
-  100% { transform: scale(0.9) translate(-5vw, -10vw) rotate(180deg); }
-}
-
-/* Hide the old static auras */
-#hero::before, #hero::after { display: none !important; }
-
-/* ============================================================
-   REFINEMENTS: RR BAKERY, HEADER, TRUST STRIP & COLOR
-   ============================================================ */
-
-/* 1. Reduce Header Size */
-.nav-inner {
-  padding: 10px 24px !important;
-  min-height: 60px !important;
-  align-items: center !important;
-}
-.navbar {
-  padding: 0 !important;
-  background: rgba(253, 244, 227, 0.8) !important;
-  backdrop-filter: blur(15px) !important;
-}
-
-/* 2. Excellent Logo Typography */
-.logo {
-  display: flex !important;
-  align-items: baseline !important;
-  gap: 6px !important;
-  text-decoration: none !important;
-}
-.logo-rr {
-  font-family: "Playfair Display", serif !important;
-  font-size: 2.2rem !important;
-  font-weight: 900 !important;
-  letter-spacing: -1px !important;
-  /* Beautiful Vibrant Gradient */
-  background: linear-gradient(135deg, #ff3366, #ff7b00) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-.logo-bakery {
-  font-family: "Playfair Display", serif !important;
-  font-size: 1.8rem !important;
-  font-weight: 500 !important;
-  font-style: italic !important;
-  color: #3d1f00 !important;
-  letter-spacing: 0.5px !important;
-}
-
-/* 3. Center the 4-Word Trust Strip */
-.trust-strip-glass {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important; /* Perfect Center */
-  align-items: center !important;
-  gap: 30px !important;
-  margin: 40px auto 0 !important;
-  width: 100% !important;
-  border-top: 1px solid rgba(61, 31, 0, 0.1) !important;
-  padding-top: 25px !important;
-}
-
-/* 4. Inject Colorful 3D "Coolness" to the background */
-/* We update the blob colors to be way more vibrant and cool */
-.blob-1 {
-  background: rgba(255, 123, 0, 0.35) !important; /* Vibrant Orange */
-}
-.blob-2 {
-  background: rgba(255, 51, 102, 0.25) !important; /* Hot Pink/Magenta */
-}
-.blob-3 {
-  background: rgba(0, 204, 255, 0.25) !important; /* Electric Blue/Teal */
-}
-
-/* Add a gorgeous gradient to the main Hero Text to match the cool vibe */
-.hero-content-glass h1 {
-  background: linear-gradient(135deg, #3d1f00 20%, #7a2800 50%, #3d1f00 80%) !important;
-  background-size: 200% auto !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  animation: shineText 6s linear infinite !important;
-}
-
-@keyframes shineText {
-  to { background-position: 200% center; }
-}
-
-/* ============================================================
-   ULTRA 3D PREMIUM "WHY BUY FROM US" SECTION
-   ============================================================ */
-
-/* Stage Setup for 3D Cards */
-.why-right {
-  display: flex !important;
-  gap: 30px !important;
-  align-items: center !important;
-  perspective: 1200px !important; /* The 3D Camera */
-  transform-style: preserve-3d !important;
-  padding: 40px 0 !important;
-}
-
-/* Base Card Reset */
-.route-box {
-  border-radius: 24px !important;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  border: none !important;
-  position: relative !important;
-}
-
-/* 1. TRADITIONAL ROUTE (The "Bad" Route) */
-.route-box.traditional {
-  background: #f5f5f5 !important;
-  transform: scale(0.9) translateZ(-50px) rotateY(15deg) !important; /* Pushed back, tilted away */
-  opacity: 0.6 !important;
-  filter: grayscale(0.8) !important;
-  box-shadow: -10px 20px 30px rgba(0,0,0,0.05), inset 0 0 20px rgba(0,0,0,0.02) !important;
-}
-.route-box.traditional:hover {
-  opacity: 0.9 !important;
-  transform: scale(0.95) translateZ(-20px) rotateY(5deg) !important;
-}
-.route-box.traditional .route-header {
-  background: #777 !important;
-  border-radius: 24px 24px 0 0 !important;
-}
-
-/* 2. OUR ROUTE (The "Premium 3D" Route) */
-.route-box.our-route {
-  background: linear-gradient(145deg, #ffffff, #fffaf0) !important;
-  transform: scale(1.15) translateZ(40px) rotateY(-5deg) !important; /* Popping out, tilted towards user */
-  box-shadow: 
-    -30px 40px 70px rgba(61, 31, 0, 0.2), /* Massive deep shadow */
-    0 0 0 2px #c18f59, /* Elegant gold trim */
-    inset 0 0 30px rgba(255,255,255,1) !important; /* Inner highlight */
-  z-index: 10 !important;
-}
-.route-box.our-route::before {
-  content: '';
-  position: absolute;
-  top: -10%; left: -10%;
-  width: 120%; height: 120%;
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 60%);
-  z-index: -1;
-  pointer-events: none;
-  animation: pulseGold 3s infinite alternate;
-}
-.route-box.our-route .route-header {
-  background: linear-gradient(135deg, #3d1f00, #7a2800) !important;
-  border-radius: 24px 24px 0 0 !important;
-  font-weight: 800 !important;
-  letter-spacing: 1px !important;
-  text-transform: uppercase !important;
-}
-.route-box.our-route:hover {
-  transform: scale(1.2) translateZ(60px) rotateY(0deg) !important;
-  box-shadow: -40px 50px 90px rgba(61, 31, 0, 0.25), 0 0 0 2px #c18f59 !important;
-}
-
-@keyframes pulseGold {
-  0% { transform: scale(1); opacity: 0.5; }
-  100% { transform: scale(1.1); opacity: 1; }
-}
-
-/* 3. 3D FEATURE ICONS (Left Side) */
-.why-icon-circle {
-  width: 60px !important;
-  height: 60px !important;
-  background: linear-gradient(135deg, #ffffff, #f3ebd8) !important;
-  border-radius: 50% !important;
-  box-shadow: 
-    10px 10px 20px rgba(61, 31, 0, 0.08), 
-    -10px -10px 20px rgba(255,255,255,1), 
-    inset 2px 2px 5px rgba(255,255,255,1) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-size: 1.5rem !important;
-  margin-bottom: 15px !important;
-  animation: floatOrb 4s infinite alternate ease-in-out !important;
-}
-
-.why-item:nth-child(2) .why-icon-circle { animation-delay: -1s !important; }
-.why-item:nth-child(3) .why-icon-circle { animation-delay: -2s !important; }
-.why-item:nth-child(4) .why-icon-circle { animation-delay: -3s !important; }
-
-@keyframes floatOrb {
-  0% { transform: translateY(0) scale(1); }
-  100% { transform: translateY(-10px) scale(1.05); box-shadow: 15px 25px 30px rgba(61, 31, 0, 0.1), -10px -10px 20px rgba(255,255,255,1); }
-}
-
-/* Mobile Fix for 3D Stage */
-@media (max-width: 1024px) {
-  .why-right {
-    flex-direction: column !important;
-    perspective: none !important;
-    transform-style: flat !important;
-  }
-  .route-box.traditional {
-    transform: scale(0.95) !important;
-    opacity: 0.8 !important;
-  }
-  .route-box.our-route {
-    transform: scale(1.05) !important;
-    margin-top: 10px !important;
-  }
-}
-
-
-/* ============================================================
-   COLORFUL UPGRADE FOR "WHY BUY FROM US" SECTION
-   ============================================================ */
-
-/* 1. Vibrant Gradient Icons */
-.why-item:nth-child(1) .why-icon-circle {
-  background: linear-gradient(135deg, #ff7e5f, #feb47b) !important; /* Coral to Orange */
-  box-shadow: 0 15px 25px rgba(255, 126, 95, 0.4), inset -2px -2px 6px rgba(0,0,0,0.1), inset 2px 2px 6px rgba(255,255,255,0.4) !important;
-}
-
-.why-item:nth-child(2) .why-icon-circle {
-  background: linear-gradient(135deg, #11998e, #38ef7d) !important; /* Emerald to Lime */
-  box-shadow: 0 15px 25px rgba(17, 153, 142, 0.4), inset -2px -2px 6px rgba(0,0,0,0.1), inset 2px 2px 6px rgba(255,255,255,0.4) !important;
-}
-
-.why-item:nth-child(3) .why-icon-circle {
-  background: linear-gradient(135deg, #bc4e9c, #f80759) !important; /* Pink to Magenta */
-  box-shadow: 0 15px 25px rgba(248, 7, 89, 0.4), inset -2px -2px 6px rgba(0,0,0,0.1), inset 2px 2px 6px rgba(255,255,255,0.4) !important;
-}
-
-.why-item:nth-child(4) .why-icon-circle {
-  background: linear-gradient(135deg, #00c6ff, #0072ff) !important; /* Electric Blue */
-  box-shadow: 0 15px 25px rgba(0, 198, 255, 0.4), inset -2px -2px 6px rgba(0,0,0,0.1), inset 2px 2px 6px rgba(255,255,255,0.4) !important;
-}
-
-/* Ensure the emojis/icons inside pop against the color */
-.why-icon-circle {
-  text-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
-}
-
-/* 2. Colorful "Our Route" Premium Card */
-.route-box.our-route {
-  box-shadow: 
-    -30px 40px 70px rgba(61, 31, 0, 0.2), 
-    0 0 0 3px #f80759, /* Vibrant Magenta Trim */
-    inset 0 0 30px rgba(255,255,255,1) !important;
-}
-
-.route-box.our-route .route-header {
-  background: linear-gradient(135deg, #f80759, #ff7b00) !important; /* Gorgeous Sunset Gradient */
-  color: #ffffff !important;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
-}
-
-/* Make the glowing aura behind the 3D card a beautiful animated rainbow/aurora */
-.route-box.our-route::before {
-  background: linear-gradient(45deg, #ff7e5f, #f80759, #00c6ff, #38ef7d) !important;
-  background-size: 300% 300% !important;
-  filter: blur(25px) !important;
-  opacity: 0.6 !important;
-  animation: rainbowAura 6s infinite alternate ease-in-out !important;
-  border-radius: 24px !important;
-}
-
-@keyframes rainbowAura {
-  0% { background-position: 0% 50%; transform: scale(1.05); }
-  50% { background-position: 100% 50%; transform: scale(1.15); }
-  100% { background-position: 0% 50%; transform: scale(1.05); }
-}
-
-/* ============================================================
-   TRUE PROFESSIONAL, LUXURY REDESIGN (REMOVING "AI" NEON GIMMICKS)
-   ============================================================ */
-
-/* 1. Reset the Stage (Kill the gimmicky 3D perspective) */
-.why-right {
-  perspective: none !important;
-  transform-style: flat !important;
-  gap: 15px !important;
-}
-
-/* 2. Professional, Minimal Feature Icons */
-.why-icon-circle {
-  background: #ffffff !important;
-  border: 1px solid #eaddc7 !important;
-  box-shadow: 0 8px 16px rgba(61, 31, 0, 0.04) !important;
-  animation: none !important; /* Stop the bouncy floating */
-  color: #3d1f00 !important;
-  text-shadow: none !important;
-  transform: none !important;
-  transition: all 0.3s ease !important;
-}
-
-.why-item:hover .why-icon-circle {
-  transform: translateY(-5px) !important;
-  box-shadow: 0 12px 24px rgba(61, 31, 0, 0.08) !important;
-  border-color: #c18f59 !important;
-}
-
-/* 3. Clean "Traditional Route" Card */
-.route-box.traditional {
-  background: #fdfaf5 !important;
-  border: 1px solid #eaddc7 !important;
-  transform: scale(0.95) !important;
-  opacity: 0.8 !important;
-  filter: none !important; /* Remove harsh grayscale */
-  box-shadow: none !important;
-  z-index: 1 !important;
-}
-.route-box.traditional .route-header {
-  background: #f0e6d2 !important;
-  color: #7a6b58 !important;
-  text-shadow: none !important;
-  border-radius: 23px 23px 0 0 !important;
-}
-.route-box.traditional:hover {
-  opacity: 1 !important;
-  transform: scale(0.95) !important;
-}
-
-/* 4. Luxurious "Our Route" Premium Card */
-.route-box.our-route {
-  background: #ffffff !important;
-  border: 1px solid #c18f59 !important;
-  transform: scale(1.05) !important; /* Clean, flat pop */
-  box-shadow: 0 20px 40px rgba(61, 31, 0, 0.08) !important;
-  z-index: 2 !important;
-}
-.route-box.our-route .route-header {
-  background: #3d1f00 !important; /* Deep, rich chocolate brown */
-  color: #ffffff !important;
-  letter-spacing: 1px !important;
-  text-shadow: none !important;
-  border-radius: 23px 23px 0 0 !important;
-}
-.route-box.our-route::before {
-  display: none !important; /* Completely kill the rainbow aura */
-}
-.route-box.our-route:hover {
-  transform: scale(1.06) !important; /* Very subtle luxury lift */
-  box-shadow: 0 25px 50px rgba(61, 31, 0, 0.12) !important;
-}
-
-/* ============================================================
-   BEAUTIFUL & COLORFUL BULK ORDERS SECTION
-   ============================================================ */
-
-/* 1. Gorgeous Animated Pastel Background */
-#bulk {
-  background: linear-gradient(-45deg, #ffe5e5, #fff3d6, #e6f7ff, #fdf4e3) !important;
-  background-size: 300% 300% !important;
-  animation: sweetPastelFlow 15s ease infinite !important;
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes sweetPastelFlow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* 2. Premium Bulk Icons */
-.b-icon {
-  background: rgba(255, 255, 255, 0.8) !important;
-  border: 1px solid rgba(255, 182, 193, 0.4) !important; /* Soft pink border */
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.03) !important;
-  transition: all 0.4s ease !important;
-  border-radius: 16px !important;
-  padding: 15px 10px !important;
-}
-
-.b-icon:hover {
-  transform: translateY(-8px) scale(1.05) !important;
-  box-shadow: 0 15px 30px rgba(255, 105, 180, 0.15) !important; /* Sweet pink glow on hover */
-  background: #ffffff !important;
-  border-color: #ffb6c1 !important;
-}
-
-.icon-emoji {
-  font-size: 2.5rem !important; /* Make emojis bigger and more playful */
-  margin-bottom: 8px !important;
-  display: block;
-}
-
-/* 3. True Glassmorphic Quote Box */
-.bulk-quote {
-  background: rgba(255, 255, 255, 0.6) !important;
-  backdrop-filter: blur(25px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(25px) saturate(150%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
-  box-shadow: 
-    0 25px 50px rgba(61, 31, 0, 0.08), 
-    inset 0 0 30px rgba(255, 255, 255, 0.6) !important;
-  border-radius: 24px !important;
-  padding: 40px !important;
-}
-
-/* 4. Beautiful Vibrant Button */
-.bulk-quote .btn-dark-brown {
-  background: linear-gradient(135deg, #ff416c, #ff4b2b) !important; /* Gorgeous warm pink/orange gradient */
-  color: white !important;
-  border: none !important;
-  box-shadow: 0 10px 20px rgba(255, 65, 108, 0.3) !important;
-  transition: all 0.3s ease !important;
-}
-
-.bulk-quote .btn-dark-brown:hover {
-  transform: translateY(-3px) scale(1.03) !important;
-  box-shadow: 0 15px 30px rgba(255, 65, 108, 0.4) !important;
-}
-
-
-/* ============================================================
-   ULTRA-PROFESSIONAL, MONOCHROMATIC 3D REDESIGN
-   ============================================================ */
-
-/* 1. Eliminate all neon/rainbow gradients globally on the icons */
-.why-icon-circle {
-  background: #ffffff !important;
-  border: 1px solid rgba(61, 31, 0, 0.1) !important;
-  box-shadow: 0 10px 20px rgba(61, 31, 0, 0.05), inset 0 -3px 10px rgba(61, 31, 0, 0.02) !important;
-  text-shadow: none !important;
-  color: #3d1f00 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  transition: all 0.4s ease !important;
-  transform: translateY(0) !important; /* Stable */
-}
-.why-icon-circle:hover {
-  transform: translateY(-5px) !important;
-  box-shadow: 0 15px 30px rgba(61, 31, 0, 0.1) !important;
-}
-
-/* 2. Desktop 3D Stage (Monochrome) */
-@media (min-width: 1025px) {
-  .why-right {
-    perspective: 1200px !important;
-    transform-style: preserve-3d !important;
-    display: flex !important;
-    gap: 30px !important;
-  }
-  
-  /* Traditional Route (Flat & Pushed Back) */
-  .route-box.traditional {
-    background: #fdfaf5 !important;
-    border: 1px solid rgba(61, 31, 0, 0.05) !important;
-    transform: scale(0.9) translateZ(-40px) rotateY(10deg) !important;
-    box-shadow: inset 0 0 20px rgba(61, 31, 0, 0.03) !important;
-    filter: none !important;
-  }
-  
-  /* Our Route (3D Premium Chocolate) */
-  .route-box.our-route {
-    background: #ffffff !important;
-    transform: scale(1.1) translateZ(40px) rotateY(-8deg) !important;
-    box-shadow: 
-      -30px 40px 70px rgba(61, 31, 0, 0.15), 
-      0 0 0 1px #eaddc7 !important; /* Thin premium border */
-  }
-  .route-box.our-route:hover {
-    transform: scale(1.15) translateZ(60px) rotateY(-3deg) !important;
-    box-shadow: -40px 50px 80px rgba(61, 31, 0, 0.18), 0 0 0 1px #c18f59 !important;
-  }
-}
-
-/* 3. Ensure Mobile is perfectly stable without overflowing 3D */
-@media (max-width: 1024px) {
-  .why-right {
-    perspective: none !important;
-    transform-style: flat !important;
-    flex-direction: column !important;
-    gap: 20px !important;
-  }
-  .route-box.traditional {
-    transform: scale(0.95) !important;
-    background: #fcf9f2 !important;
-  }
-  .route-box.our-route {
-    transform: scale(1.02) !important;
-    box-shadow: 0 20px 40px rgba(61, 31, 0, 0.1) !important;
-  }
-}
-
-/* 4. Monochromatic Headers */
-.route-box.our-route .route-header {
-  background: #3d1f00 !important; /* Solid Dark Brown */
-  color: #ffffff !important;
-  letter-spacing: 1px !important;
-  text-shadow: none !important;
-  border-radius: 23px 23px 0 0 !important;
-}
-.route-box.traditional .route-header {
-  background: #eaddc7 !important; /* Soft Beige */
-  color: #7a6b58 !important;
-}
-
-/* 5. Kill any remaining rainbow auras globally */
-.route-box.our-route::before { display: none !important; }
-.route-box.our-route::after { display: none !important; }
-
-
-/* ============================================================
-   ULTRA-PREMIUM GALLERY REDESIGN ("OUR WORK")
-   ============================================================ */
-
-/* 1. Premium Gallery Frames (Desktop & General) */
-.parallax-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.plx-frame {
-  position: relative;
-  border-radius: 20px !important; /* Soft corners */
-  overflow: hidden;
-  height: 380px !important;
-  background: #ffffff !important;
-  border: 8px solid #ffffff !important; /* Art gallery polaroid effect */
-  box-shadow: 0 15px 40px rgba(61, 31, 0, 0.08), inset 0 0 0 1px rgba(0,0,0,0.02) !important;
-  cursor: pointer;
-  transform: translateZ(0); /* Hardware acceleration */
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease !important;
-}
-
-.plx-img {
-  width: 100% !important;
-  height: 130% !important; /* Parallax allowance */
-  object-fit: cover !important;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease !important;
-}
-
-/* 2. Sophisticated Hover State */
-.plx-frame::after {
-  content: 'VIEW';
-  position: absolute;
-  inset: 0;
-  background: rgba(61, 31, 0, 0.4); /* Deep chocolate overlay */
-  color: #ffffff;
-  font-family: "Playfair Display", serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  z-index: 2;
-}
-
-@media (min-width: 1025px) {
-  .plx-frame:hover {
-    transform: translateY(-8px) scale(1.02) !important;
-    box-shadow: 0 25px 50px rgba(61, 31, 0, 0.15) !important;
-  }
-  .plx-frame:hover .plx-img {
-    filter: blur(2px) !important; /* Soft focus on hover */
-    transform: scale(1.05) !important; /* Counteract GSAP temporarily or just zoom */
-  }
-  .plx-frame:hover::after {
-    opacity: 1 !important;
-  }
-}
-
-/* 3. Flawless Mobile Friendly Grid (2-Column Pinterest Style) */
-@media (max-width: 1024px) {
-  .parallax-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 15px !important;
-    padding: 0 15px !important;
-  }
-  .plx-frame {
-    height: 250px !important;
-    border-width: 6px !important;
-    border-radius: 16px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .parallax-grid {
-    grid-template-columns: repeat(2, 1fr) !important; /* Strict 2 column for phones! */
-    gap: 10px !important;
-    padding: 0 10px !important;
-  }
-  .plx-frame {
-    height: 200px !important; /* Shorter for tiny screens */
-    border-width: 4px !important; /* Thinner frame on mobile */
-    border-radius: 12px !important;
-  }
-}
-
-/* Remove any weird background particles from #gallery */
-#gallery {
-  background: #FDF4E3 !important; /* Stay true to brand */
-  position: relative;
-  z-index: 1;
-}
-
-/* ============================================================
-   COLORFUL & BEAUTIFUL "TODAY'S SPECIALS" SECTION
-   ============================================================ */
-
-/* 1. Cool & Colorful Animated Background */
-#specials {
-  background: linear-gradient(-45deg, #ffbaba, #ffdac1, #e2f0cb, #b5ead7) !important;
-  background-size: 300% 300% !important;
-  animation: specialGradient 12s ease infinite !important;
-  padding: 80px 20px !important;
-  position: relative;
-  overflow: hidden;
-  border-radius: 40px !important; /* Soften the entire section */
-  margin: 20px !important;
-  box-shadow: inset 0 0 50px rgba(255,255,255,0.5) !important;
-}
-
-@keyframes specialGradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Make headers pop against the color */
-#specials .section-title, 
-#specials .section-sub {
-  color: #3d1f00 !important;
-  text-shadow: 0 2px 10px rgba(255,255,255,0.8) !important;
-  position: relative;
-  z-index: 2;
-}
-
-/* 2. Stunning Glassmorphic Cards (Desktop) */
-.special-card {
-  display: flex !important;
-  flex-direction: row !important;
-  background: rgba(255, 255, 255, 0.7) !important;
-  backdrop-filter: blur(15px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(15px) saturate(120%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
-  border-radius: 28px !important;
-  padding: 25px !important;
-  align-items: center !important;
-  box-shadow: 0 15px 35px rgba(61, 31, 0, 0.05), inset 0 0 20px rgba(255,255,255,0.8) !important;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  position: relative;
-  z-index: 2;
-}
-
-/* Beautiful Rounded Images inside Cards */
-.special-card img {
-  width: 130px !important;
-  height: 130px !important;
-  border-radius: 50% !important; /* Perfect circles for bakery items */
-  object-fit: cover !important;
-  margin-left: 20px !important;
-  box-shadow: 0 15px 25px rgba(61, 31, 0, 0.15) !important;
-  border: 4px solid #ffffff !important;
-  transition: transform 0.5s ease !important;
-  position: static !important; /* Reset any weird absolute positioning */
-  clip-path: none !important; /* Remove the old slanted mask */
-}
-
-.sc-content {
-  flex: 1 !important;
-  text-align: left !important;
-}
-.sc-content h3 { font-size: 1.4rem !important; margin-bottom: 5px !important; color: #3d1f00 !important; }
-.sc-content p { font-size: 0.9rem !important; color: #5a3c1e !important; }
-
-/* 3. Hover Effects */
-.special-card:hover {
-  transform: translateY(-8px) scale(1.02) !important;
-  background: rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 20px 40px rgba(61, 31, 0, 0.1), inset 0 0 20px rgba(255,255,255,1) !important;
-}
-.special-card:hover img {
-  transform: rotate(5deg) scale(1.1) !important; /* Playful tilt on hover */
-}
-
-/* 4. Flawless Mobile Friendly Swipe Row */
-@media (max-width: 1024px) {
-  #specials {
-    margin: 10px !important;
-    padding: 50px 10px !important;
-    border-radius: 24px !important;
-  }
-  .specials-grid {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 25px !important;
-    gap: 20px !important;
-    scrollbar-width: none;
-  }
-  .specials-grid::-webkit-scrollbar { display: none; }
-  
-  .special-card {
-    flex: 0 0 80% !important;
-    scroll-snap-align: center;
-    flex-direction: column-reverse !important; /* Image goes to top */
-    text-align: center !important;
-    padding: 30px 20px !important;
-  }
-  .special-card img {
-    margin-left: 0 !important;
-    margin-bottom: 20px !important;
-    width: 150px !important;
-    height: 150px !important;
-  }
-  .sc-content {
-    text-align: center !important;
-  }
-}
-
-/* ============================================================
-   FIX: GUARANTEE SPECIALS GRID VISIBILITY ON DESKTOP
-   ============================================================ */
-
-.specials-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
-  gap: 30px !important;
-  width: 100% !important;
-  max-width: 1200px !important;
-  margin: 40px auto 0 auto !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-.special-card {
-  visibility: visible !important;
-  opacity: 1 !important;
-  height: auto !important;
-  min-height: 200px !important;
-}
-
-/* Ensure the wrapper doesn't collapse */
-#specials {
-  height: auto !important;
-  min-height: 400px !important;
-  overflow: visible !important; /* Remove hidden just in case it was clipping them out */
-}
-
-/* 4. Flawless Mobile Friendly Swipe Row (Ensure desktop doesn't bleed in) */
-@media (max-width: 1024px) {
-  .specials-grid {
-    display: flex !important;
-    grid-template-columns: none !important;
-  }
-}
-
-/* ============================================================
-   COLORFUL & BEAUTIFUL "EXPERIENCE" SECTION
-   ============================================================ */
-
-/* 1. Gorgeous Colorful Animated Background */
-#experience {
-  background: linear-gradient(135deg, #fdf4e3, #ffd1ff, #fad0c4, #fdf4e3) !important;
-  background-size: 300% 300% !important;
-  animation: expGradient 15s ease infinite !important;
-  padding: 80px 20px !important;
-  border-radius: 40px !important;
-  margin: 20px !important;
-  box-shadow: inset 0 0 50px rgba(255,255,255,0.6) !important;
-  position: relative;
-  overflow: hidden;
-}
-
-@keyframes expGradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* 2. Glassmorphic Text Container for readability */
-.exp-col-2 {
-  background: rgba(255, 255, 255, 0.5) !important;
-  backdrop-filter: blur(25px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(25px) saturate(150%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
-  border-radius: 30px !important;
-  padding: 40px !important;
-  box-shadow: 0 20px 40px rgba(61, 31, 0, 0.05), inset 0 0 20px rgba(255,255,255,1) !important;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.exp-col-2 h2 {
-  color: #3d1f00 !important;
-  font-size: 2.8rem !important;
-  line-height: 1.1 !important;
-  margin-bottom: 20px !important;
-  text-shadow: 0 2px 5px rgba(255,255,255,0.8) !important;
+  border-radius: 22px;
 }
 
 .exp-col-2 p {
-  font-size: 1.1rem !important;
-  color: #5a3c1e !important;
-  line-height: 1.6 !important;
-  margin-bottom: 30px !important;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(72, 33, 59, 0.8);
+  margin: 14px 0 24px;
 }
 
-/* Beautiful vibrant button */
-.exp-col-2 .btn-dark-brown-small {
-  background: linear-gradient(135deg, #c18f59, #e0a96d) !important;
-  color: white !important;
-  border-radius: 50px !important;
-  box-shadow: 0 10px 20px rgba(193, 143, 89, 0.3) !important;
-  border: none !important;
-  align-self: flex-start !important;
-  padding: 12px 25px !important;
-  font-weight: 700 !important;
-}
-.exp-col-2 .btn-dark-brown-small:hover {
-  transform: translateY(-3px) scale(1.05) !important;
-  box-shadow: 0 15px 30px rgba(193, 143, 89, 0.4) !important;
-}
-
-/* 3. Premium Polaroid Image Frames */
-.exp-col-1 img, .exp-side img {
-  border: 8px solid #ffffff !important;
-  border-radius: 20px !important;
-  box-shadow: 0 20px 40px rgba(61, 31, 0, 0.15) !important;
-  object-fit: cover !important;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  background: #fff !important;
-}
-
-/* Add a lovely tilt effect */
-.exp-col-1 {
-  perspective: 1000px;
-}
-.exp-col-1 img {
-  transform: rotate(-3deg) !important;
-  height: 100% !important;
-  max-height: 500px !important;
-  width: 100% !important;
-}
-.exp-col-1 img:hover {
-  transform: rotate(0deg) scale(1.03) !important;
+.exp-col-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .exp-side {
-  position: relative !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
+  text-align: center;
 }
 
-.exp-side:nth-child(1) img {
-  transform: rotate(2deg) !important;
-}
-.exp-side:nth-child(2) img {
-  transform: rotate(-2deg) !important;
-  margin-top: 20px !important;
-}
-
-.exp-side:hover img {
-  transform: rotate(0deg) scale(1.05) !important;
-  z-index: 10;
+.exp-side img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 6px;
 }
 
-/* Elegant captions */
 .exp-side small {
-  margin-top: -15px !important;
-  background: #fff !important;
-  padding: 4px 15px !important;
-  border-radius: 20px !important;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
-  font-weight: 700 !important;
-  color: #c18f59 !important;
-  z-index: 5 !important;
-  transform: rotate(2deg) !important;
+  font-weight: 600;
+  color: var(--plum-ink);
 }
 
-/* 4. Flawless Mobile Friendly Layout */
-@media (max-width: 1024px) {
-  #experience {
-    margin: 10px !important;
-    padding: 40px 15px !important;
-    border-radius: 24px !important;
-  }
+/* Footer */
+.rr-footer {
+  position: relative;
+  z-index: 35;
+  background: var(--night);
+  color: var(--cream);
+  padding: 50px 0 36px;
+  border-top: 2px solid var(--accent);
+}
+
+.rr-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.rr-footer p {
+  font-size: 0.9rem;
+  color: rgba(247, 229, 217, 0.75);
+  margin-top: 6px;
+}
+
+/* Reveal helper */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+html.rv-pending [data-rv] {
+  opacity: 0;
+  animation: rvFail 0s 3s forwards;
+}
+
+@keyframes rvFail {
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   RESPONSIVE / MOBILE
+   ============================================================ */
+html.pt {
+  --u: min(calc(100vw / 390), calc(var(--H) / 700));
+}
+
+html.pt .rail,
+html.pt .side-ind {
+  display: none;
+}
+
+html.pt .hero-copy {
+  left: 24px;
+  right: 24px;
+  width: auto;
+  top: 96px;
+  transform: none;
+}
+
+html.pt .rb-label {
+  font-size: clamp(13px, 3.6vw, 18px);
+}
+
+html.pt .h1-rb {
+  font-size: clamp(54px, 15.5vw, 108px);
+  margin-top: 8px;
+}
+
+html.pt .rb-copy {
+  font-size: clamp(14px, 3.8vw, 18px);
+  margin-top: 12px;
+  text-shadow: 0 1px 6px rgba(30, 4, 8, 0.85);
+}
+
+html.pt .mini-berry {
+  left: auto;
+  right: 24px;
+  top: 80px;
+  width: 56px;
+  filter: blur(3px);
+}
+
+html.pt .band-copy {
+  left: 24px;
+  right: 24px;
+  top: calc(var(--H) * 0.05);
+  font-size: clamp(28px, 8vw, 50px);
+}
+
+html.pt .cream-copy {
+  left: 24px;
+  right: 24px;
+  width: auto;
+  top: calc(var(--H) * 0.12);
+}
+
+html.pt .cream-copy .h2-rb {
+  font-size: clamp(58px, 16.5vw, 110px);
+}
+
+html.pt .cream-word {
+  font-size: 16vw;
+}
+
+html.pt .t3 {
+  left: 24px;
+  right: 24px;
+  top: 96px;
+  bottom: auto;
+}
+
+html.pt .t3 .h3-rb {
+  font-size: clamp(46px, 13vw, 92px);
+}
+
+html.pt .rb-cta {
+  left: 24px;
+  right: 24px;
+  top: 96px;
+}
+
+html.pt .rb-cta .h2-rb {
+  font-size: clamp(46px, 13vw, 92px);
+  white-space: normal;
+}
+
+html.pt .cta-berry {
+  left: auto;
+  right: 20px;
+  top: 190px;
+  width: 82px;
+}
+
+@media (max-width: 960px) {
+  .orchard-grid,
+  .why-flex,
+  .bulk-grid,
   .exp-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 40px !important;
+    grid-template-columns: 1fr;
   }
-  .exp-col-1 img {
-    transform: rotate(0) !important;
-    max-height: 350px !important;
-  }
-  .exp-col-3 {
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 15px !important;
-  }
-  .exp-side:nth-child(2) img {
-    margin-top: 0 !important;
-  }
-  .exp-col-2 {
-    align-items: center !important;
-    text-align: center !important;
-    padding: 30px 20px !important;
-  }
-  .exp-col-2 .btn-dark-brown-small {
-    align-self: center !important;
-  }
-}
-@media (max-width: 600px) {
-  .exp-col-3 {
-    flex-direction: column !important; /* Stack on tiny phones */
-    gap: 30px !important;
+
+  .category-grid,
+  .gallery-grid,
+  .specials-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* ============================================================
-   FIX: DISABLE AUTO-ZOOM / PARALLAX IN "OUR WORK" GALLERY
-   ============================================================ */
-
-/* Force images to perfectly fit their frames without the 130% parallax stretch */
-.plx-img {
-  height: 100% !important;
-  width: 100% !important;
-  object-fit: cover !important;
-  transform: none !important; /* Kills the automatic GSAP parallax movement */
-}
-
-/* We still keep a very subtle, clean zoom ONLY when you hover over it */
-@media (min-width: 1025px) {
-  .plx-frame:hover .plx-img {
-    transform: scale(1.08) !important; /* Clean hover zoom */
-  }
-}
-
-/* ============================================================
-   COLORFUL "WHY BUY FROM US DIRECTLY" SECTION
-   ============================================================ */
-
-#why-direct {
-  background: linear-gradient(-45deg, #e0c3fc, #8ec5fc, #f6d365, #fda085) !important; /* Beautiful sunset-to-sky gradient */
-  background-size: 300% 300% !important;
-  animation: whyGradient 15s ease infinite !important;
-  border-radius: 40px !important;
-  margin: 20px !important;
-  padding: 60px 20px !important;
-  box-shadow: inset 0 0 50px rgba(255,255,255,0.7) !important;
-  position: relative;
-  overflow: hidden;
-}
-
-@keyframes whyGradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Hide the old static confetti so the gorgeous gradient shines */
-#why-direct .confetti-wrap {
-  display: none !important;
-}
-
-/* Mobile Fix to ensure borders don't overflow */
-@media (max-width: 1024px) {
-  #why-direct {
-    margin: 10px !important;
-    padding: 40px 15px !important;
-    border-radius: 24px !important;
-  }
-}
-
-
-/* ============================================================
-   MASTER MOBILE FIX (PREVENT IMAGE BLOW-OUTS)
-   ============================================================ */
-*, *::before, *::after {
-  box-sizing: border-box !important;
-}
-
-html, body {
-  max-width: 100vw !important;
-  overflow-x: hidden !important;
-  position: relative;
-}
-
-/* Constrain all images */
-img {
-  max-width: 100% !important;
-}
-
-@media (max-width: 768px) {
-  /* Fix Experience Section specifically */
-  #experience .exp-grid, #experience .exp-col-1, #experience .exp-col-3, #experience .exp-side {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-  }
-  
-  .exp-col-1 img, .exp-side img {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 250px !important;
-    border-width: 4px !important; /* Smaller borders on mobile */
-    margin: 0 auto !important;
-  }
-}
-
-/* ============================================================
-   PREMIUM COLORFUL BOTTOM BANNER
-   ============================================================ */
-.customizer-modal { display: none !important; } /* Hide old wrapper if it conflicts */
-
-.premium-bottom-bar {
-  position: fixed !important;
-  bottom: 25px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 90% !important;
-  max-width: 450px !important;
-  background: linear-gradient(-45deg, #ff007f, #ff7b00) !important; /* Vibrant Pink/Orange */
-  border-radius: 50px !important;
-  padding: 12px 25px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  box-shadow: 0 15px 35px rgba(255, 0, 127, 0.4) !important;
-  z-index: 99999 !important;
-  border: 2px solid rgba(255,255,255,0.4) !important;
-  backdrop-filter: blur(10px) !important;
-}
-
-.premium-bottom-bar .bar-text h3 {
-  color: #ffffff !important;
-  font-size: 1rem !important;
-  margin: 0 !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.5px !important;
-  text-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
-}
-
-.premium-bottom-bar .btn-whatsapp {
-  background: #ffffff !important;
-  color: #ff007f !important;
-  margin: 0 !important;
-  padding: 10px 20px !important;
-  border-radius: 50px !important;
-  font-size: 0.9rem !important;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
-}
-
-.premium-bottom-bar .modal-close {
-  position: absolute !important;
-  top: -8px !important;
-  right: -8px !important;
-  background: #3d1f00 !important;
-  color: #fff !important;
-  border-radius: 50% !important;
-  width: 24px !important;
-  height: 24px !important;
-  border: 2px solid #fff !important;
-  cursor: pointer !important;
-  font-size: 0.7rem !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
-}
-
-/* ============================================================
-   MOVE POPUP TO BOTTOM RIGHT
-   ============================================================ */
-
-.premium-bottom-bar {
-  left: auto !important;
-  right: 25px !important;
-  transform: none !important;
-  width: auto !important;
-  max-width: 90vw !important;
-  gap: 15px !important;
-  padding: 10px 10px 10px 25px !important; /* Asymmetrical padding so the button feels integrated */
-}
-
-/* Ensure the close button is still in a good spot */
-.premium-bottom-bar .modal-close {
-  top: -10px !important;
-  right: -10px !important;
-}
-
-/* On mobile, make it a super sleek floating button on the right by hiding the extra text */
-@media (max-width: 768px) {
-  .premium-bottom-bar {
-    right: 15px !important;
-    bottom: 15px !important;
-    padding: 8px !important; /* Tighter padding around just the button */
-  }
-  .premium-bottom-bar .bar-text {
-    display: none !important; /* Hide "Customise your cake" so it's a pure CTA */
-  }
-  .premium-bottom-bar .btn-whatsapp {
-    font-size: 1.1rem !important;
-    padding: 12px 25px !important;
-  }
-}
-
-/* ============================================================
-   FIX ENORMOUS HERO GAP (VIEWPORT ZOOM BUG FIX)
-   ============================================================ */
-
-/* Remove all 100vh constraints which break when zoomed out on mobile */
-#hero, .trendy-hero {
-  height: auto !important;
-  min-height: 550px !important;
-  padding-top: 150px !important; /* Proper breathing room below the navbar */
-  padding-bottom: 80px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  align-items: center !important;
-}
-
-.hero-inner-wrapper {
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-}
-
-/* ============================================================
-   ULTIMATE MOBILE POLISH (STRUCTURE & PREMIUM UX)
-   ============================================================ */
-@media (max-width: 768px) {
-  /* 1. Header & Trust Strip Polish */
-  .trust-strip { 
-    flex-direction: column !important; 
-    font-size: 0.75rem !important; 
-    padding: 8px 15px !important; 
-    gap: 5px !important; 
-  }
-  .trust-strip span { border-right: none !important; padding: 0 !important; }
-  .main-header { padding: 12px 15px !important; }
-  .logo { font-size: 1.5rem !important; }
-
-  /* 2. Typography Scaling (Prevent Giant Text) */
-  .hero-title { font-size: 2.6rem !important; line-height: 1.15 !important; margin-bottom: 15px !important; }
-  .hero-sub { font-size: 1.05rem !important; padding: 0 10px !important; margin-bottom: 30px !important; line-height: 1.5 !important; }
-  .section-title { font-size: 2.2rem !important; line-height: 1.2 !important; padding: 0 15px !important; margin-bottom: 10px !important; }
-  .section-sub { font-size: 1rem !important; margin-bottom: 30px !important; }
-
-  /* 3. Container Padding (Tighter and Cleaner) */
-  section { padding: 50px 15px !important; }
-  #hero, .trendy-hero { padding-top: 130px !important; padding-bottom: 60px !important; min-height: auto !important; height: auto !important;}
-
-  /* 4. Perfect Swipeable Rows (Categories & Specials) */
-  .category-row-final, .specials-grid {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scroll-snap-type: x mandatory !important;
-    gap: 15px !important;
-    padding-bottom: 20px !important; /* Space for shadow */
-    -webkit-overflow-scrolling: touch !important;
-    margin: 0 -15px !important; /* Bleed to edge of screen */
-    padding: 10px 15px 30px 15px !important; /* Restore padding on edges */
-    scrollbar-width: none !important; /* Hide scrollbar Firefox */
-  }
-  .category-row-final::-webkit-scrollbar, .specials-grid::-webkit-scrollbar { display: none !important; } /* Hide scrollbar Chrome/Safari */
-  
-  /* Make cards 85% width so the next one peeks out, hinting at swipeability */
-  .category-card-final, .special-card {
-    flex: 0 0 85% !important;
-    max-width: 85% !important;
-    scroll-snap-align: center !important;
+@media (max-width: 720px) {
+  .rr-nav {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    gap: 8px;
   }
 
-  /* 5. Clean Grid Stacking (Experience & Why Buy) */
-  .exp-grid, .features-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 25px !important;
-  }
-  .exp-col-1, .exp-col-3, .exp-side { width: 100% !important; max-width: 100% !important; }
-  .glass-card { padding: 25px 20px !important; }
-  
-  /* 6. Gallery Polish */
-  .parallax-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 10px !important;
-  }
-  .plx-frame { height: 160px !important; border-radius: 12px !important; }
-  
-  /* 7. Buttons & Bottom Popup Polish */
-  .hero-btns { flex-direction: column !important; width: 100% !important; gap: 15px !important; padding: 0 20px !important; }
-  .hero-btns a { width: 100% !important; text-align: center !important; padding: 15px !important; }
-  .premium-bottom-bar { right: 15px !important; bottom: 15px !important; padding: 8px !important; }
-  .premium-bottom-bar .btn-whatsapp { font-size: 1.1rem !important; padding: 14px 22px !important; }
-}
-
-/* ============================================================
-   PERFECT EDGE-TO-EDGE VIDEO
-   ============================================================ */
-.perfect-fit-video {
-  width: 100vw !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  margin-top: 70px !important; /* Start exactly below navbar */
-  line-height: 0 !important; /* Removes gap at bottom of video */
-  background: #FDF4E3 !important;
-  overflow: hidden !important;
-}
-
-.perfect-fit-video .edge-video {
-  width: 100vw !important;
-  height: calc(100vh - 70px) !important; /* Fill exactly the remaining screen */
-  object-fit: cover !important; /* Edge-to-edge fit, no cream borders! */
-  display: block !important;
-}
-
-@media (max-width: 768px) {
-  .perfect-fit-video {
-    margin-top: 60px !important;
-  }
-  .perfect-fit-video .edge-video {
-    height: 60vh !important; /* On mobile, 60vh keeps the text centered and avoids cutting off too much width */
-  }
-}
-
-/* ============================================================
-   CINEMATIC VIDEO BACKGROUND STYLES (RESTORED)
-   ============================================================ */
-.hero-bg-video {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  object-fit: cover !important;
-  z-index: 1 !important;
-}
-
-.video-overlay {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  background: rgba(253, 244, 227, 0.45) !important; /* Soft cream overlay */
-  backdrop-filter: blur(4px) !important; /* Premium blur to make text pop */
-  z-index: 2 !important;
-}
-
-/* Ensure the text stays above the video */
-#hero.trendy-hero {
-  position: relative !important;
-  background: #FDF4E3 !important; 
-  overflow: hidden !important;
-  height: auto !important;
-  min-height: 550px !important;
-}
-
-#hero .hero-inner-wrapper {
-  z-index: 10 !important;
-  position: relative !important;
-}
-
-@media (max-width: 768px) {
-  .hero-bg-video, .video-overlay {
-    height: 100% !important; /* Ensure it covers the whole mobile section */
-  }
-}
-
-/* ============================================================
-   FIX VIDEO OVERLAPPING HEADER AND EMPTY BOTTOM SPACE
-   ============================================================ */
-#navbar {
-  background: #FDF4E3 !important; /* Ensure navbar is solid so it looks distinct */
-}
-
-#hero.trendy-hero {
-  margin-top: 75px !important; /* Pushes the entire section below the header */
-  padding-top: 60px !important; /* Spacing above the text */
-  padding-bottom: 60px !important; /* Spacing below the text */
-}
-
-/* Make the video exactly match the height of the hero section */
-.hero-bg-video {
-  width: 100% !important;
-  height: 100% !important; /* Changed from 100vh to 100% */
-  top: 0 !important;
-  left: 0 !important;
-  object-fit: cover !important;
-}
-
-.video-overlay {
-  width: 100% !important;
-  height: 100% !important; /* Changed from 100vh to 100% */
-  top: 0 !important;
-  left: 0 !important;
-}
-
-@media (max-width: 768px) {
-  #hero.trendy-hero {
-    margin-top: 65px !important; /* Mobile header is slightly smaller */
-    padding-top: 40px !important;
-  }
-}
-
-
-/* ============================================================
-   CENTERED PREMIUM LOGO IN HEADER
-   ============================================================ */
-.nav-inner {
-  position: relative !important;
-  display: flex !important;
-  justify-content: flex-end !important; /* Pushes the Order Now button to the right */
-  align-items: center !important;
-  padding: 5px 0 !important;
-}
-
-/* Position Logo Dead Center */
-.logo {
-  position: absolute !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  font-family: 'Playfair Display', serif !important;
-  font-size: 2.2rem !important; /* Excellent typography size */
-  font-weight: 900 !important;
-  letter-spacing: 0.5px !important;
-  display: flex !important;
-  align-items: baseline !important;
-  gap: 5px !important;
-  text-decoration: none !important;
-  margin: 0 !important;
-}
-
-/* Beautiful Two-Tone Typography for RR Bakery */
-.logo .logo-rr {
-  color: #ff5e00 !important; /* Deep vibrant orange/gold */
-  font-style: normal !important;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
-}
-
-.logo .logo-bakery {
-  color: #3d1f00 !important; /* Deep rich brown */
-  font-style: italic !important;
-  font-weight: 700 !important;
-}
-
-@media (max-width: 768px) {
-  /* On mobile, keep the logo centered but ensure hamburger is on the left */
-  .nav-inner {
-    justify-content: space-between !important;
-  }
-  .logo {
-    font-size: 1.8rem !important;
-  }
-  /* Hamburger button goes to the left */
-  .hamburger {
-    order: -1 !important; /* Force hamburger to the far left side */
-    z-index: 100 !important;
-  }
-  /* Order Now stays on the right, Logo in the middle */
-}
-
-/* ============================================================
-   HEADER MARQUEE & LOGO RESTORE
-   ============================================================ */
-.nav-inner {
-  justify-content: space-between !important;
-}
-
-.logo {
-  position: static !important;
-  transform: none !important;
-  margin-right: 20px !important;
-}
-
-.header-marquee-container {
-  flex: 1 !important;
-  overflow: hidden !important;
-  white-space: nowrap !important;
-  margin: 0 20px !important;
-  display: flex !important;
-  align-items: center !important;
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-}
-
-.header-marquee {
-  display: inline-block !important;
-  white-space: nowrap !important;
-  animation: scrollMarquee 25s linear infinite !important;
-  color: #3d1f00 !important;
-  font-weight: 600 !important;
-  font-size: 0.95rem !important;
-  letter-spacing: 0.5px !important;
-}
-
-.header-marquee span {
-  display: inline-block !important;
-  padding-right: 10px !important;
-}
-
-.header-marquee .star {
-  color: #ff007f !important; /* Vibrant pink star */
-  margin: 0 15px !important;
-  font-size: 0.8rem !important;
-}
-
-@keyframes scrollMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@media (max-width: 768px) {
-  /* On mobile, squeeze it or put it below */
-  #navbar {
-    display: flex;
-    flex-direction: column;
-  }
   .header-marquee-container {
-    width: 100% !important;
-    margin: 5px 0 0 0 !important;
-    padding: 5px 0 !important;
-    background: rgba(255, 94, 0, 0.05) !important; /* Slight highlight band on mobile */
+    order: 3;
+    flex: 0 0 100%;
+    padding: 4px 0 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
-  .nav-inner {
-    width: 100% !important;
-    flex-wrap: wrap !important;
+
+  body.light-nav .header-marquee-container {
+    border-top-color: rgba(42, 14, 12, 0.1);
+  }
+
+  .rr-order-btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.78rem;
+  }
+
+  .category-grid,
+  .gallery-grid,
+  .specials-grid,
+  .why-grid,
+  .why-right {
+    grid-template-columns: 1fr;
+  }
+
+  .special-card {
+    grid-template-columns: 1fr 120px;
+  }
+
+  .bulk-icons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .orchard-section {
+    padding: 72px 0;
+  }
+
+  .orchard-video-card video {
+    height: 320px;
+  }
+
+  .rr-section {
+    padding: 64px 0;
   }
 }
 
-/* ============================================================
-   REMOVE BLUR FROM VIDEO OVERLAY
-   ============================================================ */
-.video-overlay {
-  backdrop-filter: none !important;
-  background: rgba(253, 244, 227, 0.15) !important; /* Extremely light tint just for text contrast, completely clear video */
+@media (prefers-reduced-motion: reduce) {
+  .mini-berry,
+  .header-marquee {
+    animation: none;
+  }
+  .rv {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  #stage, .dots i, .rr-nav, .rail {
+    transition: none;
+  }
 }

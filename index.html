@@ -1,414 +1,908 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="rv-pending">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RR Bakery — Premium Direct Order</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RR Bakery — Handcrafted Cakes &amp; Fresh Bakes | Kothagudem</title>
+  <meta name="description" content="RR Bakery in Kothagudem — Freshly baked strawberry shortcakes, celebration cakes, puffs, biscuits, breads, snacks &amp; party orders delivered across Kothagudem and nearby towns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500;1,6..96,600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
+  <!-- FIXED NAVBAR: RR Bakery + Kothagudem Locations Marquee + Order Now -->
+  <header class="rr-nav" id="navbar">
+    <a href="#hero" class="rr-brand" data-rv>
+      <span class="logo-rr">RR</span>
+      <span class="logo-bakery">Bakery</span>
+    </a>
 
-<div class="background-3d-wrap">
-  <div class="blob-3d blob-1"></div>
-  <div class="blob-3d blob-2"></div>
-  <div class="blob-3d blob-3"></div>
-</div>
-
-
-<!-- ============================================================
-     NAVBAR
-     ============================================================ -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="logo"><span class="logo-rr">RR</span><span class="logo-bakery">Bakery</span></a>
-    <div class="header-marquee-container">
+    <div class="header-marquee-container" aria-label="Delivery locations">
       <div class="header-marquee">
         <span>Available at Kothagudem <span class="star">✦</span> Palwancha <span class="star">✦</span> Sujathanagar <span class="star">✦</span> Jullurpahad <span class="star">✦</span> Vidyanagar <span class="star">✦</span> All nearest Kothagudem locations <span class="star">✦</span></span>
         <span>Available at Kothagudem <span class="star">✦</span> Palwancha <span class="star">✦</span> Sujathanagar <span class="star">✦</span> Jullurpahad <span class="star">✦</span> Vidyanagar <span class="star">✦</span> All nearest Kothagudem locations <span class="star">✦</span></span>
       </div>
     </div>
 
-    
-    <a href="https://wa.me/919966007792" target="_blank" class="btn-whatsapp nav-wa">
-      <span class="wa-dot"></span> Order Now
+    <div class="rr-nav-right" data-rv>
+      <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="rr-order-btn">
+        <span class="wa-dot" aria-hidden="true"></span>
+        Order Now
+      </a>
+      <button type="button" class="rr-burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <nav class="rr-mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#orchard-cake">Signature Cakes</a>
+    <a href="#looking-for">Menu Categories</a>
+    <a href="#why-direct">Why Direct</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#bulk-new">Bulk Orders</a>
+    <a href="#specials">Daily Specials</a>
+    <a href="#experience">Our Story</a>
+    <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="rr-order-btn">
+      <span class="wa-dot" aria-hidden="true"></span>
+      Order on WhatsApp
     </a>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+  </nav>
+
+  <!-- RUBELLE FIXED CHROME -->
+  <aside class="rail" id="rail" aria-hidden="true">
+    <div class="rail-label" id="railLabel">SECTION 1</div>
+    <div class="rail-track"><i class="rail-fill" id="railFill"></i></div>
+  </aside>
+
+  <div class="side-ind" id="sideInd" aria-hidden="true">
+    <svg id="sideStar" viewBox="0 0 12 12">
+      <path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3z" fill="#F8EEE6"/>
+    </svg>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#hero">Home</a>
-    <a href="#categories">Menu</a>
-    <a href="#specials">Specials</a>
-    <a href="#gallery">Our Work</a>
 
-    <a href="https://wa.me/919966007792" target="_blank" class="btn-whatsapp">Order Now</a>
+  <!-- Floating WhatsApp chat bubble -->
+  <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M16 5C9.4 5 4.5 9.2 4.5 14.6c0 3.1 1.6 5.8 4.1 7.6l-.9 4.6 5-2.6c1 .2 2.1.3 3.3.3 6.6 0 11.5-4.3 11.5-9.9S22.6 5 16 5z"/>
+    </svg>
+  </a>
+
+  <!-- Fixed WebGL green-screen keyed video stage -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       PART 1: RUBELLE — STRAWBERRY SLOW MELT
+       ============================================================ -->
+  <div class="rubelle-wrap" id="rubelleWrap">
+    <main>
+      <section class="s-hero" id="hero">
+        <img class="mini-berry" id="miniBerry" alt="">
+        <div class="hero-copy">
+          <div class="rb-label" data-rv>RR Bakery — <b>STRAWBERRY</b></div>
+          <h1 class="h1-rb serif-rb"><span data-rv>LET IT</span><span data-rv>POUR</span></h1>
+          <p class="rb-copy" data-rv>Ripe strawberries, slowly transformed into<br>a rich, velvety coulis of pure indulgence.</p>
+          <a href="#orchard-cake" class="pill-rb" data-rv>Explore Cakes</a>
+        </div>
+        <div class="dots" id="dots" data-rv aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <section class="s-band" id="band">
+        <p class="band-copy serif-rb rv">Ruby. Velvety.<br>Absolutely<br>unreasonably luscious.</p>
+      </section>
+
+      <section class="s-cream" id="cream">
+        <div class="cream-copy">
+          <div class="rb-label rv">Section 2 — <b>CREAM</b></div>
+          <h2 class="h2-rb serif-rb rv" style="--d:.08s">CREAM</h2>
+          <p class="rb-copy rv" style="--d:.16s">Silky whipped cream meets warm,<br>strawberry coulis and a tender sponge,<br>building the perfect harmony.</p>
+        </div>
+        <p class="cream-word serif-rb" id="word">RAPTURE</p>
+      </section>
+
+      <section class="s-cake" id="cake">
+        <div class="cake-bg"><div class="cake-bg2" id="cakeBg2"></div></div>
+      </section>
+    </main>
   </div>
-</nav>
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
-<!-- ============================================================
-     HERO (ULTRA TRENDY & GLOSSY)
-     ============================================================ -->
-<section id="hero" class="trendy-hero">
-  <!-- Cinematic Video Background -->
-  <video autoplay loop muted playsinline class="hero-bg-video">
-    <source src="https://res.cloudinary.com/baa7gioo/video/upload/v1790700071/bakery_assets/mriwvbhfiwtselidvcvg.mp4" type="video/mp4">
-  </video>
-  <div class="video-overlay"></div>
+  <!-- Rubelle pinned overlays (auto-hidden when scrolled into Orchard Cake) -->
+  <div class="t3" id="t3">
+    <div class="rb-label" id="t3a">Section 3 —</div>
+    <div class="h3-rb serif-rb" id="t3b">SHORTCAKE.</div>
+  </div>
+  <img class="cta-berry" id="ctaBerry" alt="">
+  <div class="rb-cta" id="cta">
+    <h2 class="h2-rb serif-rb">POUR INTO IT.</h2>
+    <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="pill-rb">ORDER CAKE</a>
+  </div>
 
-  <!-- MAGIC HERO WRAPPER -->
-  <div class="section-inner hero-inner-wrapper">
-    <div class="hero-content-glass">
-      <div class="hero-badge-glossy">DIRECT FROM OUR BAKERY</div>
-      <h1 class="hero-title">
-        Made Fresh.<br/>
-        Made By Us.<br/>
-        Made For You.
-      </h1>
-      <p class="hero-sub">
-        Cakes, Puffs, Biscuits, Pastries, Breads &amp; More —<br/>
-        direct from our bakery with better quality and customisation.
-      </p>
-      <div class="hero-btns">
-        <a href="https://wa.me/919966007792" target="_blank" class="btn-whatsapp-glossy">
-          <span class="wa-dot-glow"></span> Order on WhatsApp
+  <!-- ============================================================
+       PART 2: ORCHARD CAKE SECTION (Wildroot / orchard-pie -> CAKE)
+       ============================================================ -->
+  <section class="orchard-section" id="orchard-cake" aria-label="Wildly good cake">
+    <div class="section-inner">
+      <div class="orchard-grid">
+        <div class="orchard-copy rv">
+          <div class="orchard-eyebrow">It all bakes together</div>
+          <h2 class="orchard-title serif-or">
+            <span>Wildly</span>
+            <span>good <em>cake.</em></span>
+          </h2>
+          <p class="orchard-sub">
+            From silky strawberry shortcakes to rich chocolate truffle and classic fresh-cream celebration cakes — baked fresh every morning in Kothagudem and delivered straight from our oven to your table.
+          </p>
+
+          <div class="orchard-prices">
+            <div class="orchard-price-row">
+              <span>Classic Cream Cake (500g)</span>
+              <span>₹450</span>
+            </div>
+            <div class="orchard-price-row">
+              <span>Strawberry Shortcake (500g)</span>
+              <span>₹580</span>
+            </div>
+            <div class="orchard-price-row">
+              <span>Orchard Special Layer Cake (1kg)</span>
+              <span>₹950</span>
+            </div>
+          </div>
+
+          <div class="orchard-actions">
+            <a class="orchard-badge" href="#looking-for" aria-label="Pick your favourite cake">
+              <svg viewBox="0 0 220 200">
+                <defs><path id="arc" d="M18 128a92 92 0 0 1 184 0"/></defs>
+                <text><textPath href="#arc" startOffset="50%" text-anchor="middle">PICK YOUR FAVOURITE</textPath></text>
+                <circle cx="110" cy="128" r="72" fill="none" stroke="#FBE3CC" stroke-width="1.5"/>
+                <path d="M84 128h50M120 114l14 14-14 14" fill="none" stroke="#FBE3CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="orchard-cta" href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer">
+              Pick your favourite
+            </a>
+          </div>
+        </div>
+
+        <div class="orchard-visual rv" style="--d:.12s">
+          <div class="orchard-video-card">
+            <video autoplay loop muted playsinline preload="metadata">
+              <source src="https://res.cloudinary.com/baa7gioo/video/upload/v1790700071/bakery_assets/mriwvbhfiwtselidvcvg.mp4" type="video/mp4">
+            </video>
+            <div class="orchard-video-badge">
+              <h3>Fresh from our Kothagudem oven</h3>
+              <p>Handcrafted cakes, warm puffs, crisp biscuits &amp; breads baked daily without middlemen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 3: RR BAKERY — MENU CATEGORIES
+       ============================================================ -->
+  <section class="rr-section" id="looking-for">
+    <div class="section-inner">
+      <h2 class="rr-section-title serif-or rv">What are you <em>craving?</em></h2>
+      <p class="rr-section-sub rv">Handcrafted daily at RR Bakery for Kothagudem, Palwancha, Sujathanagar &amp; nearby towns</p>
+
+      <div class="category-grid">
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="cat-card rv">
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521283/bakery_assets/ffkjpptabisbswq6cx4y.jpg" alt="Freshly baked Cakes" loading="lazy">
+          <div class="cat-info">
+            <h3>Cakes</h3>
+            <p>Custom birthday, wedding &amp; strawberry shortcakes</p>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </div>
         </a>
-        <a href="#gallery" class="btn-outline-glossy">View Our Work</a>
-      </div>
 
-      <div class="trust-strip-glass">
-        <div class="trust-item"><span>Direct Manufacturer</span></div>
-        <div class="trust-item"><span>Freshly Made</span></div>
-        <div class="trust-item"><span>Custom Orders</span></div>
-        <div class="trust-item"><span>Bulk Event Orders</span></div>
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="cat-card rv" style="--d:.06s">
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521269/bakery_assets/p6orwj0cznnm9felnahq.jpg" alt="Flaky Puffs" loading="lazy">
+          <div class="cat-info">
+            <h3>Puffs</h3>
+            <p>Golden crispy veg, egg &amp; paneer puffs baked warm</p>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="cat-card rv" style="--d:.12s">
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521272/bakery_assets/qxxvlo4alm76o3ya0iup.jpg" alt="Artisan Biscuits" loading="lazy">
+          <div class="cat-info">
+            <h3>Biscuits</h3>
+            <p>Melt-in-mouth salt, butter &amp; Osmania biscuits</p>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="cat-card rv">
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521290/bakery_assets/toggicihb4iuum1ppvh8.jpg" alt="Daily Breads" loading="lazy">
+          <div class="cat-info">
+            <h3>Breads</h3>
+            <p>Soft milk bread, burger buns &amp; fresh pav loaves</p>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="cat-card rv" style="--d:.06s">
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521286/bakery_assets/hgg58rno9ae8zdhgjmpw.jpg" alt="Crispy Snacks" loading="lazy">
+          <div class="cat-info">
+            <h3>Snacks</h3>
+            <p>Evening tea-time samosas, khara &amp; savoury bites</p>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="cat-card rv" style="--d:.12s">
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/glga2dglq2p2xvbszrph.jpg" alt="Party Orders" loading="lazy">
+          <div class="cat-info">
+            <h3>Party Orders</h3>
+            <p>Bulk cake boxes &amp; event trays packed to order</p>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============================================================
-     WHAT ARE YOU LOOKING FOR
-     ============================================================ -->
+  <!-- ============================================================
+       PART 4: WHY DIRECT
+       ============================================================ -->
+  <section class="rr-section alt" id="why-direct">
+    <div class="section-inner">
+      <div class="why-flex">
+        <div class="why-left rv">
+          <h2 class="rr-section-title serif-or" style="text-align:left">Why order <em>direct?</em></h2>
+          <p style="font-size:1.02rem;color:rgba(72,33,59,0.75);max-width:50ch;">Skip reseller delays and stale shelves. Every RR Bakery order goes straight from our ovens in Kothagudem to your doorstep.</p>
 
-<!-- ============================================================
-     WHAT ARE YOU LOOKING FOR
-     ============================================================ -->
-<section id="looking-for" style="padding: 60px 0;">
-  <div class="section-inner">
-    <h2 class="section-title" style="text-align: center; font-size: 2.8rem; margin-bottom: 5px;">What are you looking for?</h2>
-    <p class="section-sub" style="text-align: center; margin-bottom: 40px;">Find exactly what you need</p>
-    
-    <div class="category-row-final">
-      <!-- Card 1 -->
-      <div class="category-card-final" data-wa="Cakes">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521283/bakery_assets/ffkjpptabisbswq6cx4y.jpg" alt="Cakes">
-        <div class="category-info-final">
-          <h3>Cakes</h3>
-          <p>Birthday, Wedding & Custom Cakes</p>
-          <div class="cat-arrow-final">➔</div>
+          <div class="why-grid">
+            <div class="why-item">
+              <div class="why-icon">🔥</div>
+              <h3>Oven-Fresh Daily</h3>
+              <p>Baked every morning with real butter, cream &amp; zero long-term storage.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">💰</div>
+              <h3>Fair Direct Prices</h3>
+              <p>No middlemen or app commissions — honest bakery pricing on every cake.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🎂</div>
+              <h3>Custom Designs</h3>
+              <p>Personalised names, flavours, eggless layers &amp; celebration themes.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🚚</div>
+              <h3>Local Delivery</h3>
+              <p>Fast doorstep service across Kothagudem, Palwancha &amp; nearby towns.</p>
+            </div>
+          </div>
         </div>
-      </div>
-      <!-- Card 2 -->
-      <div class="category-card-final" data-wa="Puffs">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521269/bakery_assets/p6orwj0cznnm9felnahq.jpg" alt="Puffs">
-        <div class="category-info-final">
-          <h3>Puffs & Pastries</h3>
-          <p>Fresh & Flavourful Varieties</p>
-          <div class="cat-arrow-final">➔</div>
-        </div>
-      </div>
-      <!-- Card 3 -->
-      <div class="category-card-final" data-wa="Biscuits">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521272/bakery_assets/qxxvlo4alm76o3ya0iup.jpg" alt="Biscuits">
-        <div class="category-info-final">
-          <h3>Biscuits & Cookies</h3>
-          <p>Baked with Quality Ingredients</p>
-          <div class="cat-arrow-final">➔</div>
-        </div>
-      </div>
-      <!-- Card 4 -->
-      <div class="category-card-final" data-wa="Breads">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521290/bakery_assets/toggicihb4iuum1ppvh8.jpg" alt="Breads">
-        <div class="category-info-final">
-          <h3>Breads</h3>
-          <p>Fresh Breads for Everyday Needs</p>
-          <div class="cat-arrow-final">➔</div>
-        </div>
-      </div>
-      <!-- Card 5 -->
-      <div class="category-card-final" data-wa="Snacks">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521286/bakery_assets/hgg58rno9ae8zdhgjmpw.jpg" alt="Snacks">
-        <div class="category-info-final">
-          <h3>Snacks</h3>
-          <p>Muffins, Donuts & More</p>
-          <div class="cat-arrow-final">➔</div>
-        </div>
-      </div>
-      <!-- Card 6 -->
-      <div class="category-card-final" data-wa="Party Orders">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/glga2dglq2p2xvbszrph.jpg" alt="Party Orders">
-        <div class="category-info-final">
-          <h3>Party & Event Orders</h3>
-          <p>Bulk Orders for Every Occasion</p>
-          <div class="cat-arrow-final">➔</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============================================================
-     WHY BUY DIRECT
-     ============================================================ -->
-<section id="why-direct" style="padding-top: 20px;">
-  
-  <div class="confetti-wrap">
-    <div class="sq sq-1"></div>
-    <div class="sq sq-2"></div>
-    <div class="sq sq-3"></div>
-    <div class="sq sq-4"></div>
-    <div class="sq sq-5"></div>
-    <div class="sq sq-6"></div>
-    <div class="sq sq-7"></div>
-    <div class="sq sq-8"></div>
-  </div>
-  <div class="section-inner why-flex">
+        <div class="why-right rv" style="--d:.12s">
+          <div class="route-box traditional">
+            <div class="route-header">Traditional Route</div>
+            <div class="route-flow">
+              <span>Factory</span>
+              <span class="arr">↓</span>
+              <span>Distributor</span>
+              <span class="arr">↓</span>
+              <span>Storage</span>
+              <span class="arr">↓</span>
+              <span>Retail Shelf</span>
+              <span class="arr">↓</span>
+              <strong>You (Days Old)</strong>
+            </div>
+          </div>
 
-    <div class="why-left">
-      <h2 class="section-title" style="text-align: left; font-size: 2.5rem; margin-bottom: 5px;">Why Buy From Us Directly?</h2>
-      <p class="section-sub" style="text-align: left; margin-bottom: 40px; margin-left: 0;">Get bakery products directly from the people who actually make them.</p>
-      <div class="why-grid">
-        <div class="why-item">
-          <div class="why-icon-circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13"/><path d="M9 21v-8a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v8"/></svg></div>
-          <h3>Direct From<br/>Manufacturer</h3>
-          <p>No unnecessary<br/>middlemen.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-icon-circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"/></svg></div>
-          <h3>Better Quality</h3>
-          <p>Freshly made with<br/>quality ingredients.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-icon-circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
-          <h3>Full Customization</h3>
-          <p>Your size, flavour,<br/>design and quantity.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-icon-circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
-          <h3>Special Offers</h3>
-          <p>Direct pricing and<br/>exclusive deals.</p>
+          <div class="route-box our-route">
+            <div class="route-header">RR Bakery Route</div>
+            <div class="route-flow">
+              <span>Our Oven</span>
+              <span class="arr">↓</span>
+              <span>Fresh Finish</span>
+              <span class="arr">↓</span>
+              <strong>Your Table</strong>
+              <span style="font-size:0.8rem;opacity:0.8;margin-top:8px;">Same-day freshness guaranteed</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    
-    <div class="why-right">
-      <div class="route-box traditional">
-        <div class="route-header">Traditional Route</div>
-        <div class="route-flow">
-          <span>Manufacturer</span>
-          <span class="arr">↓</span>
-          <span>Distributor</span>
-          <span class="arr">↓</span>
-          <span>Shop / Retailer</span>
-          <span class="arr">↓</span>
-          <span style="font-weight:700;">Customer</span>
-        </div>
+  </section>
+
+  <!-- ============================================================
+       PART 5: GALLERY
+       ============================================================ -->
+  <section class="rr-section" id="gallery">
+    <div class="section-inner">
+      <h2 class="rr-section-title serif-or rv">Fresh from our <em>kitchen</em></h2>
+      <p class="rr-section-sub rv">A peek at the cakes, pastries &amp; bakes crafted every day at RR Bakery</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-frame rv"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521292/bakery_assets/opxwspr1sfo30nwezcrf.png" alt="RR Bakery creation 1" loading="lazy"></div>
+        <div class="gallery-frame rv" style="--d:.04s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521265/bakery_assets/d53jcvzgzsxvt8qjq15u.jpg" alt="RR Bakery creation 2" loading="lazy"></div>
+        <div class="gallery-frame rv" style="--d:.08s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/wudkixdo7fk9xu2w7gmg.jpg" alt="RR Bakery creation 3" loading="lazy"></div>
+        <div class="gallery-frame rv"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/glga2dglq2p2xvbszrph.jpg" alt="RR Bakery creation 4" loading="lazy"></div>
+        <div class="gallery-frame rv" style="--d:.04s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521287/bakery_assets/thlrfxrhtvj0fr5knigu.jpg" alt="RR Bakery creation 5" loading="lazy"></div>
+        <div class="gallery-frame rv" style="--d:.08s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521276/bakery_assets/kgr5bdfgf5fcfzpscgmp.png" alt="RR Bakery creation 6" loading="lazy"></div>
+        <div class="gallery-frame rv"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521268/bakery_assets/eiisz8nirx1ka4xvrqpv.jpg" alt="RR Bakery creation 7" loading="lazy"></div>
+        <div class="gallery-frame rv" style="--d:.04s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521293/bakery_assets/jl81mcgos1fghzob2orm.jpg" alt="RR Bakery creation 8" loading="lazy"></div>
+        <div class="gallery-frame rv" style="--d:.08s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521266/bakery_assets/dzhihn9h5wsvzymb1ytx.jpg" alt="RR Bakery creation 9" loading="lazy"></div>
       </div>
-      <div class="route-box our-route">
-        <div class="route-header">Our Route</div>
-        <div class="route-flow">
-          <span style="font-weight:700;">Our Bakery</span>
-          <span style="font-size:0.75rem;">(Manufacturer)</span>
-          <span class="arr">↓</span>
-          <div class="route-heart" style="margin:15px 0;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c18f59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-          <p style="font-size:0.8rem; font-weight:600;">More direct. More fresh.<br/>More customization.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 6: BULK & PARTY ORDERS
+       ============================================================ -->
+  <section class="rr-section alt" id="bulk-new">
+    <div class="section-inner">
+      <div class="bulk-grid">
+        <div class="rv">
+          <h2 class="rr-section-title serif-or" style="text-align:left">Bulk &amp; <em>celebration</em> orders</h2>
+          <p style="font-size:1.02rem;color:rgba(72,33,59,0.75);max-width:48ch;margin-top:8px;">Planning a birthday, wedding, office gathering, or school event in Kothagudem? We bake fresh in volume and pack every box with care.</p>
+
+          <div class="bulk-icons">
+            <div class="b-icon"><span>🎉</span><span>Birthdays</span></div>
+            <div class="b-icon"><span>💍</span><span>Weddings</span></div>
+            <div class="b-icon"><span>🏢</span><span>Offices</span></div>
+            <div class="b-icon"><span>🎓</span><span>Schools</span></div>
+            <div class="b-icon"><span>☕</span><span>Tea Shops</span></div>
+            <div class="b-icon"><span>📦</span><span>Gift Boxes</span></div>
+          </div>
+        </div>
+
+        <div class="bulk-right rv" style="--d:.12s">
+          <img class="bulk-img" src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521279/bakery_assets/bo730lhnyjyxyg0yi63x.jpg" alt="Bulk Bakery Orders" loading="lazy">
+          <div class="bulk-quote">
+            <h3>Need a custom quote?</h3>
+            <p>Message us directly on WhatsApp for wholesale &amp; event pricing.</p>
+            <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="btn-plum-dark">
+              Chat on WhatsApp →
+            </a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============================================================
-     GALLERY
-     ============================================================ -->
-<!-- ============================================================
-     OUR WORK (PARALLAX)
-     ============================================================ -->
-<section id="gallery">
-  <div class="section-inner">
-    <h2 class="section-title text-center">Our Work & Creations</h2>
-    <p class="section-sub text-center" style="margin-bottom: 50px;">Explore our custom cake designs.</p>
-    
-    <div class="parallax-grid">
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521292/bakery_assets/opxwspr1sfo30nwezcrf.png" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521265/bakery_assets/d53jcvzgzsxvt8qjq15u.jpg" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/wudkixdo7fk9xu2w7gmg.jpg" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/glga2dglq2p2xvbszrph.jpg" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521287/bakery_assets/thlrfxrhtvj0fr5knigu.jpg" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521276/bakery_assets/kgr5bdfgf5fcfzpscgmp.png" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521268/bakery_assets/eiisz8nirx1ka4xvrqpv.jpg" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521293/bakery_assets/jl81mcgos1fghzob2orm.jpg" class="plx-img" alt="Cake"></div>
-      <div class="plx-frame"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521266/bakery_assets/dzhihn9h5wsvzymb1ytx.jpg" class="plx-img" alt="Cake"></div>
-    </div>
-  </div>
-</section>
+  <!-- ============================================================
+       PART 7: DAILY SPECIALS
+       ============================================================ -->
+  <section class="rr-section" id="specials">
+    <div class="section-inner">
+      <div class="specials-header rv">
+        <div>
+          <h2 class="rr-section-title serif-or" style="text-align:left">Daily <em>specials</em></h2>
+          <p style="font-size:1rem;color:rgba(72,33,59,0.72);">Fresh favourites flying off our trays today</p>
+        </div>
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="orchard-cta" style="height:46px;padding:0 24px;font-size:0.86rem;">
+          Order Today
+        </a>
+      </div>
 
+      <div class="specials-grid">
+        <div class="special-card rv">
+          <div class="sc-content">
+            <h3>Strawberry Shortcake</h3>
+            <p>Velvety berry coulis layered with whipped cream &amp; soft sponge.</p>
+            <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="sc-link">Order now →</a>
+          </div>
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521283/bakery_assets/ffkjpptabisbswq6cx4y.jpg" alt="Strawberry Shortcake" loading="lazy">
+        </div>
 
-<!-- ============================================================
-     BULK ORDERS (NEW)
-     ============================================================ -->
-<section id="bulk-new" class="bottom-section">
-  <div class="section-inner">
-    <div class="bulk-grid">
-      <div class="bulk-left">
-        <h2 class="bottom-title ">Need Bulk Orders?</h2>
-        <p class="bottom-sub ">We handle bulk requirements for events, businesses and more.</p>
-        <div class="bulk-icons">
-          <div class="b-icon ">
-            <span class="icon-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4l-3-3h6l-3 3z"/></svg></span>
-            <small>Weddings</small>
+        <div class="special-card rv" style="--d:.06s">
+          <div class="sc-content">
+            <h3>Family Combo Box</h3>
+            <p>Puffs, biscuits, snacks &amp; pastries packed for evening tea.</p>
+            <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="sc-link">Order now →</a>
           </div>
-          <div class="b-icon ">
-            <span class="icon-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
-            <small>Birthdays</small>
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521273/bakery_assets/uzgkrlw8ujpikvtxzt9h.jpg" alt="Family Combo Box" loading="lazy">
+        </div>
+
+        <div class="special-card rv" style="--d:.12s">
+          <div class="sc-content">
+            <h3>Warm Evening Puffs</h3>
+            <p>Freshly baked flaky veg &amp; egg puffs straight from the tray.</p>
+            <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="sc-link">Order now →</a>
           </div>
-          <div class="b-icon ">
-            <span class="icon-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M16 10h.01M8 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
-            <small>Corporate<br>Events</small>
-          </div>
-          <div class="b-icon ">
-            <span class="icon-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-            <small>Schools &<br>Colleges</small>
-          </div>
-          <div class="b-icon ">
-            <span class="icon-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3 3-9-9 3-3zM22 7l-5-5-2 2 5 5z"/></svg></span>
-            <small>Parties &<br>Functions</small>
-          </div>
-          <div class="b-icon ">
-            <span class="icon-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d1f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-            <small>Cafés &<br>Retailers</small>
-          </div>
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521269/bakery_assets/p6orwj0cznnm9felnahq.jpg" alt="Warm Evening Puffs" loading="lazy">
         </div>
       </div>
-      <div class="bulk-right">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521279/bakery_assets/bo730lhnyjyxyg0yi63x.jpg" alt="Bulk Pastries" class="bulk-img">
-        <div class="bulk-quote glass-card ">
-          <h3>50? 100? 500?<br>We Can Make It.</h3>
-          <p>Tell us what you need and we'll prepare it according to your requirements.</p>
-          <a href="https://wa.me/919966007792" target="_blank" class="btn-dark-brown">
-            <span class="wa-icon">💬</span> Request Bulk Quote
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 8: OUR STORY & EXPERIENCE
+       ============================================================ -->
+  <section class="rr-section alt" id="experience">
+    <div class="section-inner">
+      <div class="exp-grid">
+        <div class="exp-col-1 rv">
+          <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521281/bakery_assets/y8msewvorhbgriyx4m8m.jpg" alt="RR Bakery master baker" loading="lazy">
+        </div>
+
+        <div class="exp-col-2 rv" style="--d:.08s">
+          <h2 class="rr-section-title serif-or" style="text-align:left">Crafted with <em>love</em> in Kothagudem</h2>
+          <p>
+            Every cake, loaf, and puff at RR Bakery is baked using trusted family recipes, fresh ingredients, and hands-on craftsmanship. Serving Kothagudem, Palwancha, Sujathanagar, Jullurpahad, Vidyanagar, and every nearby neighbourhood with honest, oven-fresh goodness.
+          </p>
+          <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="orchard-cta" style="height:48px;padding:0 28px;font-size:0.88rem;">
+            Talk to our bakers
           </a>
         </div>
+
+        <div class="exp-col-3 rv" style="--d:.16s">
+          <div class="exp-side">
+            <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521269/bakery_assets/kegrjh5s8lq4uwpx53m7.jpg" alt="Our Bakery" loading="lazy">
+            <small>Our Bakery</small>
+          </div>
+          <div class="exp-side">
+            <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521287/bakery_assets/pg5saefqpu8mp2atv6ck.jpg" alt="Our Team" loading="lazy">
+            <small>Our Team</small>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============================================================
-     TODAY'S SPECIALS
-     ============================================================ -->
-<section id="specials" class="bottom-section">
-  <div class="section-inner">
-    <div class="specials-header">
+  <!-- FOOTER -->
+  <footer class="rr-footer">
+    <div class="section-inner rr-footer-inner">
       <div>
-        <h2 class="bottom-title ">Today's Bakery Specials</h2>
-        <p class="bottom-sub ">Check out our latest offers and combos.</p>
-      </div>
-      <a href="#" class="btn-outline-small">View All Offers ➔</a>
-    </div>
-    
-    <div class="specials-grid">
-      <!-- Card 1 -->
-      <div class="special-card ">
-         <div class="sc-content">
-           <h3>Birthday Special</h3>
-           <p>Custom Cake + 20 Puffs<br>+ 20 Biscuits</p>
-           <a href="#" class="sc-link">Ask for Offer ➔</a>
-         </div>
-         <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521283/bakery_assets/ffkjpptabisbswq6cx4y.jpg" alt="Cake">
-      </div>
-      <!-- Card 2 -->
-      <div class="special-card ">
-         <div class="sc-content">
-           <h3>Party Pack</h3>
-           <p>50 Puffs + 50 Biscuits<br>+ 1 kg Cake</p>
-           <a href="#" class="sc-link">Ask for Offer ➔</a>
-         </div>
-         <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521269/bakery_assets/p6orwj0cznnm9felnahq.jpg" alt="Puffs">
-      </div>
-      <!-- Card 3 -->
-      <div class="special-card ">
-         <div class="sc-content">
-           <h3>Family Combo</h3>
-           <p>Assorted Bakery Box<br>for Every Occasion</p>
-           <a href="#" class="sc-link">Ask for Offer ➔</a>
-         </div>
-         <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521273/bakery_assets/uzgkrlw8ujpikvtxzt9h.jpg" alt="Combo Box">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     MADE WITH EXPERIENCE
-     ============================================================ -->
-<section id="experience" class="bottom-section" style="margin-bottom: 60px;">
-  <div class="section-inner exp-grid">
-     <div class="exp-col-1 ">
-        <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521281/bakery_assets/y8msewvorhbgriyx4m8m.jpg" alt="Baker">
-     </div>
-     
-     <div class="exp-col-2">
-        <h2 class="bottom-title ">Made With Experience.<br>Served With Care.</h2>
-        <p>Our bakery has been making fresh and delicious bakery products for our customers with a focus on quality, hygiene and customer satisfaction. From custom cakes to everyday bakery items, we take pride in crafting products that bring happiness to your special moments.</p>
-        <a href="#" class="btn-dark-brown-small">Our Story ➔</a>
-     </div>
-     
-     <div class="exp-col-3">
-        <div class="exp-side ">
-           <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521269/bakery_assets/kegrjh5s8lq4uwpx53m7.jpg" alt="Our Bakery">
-           <small>Our Bakery</small>
+        <div class="rr-brand">
+          <span class="logo-rr">RR</span>
+          <span class="logo-bakery" style="color:var(--cream)">Bakery</span>
         </div>
-        <div class="exp-side ">
-           <img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521287/bakery_assets/pg5saefqpu8mp2atv6ck.jpg" alt="Our Team">
-           <small>Our Team</small>
-        </div>
-     </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-<!-- Customizer Modal -->
-<div class="modal-overlay" id="customizerModal">
-  <div class="premium-bottom-bar" id="customizerModal">
-    <div class="bar-text">
-      <h3>Customise Your Cake</h3>
+        <p>Available at Kothagudem · Palwancha · Sujathanagar · Jullurpahad · Vidyanagar &amp; all nearest locations</p>
+      </div>
+      <div style="text-align:right">
+        <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="rr-order-btn">
+          <span class="wa-dot" aria-hidden="true"></span>
+          Order on WhatsApp
+        </a>
+        <p style="margin-top:10px">© 2026 RR Bakery. Freshly baked daily.</p>
+      </div>
     </div>
-    <a href="https://wa.me/919966007792" target="_blank" class="btn-whatsapp">Order Now ➔</a>
-    <button class="modal-close" id="modalClose" onclick="document.getElementById('customizerModal').style.display='none'">✕</button>
-  </div>
-</div>
-<!-- GSAP for premium animations -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="script.js"></script>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPT: RUBELLE WEBGL KEYED VIDEO + SCROLL CHOREOGRAPHY + NAV
+       ============================================================ -->
+  <script>
+  (() => {
+    'use strict';
+
+    /* ---------- Mobile Menu Toggle ---------- */
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (burger && mobileMenu) {
+      burger.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(open));
+      });
+      mobileMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    /* ---------- Rubelle Assets (green-screen clips, keyed in WebGL) ---------- */
+    const V1 = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_024045_f0fa407b-052a-4711-8b6b-f4a0814440a9.mp4';
+    const V2 = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_120414_6b08c7e4-e655-4af2-9840-86e98377dbe0.mp4';
+    const STILL_SRC = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_115658_f56b9fdb-2abf-43f5-bd03-04c269af288a.png';
+    const still = w => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(STILL_SRC) + '&w=' + w + '&q=85';
+
+    const FPS = 25;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const root = document.documentElement;
+    const $ = id => document.getElementById(id);
+
+    /* ---------- Scroll Choreography (units: viewport heights of scroll) ---------- */
+    const CREAM_TOP = 1.58, CAKE_TOP = 2.77, PIN_LEN = 1.15, P_MAX = 1.17;
+    const V1_MAP = [[0, 0], [.12, 1.0], [.33, 1.85], [.98, 2.4], [1.25, 3.0], [1.6, 3.62], [1.735, 3.75], [2.77, 6.12]];
+    const V2_MAP = [[0, 0], [.32, .8], [.80, 2.6], [1, 4.2]];
+    const mapLin = (m, x) => {
+      if (x <= m[0][0]) return m[0][1];
+      for (let i = 1; i < m.length; i++) if (x <= m[i][0]) {
+        const a = m[i - 1], b = m[i];
+        return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+      }
+      return m[m.length - 1][1];
+    };
+    const ramp = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+    const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+    /* ---------- Layout ---------- */
+    let vw = 0, vh = 0, portrait = false, lastW = -1;
+    const stage = $('stage');
+    const rubelleWrap = $('rubelleWrap');
+    const orchardEl = $('orchard-cake');
+    const footerEl = document.querySelector('.rr-footer');
+
+    function layout(force) {
+      const w = innerWidth, h = innerHeight;
+      portrait = w <= 820 || (h > w && w <= 1100);
+      root.classList.toggle('pt', portrait);
+      if (force || w !== lastW || !portrait || Math.abs(h - vh) > 120) {
+        vh = h; root.style.setProperty('--H', vh + 'px');
+      }
+      vw = w; lastW = w;
+      sizeCanvas();
+    }
+
+    /* ---------- WebGL Green-Screen Keyer ---------- */
+    let gl = null, prog, texA, texB, uMix, uDs, despill = 0, keyA = null, keyB = null;
+    const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    const FS = [
+      'precision mediump float;varying vec2 v;uniform sampler2D A,B;uniform float m,ds;',
+      'void main(){',
+      ' vec3 c=mix(texture2D(A,v).rgb,texture2D(B,v).rgb,m);',
+      ' float mx=max(c.r,c.b);',
+      ' float d=c.g-mx;',
+      ' float a=1.-smoothstep(.10,.38,d);',
+      ' a*=1.-smoothstep(0.,.05,c.g-c.r)*smoothstep(-.06,0.,c.b-c.r);',
+      ' if(a<.999){c=clamp((c-(1.-a)*vec3(.05,.97,.08))/max(a,.25),0.,1.);}',
+      ' c.g=min(c.g,max(c.r,c.b)*.96);',
+      ' c.g=mix(c.g,min(c.g,(c.r+c.b)*.5+.02),ds);',
+      ' float red=clamp((c.r-max(c.g,c.b))*2.2,0.,1.);',
+      ' c=mix(c,c*vec3(1.08,1.1,1.0)+vec3(0.,0.,.05)*c.r,red);',
+      ' gl_FragColor=vec4(c*a,a);',
+      '}'
+    ].join('\n');
+
+    function initGL() {
+      gl = stage.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: false });
+      if (!gl) return false;
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const mk = unit => {
+        const t = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 255, 0, 255]));
+        return t;
+      };
+      texA = mk(0); texB = mk(1);
+      gl.uniform1i(gl.getUniformLocation(prog, 'A'), 0);
+      gl.uniform1i(gl.getUniformLocation(prog, 'B'), 1);
+      uMix = gl.getUniformLocation(prog, 'm');
+      uDs = gl.getUniformLocation(prog, 'ds');
+      return true;
+    }
+
+    function upload(unit, tex, src) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+    }
+
+    function render(srcA, kA, srcB, kB, mix) {
+      if (!gl) return;
+      if (kA !== keyA) {
+        if (kA === keyB) {
+          [texA, texB] = [texB, texA]; [keyA, keyB] = [keyB, keyA];
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB);
+        } else { upload(0, texA, srcA); keyA = kA; }
+      }
+      if (kB !== keyB) { upload(1, texB, srcB); keyB = kB; }
+      gl.viewport(0, 0, stage.width, stage.height);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uMix, mix);
+      gl.uniform1f(uDs, despill);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    /* ---------- Frame Cache ---------- */
+    const CAP_W = 1440, CAP_H = 810;
+    function makeClip(parts) {
+      let off = 0;
+      parts = parts.map(([url, n]) => { const p = { url, n, off }; off += n; return p; });
+      return { parts, n: off, blobs: new Array(off), bmp: new Map(), pend: new Map(), got: 0 };
+    }
+    const clip1 = makeClip([[V1, 154]]);
+    const clip2 = makeClip([[V2, 106]]);
+
+    async function capture(clip) {
+      for (const part of clip.parts) await capturePart(clip, part);
+    }
+    function capturePart(clip, part) {
+      return new Promise(resolve => {
+        const v = document.createElement('video');
+        v.crossOrigin = 'anonymous'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+        const c = document.createElement('canvas'); c.width = CAP_W; c.height = CAP_H;
+        const x = c.getContext('2d');
+        const taken = new Set();
+        const grab = i => {
+          if (i < 0 || i >= part.n || taken.has(i)) return;
+          taken.add(i);
+          x.drawImage(v, 0, 0, CAP_W, CAP_H);
+          c.toBlob(b => { if (b) { clip.blobs[part.off + i] = b; clip.got++; needDraw = true; } }, 'image/jpeg', .9);
+        };
+        const fill = async () => {
+          for (let i = 0; i < part.n; i++) {
+            if (taken.has(i)) continue;
+            await new Promise(r => { v.addEventListener('seeked', r, { once: true }); v.currentTime = Math.min((i + .5) / FPS, v.duration - .001); });
+            grab(i);
+          }
+          resolve();
+        };
+        v.addEventListener('loadeddata', () => {
+          if (!('requestVideoFrameCallback' in v)) { fill(); return; }
+          let done = false;
+          const finish = () => { if (done) return; done = true; v.pause(); fill(); };
+          const cb = (now, md) => { grab(Math.round(md.mediaTime * FPS)); if (!done) v.requestVideoFrameCallback(cb); };
+          v.requestVideoFrameCallback(cb);
+          v.addEventListener('ended', finish, { once: true });
+          setTimeout(finish, (v.duration / 1.5 + 4) * 1000);
+          v.playbackRate = 1.5;
+          v.play().catch(finish);
+        }, { once: true });
+        v.src = part.url;
+        v.load();
+      });
+    }
+
+    const BMP_MAX = 36;
+    function bitmap(clip, i) {
+      const b = clip.bmp.get(i);
+      if (b) return b;
+      if (clip.blobs[i] && !clip.pend.has(i)) {
+        clip.pend.set(i, createImageBitmap(clip.blobs[i]).then(bm => {
+          clip.pend.delete(i); clip.bmp.set(i, bm); needDraw = true;
+          if (clip.bmp.size > BMP_MAX) {
+            let far = -1, fd = -1;
+            for (const k of clip.bmp.keys()) { const d = Math.abs(k - clip.cur); if (d > fd) { fd = d; far = k; } }
+            if (far >= 0) { clip.bmp.get(far).close && clip.bmp.get(far).close(); clip.bmp.delete(far); }
+          }
+        }).catch(() => clip.pend.delete(i)));
+      }
+      return null;
+    }
+    function nearestBitmap(clip, i) {
+      let best = null, bd = 1e9;
+      for (const [k, b] of clip.bmp) { const d = Math.abs(k - i); if (d < bd) { bd = d; best = [k, b]; } }
+      return best;
+    }
+    function framePos(clip, t) {
+      return clamp(t * FPS, 0, clip.n - 1);
+    }
+
+    let poster = null, needDraw = true, shown = '';
+    function drawClip(clip, t, tag) {
+      const f = framePos(clip, t);
+      const i = Math.floor(f), j = Math.min(i + 1, clip.n - 1), fr = f - i;
+      clip.cur = i;
+      for (const k of [i - 1, i, j, j + 1, j + 2]) if (k >= 0 && k < clip.n) bitmap(clip, k);
+      let a = clip.bmp.get(i), b = clip.bmp.get(j), ka = tag + i, kb = tag + j, mix = fr;
+      if (!a) {
+        const nb = nearestBitmap(clip, i);
+        if (nb && Math.abs(nb[0] - i) < 12) { a = nb[1]; ka = tag + nb[0]; b = a; kb = ka; mix = 0; }
+        else if (poster && clip === clip1 && i < 30) { a = b = poster; ka = kb = 'poster'; mix = 0; }
+        else return false;
+      }
+      if (!b || fr < .002) { b = a; kb = ka; mix = 0; }
+      const key = ka + '|' + kb + '|' + mix.toFixed(3) + '|' + despill;
+      if (key === shown && !needDraw) return true;
+      render(a, ka, b, kb, mix);
+      shown = key; needDraw = false;
+      if (!stage.classList.contains('ready')) stage.classList.add('ready');
+      return true;
+    }
+
+    /* ---------- Canvas Placement ---------- */
+    let cw = 0, ch = 0;
+    function sizeCanvas() {
+      cw = Math.max(vw, vh * 16 / 9);
+      ch = cw * 9 / 16;
+      stage.style.width = cw + 'px';
+      stage.style.height = ch + 'px';
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const bw = Math.round(Math.min(cw * dpr, 1920)), bh = Math.round(bw * 9 / 16);
+      if (stage.width !== bw || stage.height !== bh) {
+        stage.width = bw; stage.height = bh; keyA = keyB = null; needDraw = true;
+      }
+    }
+
+    /* ---------- Floating Strawberries ---------- */
+    function keyStill() {
+      const im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = () => {
+        const W = im.naturalWidth, Hh = im.naturalHeight;
+        const c = document.createElement('canvas'); c.width = W; c.height = Hh;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+        const d = x.getImageData(0, 0, W, Hh), p = d.data;
+        const ss = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+        for (let k = 0; k < p.length; k += 4) {
+          const r = p[k], g = p[k + 1], b = p[k + 2], mx = Math.max(r, b);
+          const al = 1 - ss(.10, .38, (g - mx) / 255);
+          p[k + 1] = Math.min(g, mx * .96); p[k + 3] = Math.round(al * 255);
+        }
+        x.putImageData(d, 0, 0);
+        const s = W / 1440, bx = Math.floor(140 * s), by = Math.floor(66 * s), bw = Math.ceil(640 * s), bh = Math.ceil(654 * s);
+        const o = document.createElement('canvas'); o.width = bw; o.height = bh;
+        o.getContext('2d').drawImage(c, bx, by, bw, bh, 0, 0, bw, bh);
+        const url = o.toDataURL('image/png');
+        const mb = $('miniBerry'), cb = $('ctaBerry');
+        mb.onload = () => mb.classList.add('ok');
+        mb.src = url; cb.src = url;
+      };
+      im.src = still(720);
+    }
+
+    /* ---------- Per-Frame Update (native scroll, zero wheel hijack) ---------- */
+    const el = {
+      railWrap: $('rail'),
+      rail: $('railLabel'), fill: $('railFill'), dots: $('dots'), word: $('word'),
+      t3: $('t3'), t3a: $('t3a'), t3b: $('t3b'),
+      cta: $('cta'), ctaBerry: $('ctaBerry'),
+      side: $('sideInd'), star: $('sideStar'), bg2: $('cakeBg2')
+    };
+    let railIdx = 1, railSwap = 0, lastT = performance.now(), sView = 0, bodyCls = '';
+    const t0 = performance.now();
+
+    function frame(now) {
+      const dt = Math.min(64, now - lastT); lastT = now;
+      const s = scrollY / Math.max(1, vh);
+      sView = reduced ? s : sView + (s - sView) * (1 - Math.pow(1 - .35, dt / 16.67));
+      if (Math.abs(s - sView) < 1e-4) sView = s;
+      update(sView, now);
+      requestAnimationFrame(frame);
+    }
+
+    function update(s, now) {
+      const orchardTop = orchardEl ? orchardEl.getBoundingClientRect().top : Infinity;
+      const pastRubelle = orchardTop <= 4 || scrollY >= (rubelleWrap ? rubelleWrap.offsetHeight : vh * 4.87);
+
+      /* Toggle .is-past on fixed Rubelle elements once scrolled past Rubelle */
+      stage.classList.toggle('is-past', pastRubelle);
+      el.t3.classList.toggle('is-past', pastRubelle);
+      el.cta.classList.toggle('is-past', pastRubelle);
+      el.ctaBerry.classList.toggle('is-past', pastRubelle);
+      el.railWrap.classList.toggle('is-hidden', orchardTop <= vh * 0.65);
+
+      if (!pastRubelle) {
+        const p = clamp((s - CAKE_TOP) / PIN_LEN * P_MAX, 0, P_MAX);
+        const pinned = s >= CAKE_TOP;
+
+        let isV2 = pinned, t;
+        if (reduced) t = isV2 ? (p > .9 ? 4.2 : 0) : (s < .98 ? 0 : s < 2.0 ? 2.6 : 6.12);
+        else t = isV2 ? mapLin(V2_MAP, Math.min(p, 1)) : mapLin(V1_MAP, s);
+        despill = isV2 ? 1 : 0;
+        if (gl) drawClip(isV2 ? clip2 : clip1, t, isV2 ? 'b' : 'a');
+
+        const k = 1;
+        let cx, cy;
+        if (portrait) {
+          const fx = isV2 ? .5 : (t < 2.0 ? .36 : t < 2.6 ? .36 + (t - 2.0) / .6 * .14 : .5);
+          cx = clamp(vw / 2 + (.5 - fx) * cw, vw - cw / 2, cw / 2);
+          cy = vh / 2;
+        } else {
+          cx = vw / 2;
+          cy = vh / 2;
+        }
+        let tf = 'translate3d(' + (cx - cw * k / 2).toFixed(1) + 'px,' + (cy - ch * k / 2).toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
+        if (!reduced) {
+          const w = 1 - ramp(s, 0, .1);
+          if (w > 0) {
+            const ang = 8 * Math.sin((now - t0) / 4400 * Math.PI * 2) * w;
+            const ox = cw * .370, oy = ch * .487;
+            tf += ' translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px) rotate(' + ang.toFixed(2) + 'deg) translate(' + (-ox).toFixed(1) + 'px,' + (-oy).toFixed(1) + 'px)';
+          }
+        }
+        stage.style.transform = tf;
+
+        el.dots.classList.toggle('dash', s > .4 && s < 1.2);
+        el.word.style.opacity = reduced ? (s > 1.62 ? 1 : 0) : ramp(s, 1.62, 1.735).toFixed(3);
+
+        const f = (a, b) => reduced ? (p >= b ? 1 : 0) : ramp(p, a, b);
+        const out = 1 - f(.82, .87);
+        el.t3a.style.opacity = (f(.08, .18) * out).toFixed(3);
+        el.t3b.style.opacity = (f(.32, .41) * out).toFixed(3);
+        const ctaO = f(.92, 1.15);
+        el.cta.style.opacity = el.ctaBerry.style.opacity = el.bg2.style.opacity = ctaO.toFixed(3);
+        el.cta.classList.toggle('on', ctaO > .5);
+        el.side.style.opacity = (orchardTop <= vh * 0.4 ? 0 : ramp(s, CAKE_TOP - .15, CAKE_TOP)).toFixed(3);
+        el.star.style.top = (clamp(p / P_MAX, 0, 1) * 100).toFixed(2) + '%';
+
+        const idx = s < 1.08 ? 1 : s < 2.27 ? 2 : p < .92 ? 3 : 4;
+        const prog = idx === 1 ? s / 1.08 : idx === 2 ? (s - 1.08) / 1.19 : idx === 3 ? (s - 2.27) / (.5 + .92 * PIN_LEN / P_MAX) : (p - .92) / (P_MAX - .92);
+        el.fill.style.height = (clamp(prog, .08, 1) * 100).toFixed(1) + '%';
+        if (idx !== railIdx) {
+          railIdx = idx; el.rail.style.opacity = 0; clearTimeout(railSwap);
+          railSwap = setTimeout(() => { el.rail.textContent = 'SECTION ' + railIdx; el.rail.style.opacity = 1; }, reduced ? 0 : 180);
+        }
+      } else {
+        el.cta.classList.remove('on');
+        el.side.style.opacity = '0';
+      }
+
+      /* Navbar & rail color flips across Rubelle Cream -> Orchard Plum -> RR Apricot/Cream -> Dark Footer */
+      const creamTop = (CREAM_TOP - s) * vh;
+      const cakeTop = (CAKE_TOP - s) * vh;
+      const overCream = y => creamTop <= y && cakeTop > y;
+      const orchardRect = orchardEl ? orchardEl.getBoundingClientRect() : null;
+      const footerTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
+
+      let cls = '';
+      if (overCream(36)) cls += ' light-nav';
+      if (overCream(vh * .5)) cls += ' light-rail';
+      if (orchardRect && orchardRect.top <= 36 && orchardRect.bottom > 36) {
+        cls = 'plum-nav';
+      } else if (orchardRect && orchardRect.bottom <= 36 && footerTop > 36) {
+        cls = 'light-nav';
+      } else if (footerTop <= 36) {
+        cls = '';
+      }
+      cls = cls.trim();
+      if (cls !== bodyCls) { bodyCls = cls; document.body.className = cls; }
+    }
+
+    /* ---------- Entrance & Scroll Reveals ---------- */
+    function entrance() {
+      const items = [...document.querySelectorAll('[data-rv]')];
+      root.classList.remove('rv-pending');
+      if (reduced || !Element.prototype.animate) return;
+      items.forEach((n, i) => n.animate(
+        [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 950, delay: 100 + i * 75, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
+      ));
+    }
+
+    function scrollReveals() {
+      const list = document.querySelectorAll('.rv');
+      if (reduced || !('IntersectionObserver' in window)) { list.forEach(n => n.classList.add('in')); return; }
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      list.forEach(n => io.observe(n));
+    }
+
+    /* ---------- Boot ---------- */
+    layout(true);
+    addEventListener('resize', () => { layout(false); needDraw = true; });
+    initGL();
+    const pim = new Image();
+    pim.crossOrigin = 'anonymous';
+    pim.onload = () => {
+      const pc = document.createElement('canvas'); pc.width = CAP_W; pc.height = CAP_H;
+      const px = pc.getContext('2d'); px.fillStyle = '#0CF714'; px.fillRect(0, 0, CAP_W, CAP_H);
+      const k = .7202, w = CAP_W * k, h = CAP_H * k;
+      px.drawImage(pim, (CAP_W - w) / 2, (CAP_H - h) / 2, w, h);
+      poster = pc; needDraw = true;
+    };
+    pim.src = still(1440);
+    keyStill();
+    let entered = false;
+    const go = () => { if (!entered) { entered = true; entrance(); } };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    setTimeout(go, 400);
+    scrollReveals();
+    if (gl) setTimeout(() => { capture(clip1); capture(clip2); }, 900);
+    requestAnimationFrame(frame);
+  })();
+  </script>
 </body>
 </html>
