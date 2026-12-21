@@ -1814,6 +1814,89 @@ html.pt .side-ind {
   display: none;
 }
 
+html.pt #stage {
+  display: none !important;
+}
+
+.mobile-hero-berry {
+  display: none;
+}
+
+html.pt .mobile-hero-berry {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: min(82vw, 340px);
+  height: auto;
+  pointer-events: none;
+  z-index: 24;
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
+  animation: mobileFloat 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes mobileFloat {
+  from { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+  to { transform: translateX(-50%) translateY(-12px) rotate(2deg); }
+}
+
+html.pt .s-cream {
+  height: auto;
+  min-height: 62vh;
+  padding: 72px 0 90px;
+}
+
+html.pt .cream-copy {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  padding: 0 22px;
+}
+
+html.pt .cream-word {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  text-align: center;
+  opacity: 1 !important;
+  margin-top: 28px;
+  font-size: 16vw;
+}
+
+html.pt .s-cake {
+  height: auto;
+  min-height: 58vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 22px;
+}
+
+html.pt .cake-bg {
+  position: relative;
+  height: auto;
+  width: 100%;
+  background: none;
+}
+
+html.pt .t3,
+html.pt .rb-cta,
+html.pt .cta-berry {
+  position: static;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+
+html.pt .t3 .rb-label,
+html.pt .t3 .h3-rb {
+  opacity: 1 !important;
+}
+
 html.pt .hero-copy {
   left: 20px;
   right: 20px;

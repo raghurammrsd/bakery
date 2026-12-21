@@ -86,6 +86,7 @@
     <main>
       <section class="s-hero" id="hero">
         <img class="mini-berry" id="miniBerry" alt="">
+        <img class="mobile-hero-berry" id="mobileHeroBerry" alt="Fresh Strawberry">
         <div class="hero-copy">
           <div class="rb-label" data-rv>RR Bakery — <b>STRAWBERRY</b></div>
           <h1 class="h1-rb serif-rb"><span data-rv>LET IT</span><span data-rv>POUR</span></h1>
@@ -784,9 +785,10 @@
         const o = document.createElement('canvas'); o.width = bw; o.height = bh;
         o.getContext('2d').drawImage(c, bx, by, bw, bh, 0, 0, bw, bh);
         const url = o.toDataURL('image/png');
-        const mb = $('miniBerry'), cb = $('ctaBerry');
+        const mb = $('miniBerry'), cb = $('ctaBerry'), mhb = $('mobileHeroBerry');
         mb.onload = () => mb.classList.add('ok');
         mb.src = url; cb.src = url;
+        if (mhb) mhb.src = url;
       };
       im.src = still(720);
     }
@@ -822,7 +824,7 @@
       el.ctaBerry.classList.toggle('is-past', pastRubelle);
       el.railWrap.classList.toggle('is-hidden', cinemaTop <= vh * 0.65);
 
-      if (!pastRubelle) {
+      if (!pastRubelle && !portrait) {
         const p = clamp((s - CAKE_TOP) / PIN_LEN * P_MAX, 0, P_MAX);
         const pinned = s >= CAKE_TOP;
 
@@ -874,6 +876,10 @@
           railIdx = idx; el.rail.style.opacity = 0; clearTimeout(railSwap);
           railSwap = setTimeout(() => { el.rail.textContent = 'SECTION ' + railIdx; el.rail.style.opacity = 1; }, reduced ? 0 : 180);
         }
+      } else if (!pastRubelle && portrait) {
+        // Mobile uses silky native-60fps CSS layout instead of heavy WebGL video scrubbing
+        el.cta.classList.add('on');
+        el.side.style.opacity = '0';
       } else {
         el.cta.classList.remove('on');
         el.side.style.opacity = '0';
@@ -943,9 +949,11 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
     setTimeout(go, 400);
     scrollReveals();
-    // Give Rubelle-1 (394 KB) priority head-start so Section 1 & 2 load first, then warm Rubelle-2
-    clip1.start();
-    setTimeout(() => clip2.start(), 350);
+    // Skip heavy Rubelle WebGL video downloads on mobile phones for instant 60fps loading
+    if (!portrait) {
+      clip1.start();
+      setTimeout(() => clip2.start(), 350);
+    }
     requestAnimationFrame(frame);
   })();
 
