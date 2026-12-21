@@ -12,23 +12,28 @@
 </head>
 <body>
 
-  <!-- FIXED NAVBAR: RR Bakery + Kothagudem Locations Marquee + Order Now -->
+  <!-- FIXED NAVBAR: RR Bakery + Nav Links + Festive Offer + Order Now -->
   <header class="rr-nav" id="navbar">
     <a href="#hero" class="rr-brand" data-rv>
       <span class="logo-rr">RR</span>
       <span class="logo-bakery">Bakery</span>
     </a>
 
-    <div class="header-marquee-container" aria-label="Delivery locations">
-      <div class="header-marquee">
-        <span>Available at Kothagudem <span class="star">✦</span> Palwancha <span class="star">✦</span> Sujathanagar <span class="star">✦</span> Jullurpahad <span class="star">✦</span> Vidyanagar <span class="star">✦</span> All nearest Kothagudem locations <span class="star">✦</span></span>
-        <span>Available at Kothagudem <span class="star">✦</span> Palwancha <span class="star">✦</span> Sujathanagar <span class="star">✦</span> Jullurpahad <span class="star">✦</span> Vidyanagar <span class="star">✦</span> All nearest Kothagudem locations <span class="star">✦</span></span>
-      </div>
-    </div>
+    <nav class="rr-nav-links" aria-label="Primary navigation" data-rv>
+      <a href="#orchard-cinema">Cakes</a>
+      <a href="#looking-for">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#bulk-new">Bulk Orders</a>
+      <a href="#experience">Story</a>
+    </nav>
+
+    <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="header-offer" aria-label="Christmas and New Year 15% discount offer">
+      <span class="offer-badge">15% OFF</span>
+      <span class="offer-text">Christmas &amp; New Year</span>
+    </a>
 
     <div class="rr-nav-right" data-rv>
       <a href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer" class="rr-order-btn">
-        <span class="wa-dot" aria-hidden="true"></span>
         Order Now
       </a>
       <button type="button" class="rr-burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
@@ -120,9 +125,39 @@
   </div>
 
   <!-- ============================================================
-       PART 2: ORCHARD CAKE SECTION (Wildroot / orchard-pie -> CAKE)
+       PART 2: ORCHARD CAKE SCROLL CINEMA (Wildroot WebGL, Pie -> Cake)
        ============================================================ -->
-  <section class="orchard-section" id="orchard-cake" aria-label="Wildly good cake">
+  <section class="oc-wrap" id="orchard-cinema" aria-label="Orchard cake scroll experience">
+    <div class="oc-stage" id="ocStage">
+      <div class="oc-bg-plum" id="ocPlum"></div>
+      <canvas id="ocGl" aria-hidden="true"></canvas>
+      <div class="oc-frame" id="ocFrame">
+        <div class="oc-layer oc-hero" id="ocHero">
+          <h2 class="serif-or"><span>1. <em>Crisp</em></span><span>has a</span><span>tart side.</span></h2>
+          <p>Fresh orchard fruit, naturally bold and full of flavour.<br>The first step to a cake that’s anything but ordinary.</p>
+          <a class="oc-btn" href="#orchard-cake">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="oc-layer oc-s2" id="ocS2">
+          <h2 class="serif-or"><span>It all bakes</span><em>together.</em></h2>
+        </div>
+        <div class="oc-layer oc-s4" id="ocS4">
+          <h2 class="serif-or"><span>Wildly</span><span>good <em>cake</em></span></h2>
+          <div class="oc-ui" id="ocUi">
+            <a class="oc-badge" href="#looking-for" aria-label="Pick your favourite cake">
+              <svg viewBox="0 0 220 200"><defs><path id="ocArc" d="M18 128a92 92 0 0 1 184 0"/></defs><text><textPath href="#ocArc" startOffset="50%" text-anchor="middle">PICK YOUR FAVOURITE</textPath></text><circle cx="110" cy="128" r="72" fill="none" stroke="#FBE3CC" stroke-width="1.5"/><path d="M84 128h50M120 114l14 14-14 14" fill="none" stroke="#FBE3CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="oc-cta" href="https://wa.me/919966007792" target="_blank" rel="noopener noreferrer">Pick your favourite</a>
+          </div>
+        </div>
+      </div>
+      <div class="oc-rail" id="ocRail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 2B: RR BAKERY VIDEO & SIGNATURE CAKE MENU
+       ============================================================ -->
+  <section class="orchard-section" id="orchard-cake" aria-label="RR Bakery fresh oven video">
     <div class="section-inner">
       <div class="orchard-grid">
         <div class="orchard-copy rv">
@@ -134,21 +169,6 @@
           <p class="orchard-sub">
             From silky strawberry shortcakes to rich chocolate truffle and classic fresh-cream celebration cakes — baked fresh every morning in Kothagudem and delivered straight from our oven to your table.
           </p>
-
-          <div class="orchard-prices">
-            <div class="orchard-price-row">
-              <span>Classic Cream Cake (500g)</span>
-              <span>₹450</span>
-            </div>
-            <div class="orchard-price-row">
-              <span>Strawberry Shortcake (500g)</span>
-              <span>₹580</span>
-            </div>
-            <div class="orchard-price-row">
-              <span>Orchard Special Layer Cake (1kg)</span>
-              <span>₹950</span>
-            </div>
-          </div>
 
           <div class="orchard-actions">
             <a class="orchard-badge" href="#looking-for" aria-label="Pick your favourite cake">
@@ -313,23 +333,32 @@
   </section>
 
   <!-- ============================================================
-       PART 5: GALLERY
+       PART 5: GALLERY — 3D CYLINDER CAROUSEL
        ============================================================ -->
   <section class="rr-section" id="gallery">
     <div class="section-inner">
       <h2 class="rr-section-title serif-or rv">Fresh from our <em>kitchen</em></h2>
-      <p class="rr-section-sub rv">A peek at the cakes, pastries &amp; bakes crafted every day at RR Bakery</p>
+      <p class="rr-section-sub rv">Handcrafted daily at RR Bakery, Kothagudem</p>
 
-      <div class="gallery-grid">
-        <div class="gallery-frame rv"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521292/bakery_assets/opxwspr1sfo30nwezcrf.png" alt="RR Bakery creation 1" loading="lazy"></div>
-        <div class="gallery-frame rv" style="--d:.04s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521265/bakery_assets/d53jcvzgzsxvt8qjq15u.jpg" alt="RR Bakery creation 2" loading="lazy"></div>
-        <div class="gallery-frame rv" style="--d:.08s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/wudkixdo7fk9xu2w7gmg.jpg" alt="RR Bakery creation 3" loading="lazy"></div>
-        <div class="gallery-frame rv"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/glga2dglq2p2xvbszrph.jpg" alt="RR Bakery creation 4" loading="lazy"></div>
-        <div class="gallery-frame rv" style="--d:.04s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521287/bakery_assets/thlrfxrhtvj0fr5knigu.jpg" alt="RR Bakery creation 5" loading="lazy"></div>
-        <div class="gallery-frame rv" style="--d:.08s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521276/bakery_assets/kgr5bdfgf5fcfzpscgmp.png" alt="RR Bakery creation 6" loading="lazy"></div>
-        <div class="gallery-frame rv"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521268/bakery_assets/eiisz8nirx1ka4xvrqpv.jpg" alt="RR Bakery creation 7" loading="lazy"></div>
-        <div class="gallery-frame rv" style="--d:.04s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521293/bakery_assets/jl81mcgos1fghzob2orm.jpg" alt="RR Bakery creation 8" loading="lazy"></div>
-        <div class="gallery-frame rv" style="--d:.08s"><img src="https://res.cloudinary.com/baa7gioo/image/upload/v1790521266/bakery_assets/dzhihn9h5wsvzymb1ytx.jpg" alt="RR Bakery creation 9" loading="lazy"></div>
+      <div class="cyl-carousel rv" id="cylCarousel">
+        <div class="cyl-stage-wrap">
+          <button type="button" class="cyl-nav-btn prev" id="cylPrev" aria-label="Previous photo">‹</button>
+          <div
+            class="cyl-stage"
+            id="cylHost"
+            tabindex="0"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="RR Bakery gallery. Drag or use the left and right arrow keys to turn."
+          >
+            <div class="cyl-ring" id="cylRing"></div>
+          </div>
+          <button type="button" class="cyl-nav-btn next" id="cylNext" aria-label="Next photo">›</button>
+        </div>
+        <div class="cyl-meta" aria-live="polite" aria-atomic="true">
+          <p class="cyl-title" id="cylTitle"></p>
+          <p class="cyl-counter" id="cylCounter">01 / 09</p>
+        </div>
       </div>
     </div>
   </section>
@@ -491,9 +520,9 @@
       });
     }
 
-    /* ---------- Rubelle Assets (green-screen clips, keyed in WebGL) ---------- */
-    const V1 = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_024045_f0fa407b-052a-4711-8b6b-f4a0814440a9.mp4';
-    const V2 = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_120414_6b08c7e4-e655-4af2-9840-86e98377dbe0.mp4';
+    /* ---------- Rubelle Assets (local scrub-optimized MP4s, keyed in WebGL) ---------- */
+    const V1 = 'assets/rubelle-1.mp4';
+    const V2 = 'assets/rubelle-2.mp4';
     const STILL_SRC = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_115658_f56b9fdb-2abf-43f5-bd03-04c269af288a.png';
     const still = w => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(STILL_SRC) + '&w=' + w + '&q=85';
 
@@ -521,6 +550,7 @@
     let vw = 0, vh = 0, portrait = false, lastW = -1;
     const stage = $('stage');
     const rubelleWrap = $('rubelleWrap');
+    const orchardCinemaEl = $('orchard-cinema');
     const orchardEl = $('orchard-cake');
     const footerEl = document.querySelector('.rr-footer');
 
@@ -613,99 +643,60 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
-    /* ---------- Frame Cache ---------- */
-    const CAP_W = 1440, CAP_H = 810;
-    function makeClip(parts) {
-      let off = 0;
-      parts = parts.map(([url, n]) => { const p = { url, n, off }; off += n; return p; });
-      return { parts, n: off, blobs: new Array(off), bmp: new Map(), pend: new Map(), got: 0 };
-    }
-    const clip1 = makeClip([[V1, 154]]);
-    const clip2 = makeClip([[V2, 106]]);
-
-    async function capture(clip) {
-      for (const part of clip.parts) await capturePart(clip, part);
-    }
-    function capturePart(clip, part) {
-      return new Promise(resolve => {
-        const v = document.createElement('video');
-        v.crossOrigin = 'anonymous'; v.muted = true; v.playsInline = true; v.preload = 'auto';
-        v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-        const c = document.createElement('canvas'); c.width = CAP_W; c.height = CAP_H;
-        const x = c.getContext('2d');
-        const taken = new Set();
-        const grab = i => {
-          if (i < 0 || i >= part.n || taken.has(i)) return;
-          taken.add(i);
-          x.drawImage(v, 0, 0, CAP_W, CAP_H);
-          c.toBlob(b => { if (b) { clip.blobs[part.off + i] = b; clip.got++; needDraw = true; } }, 'image/jpeg', .9);
-        };
-        const fill = async () => {
-          for (let i = 0; i < part.n; i++) {
-            if (taken.has(i)) continue;
-            await new Promise(r => { v.addEventListener('seeked', r, { once: true }); v.currentTime = Math.min((i + .5) / FPS, v.duration - .001); });
-            grab(i);
-          }
-          resolve();
-        };
-        v.addEventListener('loadeddata', () => {
-          if (!('requestVideoFrameCallback' in v)) { fill(); return; }
-          let done = false;
-          const finish = () => { if (done) return; done = true; v.pause(); fill(); };
-          const cb = (now, md) => { grab(Math.round(md.mediaTime * FPS)); if (!done) v.requestVideoFrameCallback(cb); };
-          v.requestVideoFrameCallback(cb);
-          v.addEventListener('ended', finish, { once: true });
-          setTimeout(finish, (v.duration / 1.5 + 4) * 1000);
-          v.playbackRate = 1.5;
-          v.play().catch(finish);
-        }, { once: true });
-        v.src = part.url;
-        v.load();
+    /* ---------- Direct Hardware-Decoded Video -> WebGL (Zero toBlob Lag) ---------- */
+    function makeLiveClip(url, dur) {
+      const v = document.createElement('video');
+      v.crossOrigin = 'anonymous';
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.src = url;
+      const st = { v, dur, target: 0, seeking: false, ready: false, drawnTime: -1 };
+      v.addEventListener('loadeddata', () => {
+        st.ready = true;
+        st.dur = v.duration || dur;
+        needDraw = true;
+      }, { once: true });
+      v.addEventListener('seeked', () => {
+        st.seeking = false;
+        needDraw = true;
+        if (Math.abs(st.target - v.currentTime) > 0.016) {
+          st.seeking = true;
+          v.currentTime = st.target;
+        }
       });
+      return st;
     }
-
-    const BMP_MAX = 36;
-    function bitmap(clip, i) {
-      const b = clip.bmp.get(i);
-      if (b) return b;
-      if (clip.blobs[i] && !clip.pend.has(i)) {
-        clip.pend.set(i, createImageBitmap(clip.blobs[i]).then(bm => {
-          clip.pend.delete(i); clip.bmp.set(i, bm); needDraw = true;
-          if (clip.bmp.size > BMP_MAX) {
-            let far = -1, fd = -1;
-            for (const k of clip.bmp.keys()) { const d = Math.abs(k - clip.cur); if (d > fd) { fd = d; far = k; } }
-            if (far >= 0) { clip.bmp.get(far).close && clip.bmp.get(far).close(); clip.bmp.delete(far); }
-          }
-        }).catch(() => clip.pend.delete(i)));
-      }
-      return null;
-    }
-    function nearestBitmap(clip, i) {
-      let best = null, bd = 1e9;
-      for (const [k, b] of clip.bmp) { const d = Math.abs(k - i); if (d < bd) { bd = d; best = [k, b]; } }
-      return best;
-    }
-    function framePos(clip, t) {
-      return clamp(t * FPS, 0, clip.n - 1);
-    }
+    const clip1 = makeLiveClip(V1, 6.16);
+    const clip2 = makeLiveClip(V2, 4.24);
 
     let poster = null, needDraw = true, shown = '';
     function drawClip(clip, t, tag) {
-      const f = framePos(clip, t);
-      const i = Math.floor(f), j = Math.min(i + 1, clip.n - 1), fr = f - i;
-      clip.cur = i;
-      for (const k of [i - 1, i, j, j + 1, j + 2]) if (k >= 0 && k < clip.n) bitmap(clip, k);
-      let a = clip.bmp.get(i), b = clip.bmp.get(j), ka = tag + i, kb = tag + j, mix = fr;
-      if (!a) {
-        const nb = nearestBitmap(clip, i);
-        if (nb && Math.abs(nb[0] - i) < 12) { a = nb[1]; ka = tag + nb[0]; b = a; kb = ka; mix = 0; }
-        else if (poster && clip === clip1 && i < 30) { a = b = poster; ka = kb = 'poster'; mix = 0; }
-        else return false;
+      const clampedT = clamp(t, 0, Math.max(0.01, clip.dur - 0.04));
+      clip.target = clampedT;
+
+      if (!clip.ready || clip.v.readyState < 2) {
+        if (poster && clip === clip1) {
+          if (shown !== 'poster' || needDraw) {
+            render(poster, 'poster', poster, 'poster', 0);
+            shown = 'poster'; needDraw = false;
+            if (!stage.classList.contains('ready')) stage.classList.add('ready');
+          }
+          return true;
+        }
+        return false;
       }
-      if (!b || fr < .002) { b = a; kb = ka; mix = 0; }
-      const key = ka + '|' + kb + '|' + mix.toFixed(3) + '|' + despill;
+
+      if (!clip.seeking && Math.abs(clampedT - clip.v.currentTime) > 0.016) {
+        clip.seeking = true;
+        clip.v.currentTime = clampedT;
+      }
+
+      const key = tag + '|' + clip.v.currentTime.toFixed(3) + '|' + despill;
       if (key === shown && !needDraw) return true;
-      render(a, ka, b, kb, mix);
+      render(clip.v, tag + clip.v.currentTime.toFixed(3), clip.v, tag + clip.v.currentTime.toFixed(3), 0);
       shown = key; needDraw = false;
       if (!stage.classList.contains('ready')) stage.classList.add('ready');
       return true;
@@ -773,15 +764,15 @@
     }
 
     function update(s, now) {
-      const orchardTop = orchardEl ? orchardEl.getBoundingClientRect().top : Infinity;
-      const pastRubelle = orchardTop <= 4 || scrollY >= (rubelleWrap ? rubelleWrap.offsetHeight : vh * 4.87);
+      const cinemaTop = orchardCinemaEl ? orchardCinemaEl.getBoundingClientRect().top : Infinity;
+      const pastRubelle = cinemaTop <= 4 || scrollY >= (rubelleWrap ? rubelleWrap.offsetHeight : vh * 4.87);
 
       /* Toggle .is-past on fixed Rubelle elements once scrolled past Rubelle */
       stage.classList.toggle('is-past', pastRubelle);
       el.t3.classList.toggle('is-past', pastRubelle);
       el.cta.classList.toggle('is-past', pastRubelle);
       el.ctaBerry.classList.toggle('is-past', pastRubelle);
-      el.railWrap.classList.toggle('is-hidden', orchardTop <= vh * 0.65);
+      el.railWrap.classList.toggle('is-hidden', cinemaTop <= vh * 0.65);
 
       if (!pastRubelle) {
         const p = clamp((s - CAKE_TOP) / PIN_LEN * P_MAX, 0, P_MAX);
@@ -824,7 +815,7 @@
         const ctaO = f(.92, 1.15);
         el.cta.style.opacity = el.ctaBerry.style.opacity = el.bg2.style.opacity = ctaO.toFixed(3);
         el.cta.classList.toggle('on', ctaO > .5);
-        el.side.style.opacity = (orchardTop <= vh * 0.4 ? 0 : ramp(s, CAKE_TOP - .15, CAKE_TOP)).toFixed(3);
+        el.side.style.opacity = (cinemaTop <= vh * 0.4 ? 0 : ramp(s, CAKE_TOP - .15, CAKE_TOP)).toFixed(3);
         el.star.style.top = (clamp(p / P_MAX, 0, 1) * 100).toFixed(2) + '%';
 
         const idx = s < 1.08 ? 1 : s < 2.27 ? 2 : p < .92 ? 3 : 4;
@@ -839,17 +830,20 @@
         el.side.style.opacity = '0';
       }
 
-      /* Navbar & rail color flips across Rubelle Cream -> Orchard Plum -> RR Apricot/Cream -> Dark Footer */
+      /* Navbar & rail color flips across Rubelle Cream -> Orchard Apricot -> Orchard Plum -> RR Apricot/Cream -> Dark Footer */
       const creamTop = (CREAM_TOP - s) * vh;
       const cakeTop = (CAKE_TOP - s) * vh;
       const overCream = y => creamTop <= y && cakeTop > y;
+      const cinemaRect = orchardCinemaEl ? orchardCinemaEl.getBoundingClientRect() : null;
       const orchardRect = orchardEl ? orchardEl.getBoundingClientRect() : null;
       const footerTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
 
       let cls = '';
       if (overCream(36)) cls += ' light-nav';
       if (overCream(vh * .5)) cls += ' light-rail';
-      if (orchardRect && orchardRect.top <= 36 && orchardRect.bottom > 36) {
+      if (cinemaRect && cinemaRect.top <= 36 && cinemaRect.bottom > 36) {
+        cls = document.body.dataset.ocPlum === '1' ? 'plum-nav' : 'light-nav';
+      } else if (orchardRect && orchardRect.top <= 36 && orchardRect.bottom > 36) {
         cls = 'plum-nav';
       } else if (orchardRect && orchardRect.bottom <= 36 && footerTop > 36) {
         cls = 'light-nav';
@@ -887,21 +881,466 @@
     const pim = new Image();
     pim.crossOrigin = 'anonymous';
     pim.onload = () => {
-      const pc = document.createElement('canvas'); pc.width = CAP_W; pc.height = CAP_H;
-      const px = pc.getContext('2d'); px.fillStyle = '#0CF714'; px.fillRect(0, 0, CAP_W, CAP_H);
-      const k = .7202, w = CAP_W * k, h = CAP_H * k;
-      px.drawImage(pim, (CAP_W - w) / 2, (CAP_H - h) / 2, w, h);
+      const pc = document.createElement('canvas'); pc.width = 960; pc.height = 540;
+      const px = pc.getContext('2d'); px.fillStyle = '#0CF714'; px.fillRect(0, 0, 960, 540);
+      const k = .7202, w = 960 * k, h = 540 * k;
+      px.drawImage(pim, (960 - w) / 2, (540 - h) / 2, w, h);
       poster = pc; needDraw = true;
     };
-    pim.src = still(1440);
+    pim.src = still(960);
     keyStill();
     let entered = false;
     const go = () => { if (!entered) { entered = true; entrance(); } };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
     setTimeout(go, 400);
     scrollReveals();
-    if (gl) setTimeout(() => { capture(clip1); capture(clip2); }, 900);
+    clip1.v.load();
+    clip2.v.load();
     requestAnimationFrame(frame);
+  })();
+
+  /* ============================================================
+     ORCHARD CAKE SCROLL CINEMA (Wildroot blue-screen WebGL)
+     ============================================================ */
+  (() => {
+    'use strict';
+    const VIDEO = 'assets/orchard.mp4';
+    const POSTER = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261218_120109_18f5a787-4b33-4912-82c6-a4c0150fa056.png&w=1600&q=85';
+    const FPS = 25, NF = 178, F0 = 20, F1 = 224, PXF = 16, VMAX = 120;
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const P = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,10,15,25,35,50,65,85,105,125,150,175,205,235,265,300,335,370,400,430,460,490,515,540,565,585,605,620,635,650,665,675,685,695,705,715,730,745,765,790,815];
+    const S2 = [[44,920],[45,897],[46,872],[47,852],[48,837],[49,822],[50,806],[51,790],[52,778],[53,766],[54,758],[55,746],[56,734],[57,722],[58,706],[59,682],[60,662],[61,634],[62,606],[63,578],[64,550],[65,526],[66,502],[67,482],[68,462],[69,447],[70,432],[71,422],[72,416],[73,413],[74,412],[75,412],[76,404],[77,392],[78,376],[79,352],[80,328],[81,300],[82,272],[83,244],[84,224],[85,200],[86,184],[87,168],[88,156],[89,144],[90,136],[91,128],[92,120],[93,116],[94,112],[95,104],[96,100],[97,100],[98,96],[128,96],[129,91],[130,86],[131,81],[132,71],[133,61],[134,51],[135,41],[136,26],[137,11],[138,1],[139,-9],[140,-19],[141,-24],[142,-29],[143,-34],[144,-39],[145,-44],[146,-700]];
+    const EDGE = [[0,900],[160,900],[161,896],[162,888],[163,872],[164,852],[165,824],[166,796],[167,760],[168,712],[169,660],[170,604],[171,540],[172,472],[173,412],[174,352],[175,304],[176,260],[177,224],[178,200],[179,180],[180,168],[181,160],[182,156],[183,148],[192,88],[193,84],[194,76],[195,72],[196,68],[214,0],[240,0]];
+    const VMAP = [[20,0],[27,.125],[52,.6],[62,1.5],[74,1.75],[99,3.0],[100,3.1],[127,4.1],[141,4.55],[145,4.75],[151,5.15],[152,5.9],[162,5.9],[173,6.25],[181,6.5],[198,6.8],[224,7.08]];
+
+    const lerpT = (T, f) => {
+      if (f <= T[0][0]) return T[0][1];
+      for (let i = 1; i < T.length; i++) {
+        if (f <= T[i][0]) {
+          const [a, va] = T[i - 1], [b, vb] = T[i];
+          return va + (vb - va) * (f - a) / (b - a);
+        }
+      }
+      return T[T.length - 1][1];
+    };
+    const monotone = pts => {
+      const n = pts.length, x = pts.map(p => p[0]), y = pts.map(p => p[1]), dl = [], m = new Array(n).fill(0);
+      for (let i = 0; i < n - 1; i++) dl.push((y[i + 1] - y[i]) / (x[i + 1] - x[i]));
+      m[0] = dl[0]; m[n - 1] = dl[n - 2];
+      for (let i = 1; i < n - 1; i++) m[i] = dl[i - 1] * dl[i] <= 0 ? 0 : 3 * (dl[i - 1] + dl[i]) / ((2 * dl[i] + dl[i - 1]) / dl[i - 1] + (dl[i] + 2 * dl[i - 1]) / dl[i]);
+      for (let i = 0; i < n - 1; i++) if (dl[i] === 0) { m[i] = 0; m[i + 1] = 0; }
+      return f => {
+        if (f <= x[0]) return y[0];
+        if (f >= x[n - 1]) return y[n - 1];
+        let i = 0; while (f > x[i + 1]) i++;
+        const h = x[i + 1] - x[i], t = (f - x[i]) / h, t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * y[i + 1] + (t3 - t2) * h * m[i + 1];
+      };
+    };
+    const videoSec = monotone(VMAP);
+    const HERO_END = 52;
+    const WARP = (() => {
+      const w = [[0, VMAP[0][0]]]; let acc = 0;
+      for (let k = 1; k < VMAP.length; k++) {
+        const rf = VMAP[k][0] - VMAP[k - 1][0], vf = (VMAP[k][1] - VMAP[k - 1][1]) * FPS;
+        acc += VMAP[k][0] <= HERO_END ? vf / 2.5 : vf < rf ? Math.max(vf, rf * (vf > 0 ? .25 : .1)) : Math.max(rf, vf / 1.25);
+        w.push([acc, VMAP[k][0]]);
+      }
+      return w;
+    })();
+    const UNITS = WARP[WARP.length - 1][0];
+    const DUPS = [24, 49, 73, 99, 124], REAL = [...Array(NF).keys()].filter(i => !DUPS.includes(i));
+    const KNOTS = (() => {
+      const k = [[0, 0]];
+      for (let i = 0; i < DUPS.length - 1; i++) {
+        const m = (DUPS[i] + DUPS[i + 1]) / 2;
+        k.push([m, m - DUPS.filter(d => d < m).length]);
+      }
+      k.push([NF - 1, REAL.length - 1]);
+      return k;
+    })();
+    const vpos = u => videoSec(Math.max(F0, Math.min(F1, lerpT(WARP, u)))) * FPS;
+    const HERO_U = WARP.find(w => w[1] === HERO_END)[0];
+    const maxSpeed = u => u > HERO_U + .5 ? VMAX : Math.min(VMAX, 50 / Math.max(.01, Math.abs(vpos(u + .05) - vpos(u - .05)) / .1));
+    const realFrame = x => REAL[Math.max(0, Math.min(REAL.length - 1, Math.round(lerpT(KNOTS, x))))];
+    const heroY = f => {
+      if (f <= 61) { const i = Math.floor(f), k = f - i; return -(P[i] + (P[Math.min(61, i + 1)] - P[i]) * k); }
+      return -815 - (f - 61) * 20;
+    };
+    const easeOut = x => 1 - Math.pow(1 - x, 3);
+
+    const $ = id => document.getElementById(id);
+    const wrap = $('orchard-cinema');
+    const hero = $('ocHero'), s2 = $('ocS2'), s4 = $('ocS4'), ui = $('ocUi'), plum = $('ocPlum'), rail = $('ocRail'), cv = $('ocGl');
+    if (!wrap || !cv) return;
+    const dots = [...rail.children];
+
+    let W = 0, H = 0, mobile = false, u = 1, vu = 1;
+    function layout() {
+      H = innerHeight;
+      wrap.style.height = (H + UNITS * PXF * H / 900 + H * 1.25) + 'px';
+      W = document.documentElement.clientWidth;
+      mobile = !(W >= 820 && W / H >= 1.0);
+      wrap.classList.toggle('oc-m', mobile);
+      u = Math.min(W / 1440, H / 900);
+      vu = H / 900;
+      wrap.style.setProperty('--oc-u', u + 'px');
+      wrap.style.setProperty('--oc-s', Math.min(W / 390, H / 844, 1.6) + 'px');
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      if (gl) gl.viewport(0, 0, cv.width, cv.height);
+      need = true;
+    }
+
+    function videoRect() {
+      if (!mobile) {
+        const vw = Math.max(W, H * 16 / 9), vh = vw * 9 / 16, y = vh + 20 * u >= H ? 20 * u : (H - vh) / 2;
+        return [(W - vw) / 2, y, vw, vh];
+      }
+      const vw = Math.min(W * 1.7, H * 0.8), vh = vw * 0.5625;
+      return [(W - vw) / 2, H - vh - H * 0.03, vw, vh];
+    }
+
+    /* WebGL chroma-blue keyer */
+    let gl = null, prog, tex, uR, haveTex = false, texFrame = -1, texSize = '';
+    try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) {}
+    if (gl) {
+      const vs = 'attribute vec2 p;uniform vec4 r;varying vec2 v;void main(){v=p;vec2 q=r.xy+p*r.zw;gl_Position=vec4(q.x*2.0-1.0,1.0-q.y*2.0,0.0,1.0);}';
+      const fs = 'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){vec4 c=texture2D(t,v);float m=max(c.r,c.g);float d=c.b-m;float a=1.0-smoothstep(0.12,0.34,d);vec3 col=vec3(c.r,c.g,min(c.b,m*0.97+0.02));gl_FragColor=vec4(col*a,a);}';
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      uR = gl.getUniformLocation(prog, 'r');
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    }
+
+    function upload(src, frameId) {
+      if (!gl) return;
+      const sz = (src.videoWidth || src.naturalWidth || src.width) + 'x' + (src.videoHeight || src.naturalHeight || src.height);
+      if (texSize === sz) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      else { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); texSize = sz; }
+      texFrame = frameId;
+      haveTex = true;
+    }
+
+    function drawGL() {
+      if (!gl) return;
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (!haveTex) return;
+      const [x, y, w, h] = videoRect();
+      gl.uniform4f(uR, x / W, y / H, w / W, h / H);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    /* ---------- Direct Hardware-Decoded Video -> WebGL (Zero toBlob Lag) ---------- */
+    let shownIdx = -1, wantF = 0, targetT = 0, seeking = false, vidReady = false, vidDur = 7.12, videoStarted = false;
+    const vid = document.createElement('video');
+    vid.crossOrigin = 'anonymous'; vid.muted = true; vid.playsInline = true; vid.preload = 'metadata';
+    vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
+    vid.src = VIDEO;
+    vid.addEventListener('loadeddata', () => {
+      vidReady = true;
+      vidDur = vid.duration || 7.12;
+      need = true;
+    }, { once: true });
+    vid.addEventListener('seeked', () => {
+      seeking = false;
+      shownIdx = Math.round(vid.currentTime * FPS);
+      if (vid.readyState >= 2) { upload(vid, shownIdx); need = true; }
+      if (Math.abs(targetT - vid.currentTime) > 0.016) {
+        seeking = true;
+        vid.currentTime = targetT;
+      }
+    });
+    const poster = new Image(); poster.crossOrigin = 'anonymous';
+    poster.onload = () => { if (shownIdx < 0) { upload(poster, -2); need = true; } };
+    poster.src = POSTER;
+
+    function startVideo() {
+      if (videoStarted) return;
+      videoStarted = true;
+      vid.preload = 'auto';
+      vid.load();
+    }
+
+    function show(vf) {
+      const clampedT = Math.max(0, Math.min(vidDur - 0.02, (vf + 0.5) / FPS));
+      targetT = clampedT;
+      if (!vidReady || vid.readyState < 2) return;
+      if (!seeking && Math.abs(clampedT - vid.currentTime) > 0.012) {
+        seeking = true;
+        vid.currentTime = clampedT;
+      }
+      const idx = Math.round(vid.currentTime * FPS);
+      if (texFrame !== idx) { upload(vid, idx); shownIdx = idx; }
+    }
+
+    let cur = 0, need = true;
+    const targetU = () => {
+      const rect = wrap.getBoundingClientRect();
+      return Math.max(0, Math.min(UNITS, (-rect.top) / (PXF * vu)));
+    };
+    function fOf(uVal) {
+      const f = Math.max(F0, Math.min(F1, lerpT(WARP, uVal)));
+      if (RM) { const rest = [20, 110, 150, 224]; return rest[Math.min(3, Math.floor((f - F0) / (F1 - F0) * 4))]; }
+      return f;
+    }
+    function apply(f) {
+      const k = mobile ? vu : u;
+      hero.style.transform = `translate3d(0,${heroY(f) * k}px,0)`;
+      s2.style.transform = `translate3d(0,${(lerpT(S2, f) - 96) * k}px,0)`;
+      const e = lerpT(EDGE, f);
+      s4.style.transform = `translate3d(0,${e * k}px,0)`;
+      const pu = f < 201 ? 0 : Math.min(1, (f - 201) / 21);
+      ui.style.transform = `translate3d(0,${110 * (1 - easeOut(pu)) * k}px,0)`;
+      const fy = mobile ? 0 : (H - 900 * u) / 2;
+      const ey = fy + e * k;
+      plum.style.transform = `translate3d(0,${ey}px,0)`;
+      const vt = shownIdx < 0 ? 0 : (shownIdx + .5) / FPS;
+      const oven = !mobile && vt >= 4.45 && vt < 6.3;
+      const onPlum = oven || ey < 42;
+      document.body.dataset.ocPlum = onPlum ? '1' : '0';
+      const rr = rail.getBoundingClientRect();
+      rail.classList.toggle('on-plum', oven || ey < rr.top + rr.height / 2);
+      const sec = f < 56 ? 0 : f < 128 ? 2 : f < 167 ? 3 : 4;
+      dots.forEach((d, i) => d.classList.toggle('on', i === sec));
+      wantF = realFrame(Math.max(0, Math.min(NF - 1, videoSec(f) * FPS - .5)));
+    }
+
+    let last = performance.now(), vel = 0; const OM = 12;
+    function tick(now) {
+      const rect = wrap.getBoundingClientRect();
+      /* Lazy-start video only when nearing Orchard section */
+      if (!videoStarted && rect.top < H * 1.8) {
+        startVideo();
+      }
+      /* Pause WebGL work completely when Orchard section is off-screen */
+      const inView = rect.bottom > -H * 0.25 && rect.top < H * 1.25;
+      const dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now;
+      if (inView) {
+        const t = targetU(); const d = t - cur;
+        if (RM) { cur = t; vel = 0; }
+        else {
+          const a = OM * OM * d - 2 * OM * vel; vel += a * dt;
+          const capVal = maxSpeed(cur); vel = Math.max(-capVal, Math.min(capVal, vel)); cur += vel * dt;
+          if (Math.abs(d) < .02 && Math.abs(vel) < .5) { cur = t; vel = 0; }
+        }
+        if (Math.abs(d) > .0005 || Math.abs(vel) > 0 || need) {
+          need = false; apply(fOf(cur)); show(wantF); drawGL();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    addEventListener('resize', layout);
+    if (window.ResizeObserver) new ResizeObserver(() => { if (document.documentElement.clientWidth !== W) layout(); }).observe(document.documentElement);
+    layout();
+    apply(fOf(cur));
+    requestAnimationFrame(tick);
+  })();
+
+  /* ============================================================
+     GALLERY: 3D CYLINDER CAROUSEL (vanilla port of CylinderCarousel)
+     ============================================================ */
+  (() => {
+    'use strict';
+    const host = document.getElementById('cylHost');
+    const ring = document.getElementById('cylRing');
+    const titleEl = document.getElementById('cylTitle');
+    const counterEl = document.getElementById('cylCounter');
+    if (!host || !ring) return;
+
+    const items = [
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521292/bakery_assets/opxwspr1sfo30nwezcrf.png', title: 'Signature Cake', caption: 'Handcrafted daily' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521265/bakery_assets/d53jcvzgzsxvt8qjq15u.jpg', title: 'Celebration Layer', caption: 'Custom designs' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/wudkixdo7fk9xu2w7gmg.jpg', title: 'Oven-Fresh Bakes', caption: 'Morning batch' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521271/bakery_assets/glga2dglq2p2xvbszrph.jpg', title: 'Party Boxes', caption: 'Events & gatherings' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521287/bakery_assets/thlrfxrhtvj0fr5knigu.jpg', title: 'Cream Pastries', caption: 'Freshly whipped' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521276/bakery_assets/kgr5bdfgf5fcfzpscgmp.png', title: 'Artisan Treats', caption: 'RR Bakery special' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521268/bakery_assets/eiisz8nirx1ka4xvrqpv.jpg', title: 'Golden Puffs', caption: 'Crisp & flaky' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521293/bakery_assets/jl81mcgos1fghzob2orm.jpg', title: 'Sweet Classics', caption: 'Baked with love' },
+      { src: 'https://res.cloudinary.com/baa7gioo/image/upload/v1790521266/bakery_assets/dzhihn9h5wsvzymb1ytx.jpg', title: 'Tea-Time Favourites', caption: 'Kothagudem fresh' }
+    ];
+
+    const n = items.length;
+    const step = 360 / n;
+    const aspect = 0.82;
+    const gap = 46;
+    const interval = 4;
+    const tilt = -4;
+    const TAU = Math.PI * 2;
+    const wrapDeg = d => ((((d + 180) % 360) + 360) % 360) - 180;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    ring.innerHTML = items.map((it, i) =>
+      `<figure class="cyl-face" data-face="${i}" aria-hidden="${i !== 0}">` +
+      `<img src="${it.src}" alt="${it.title}" draggable="false" loading="lazy">` +
+      `<span class="cyl-shade" data-shade aria-hidden="true"></span>` +
+      `</figure>`
+    ).join('');
+
+    const faces = [...ring.children];
+    const shades = faces.map(f => f.querySelector('[data-shade]'));
+
+    let cardW = 300, cardH = 385, radius = 460, lift = 60, degPerPx = 0.1;
+    function measure() {
+      const w = host.clientWidth || innerWidth;
+      const h = host.clientHeight || 420;
+      const share = w < 640 ? 0.68 : w < 1024 ? 0.38 : 0.24;
+      const auto = Math.min(w * share, h * 0.78 * aspect);
+      cardW = Math.round(Math.max(170, Math.min(280, auto)));
+      cardH = Math.round(cardW / aspect);
+      radius = Math.round((cardW + gap) / 2 / Math.tan(Math.PI / n));
+      const camera = Math.round(Math.max(radius * 2.45, cardW * 3.6));
+      lift = Math.round(cardW * 0.16);
+      degPerPx = 180 / (Math.PI * radius);
+      host.style.perspective = camera + 'px';
+      host.style.perspectiveOrigin = '50% 48%';
+      ring.style.width = cardW + 'px';
+      ring.style.height = cardH + 'px';
+    }
+
+    let angle = 0, target = 0, velocity = 0, active = 0, shown = -1;
+    let drag = null, visible = false, hovered = false, focused = false;
+    let raf = 0, running = false, last = 0, timer = 0;
+
+    function updateMeta(i) {
+      const it = items[i];
+      titleEl.style.animation = 'none';
+      void titleEl.offsetWidth;
+      titleEl.innerHTML = `${it.title}<span class="cyl-caption">${it.caption}</span>`;
+      titleEl.style.animation = '';
+      counterEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+      faces.forEach((f, idx) => f.setAttribute('aria-hidden', String(idx !== i)));
+    }
+
+    function draw() {
+      ring.style.transform = `translateZ(${-radius}px) rotateX(${tilt}deg) rotateY(${angle}deg)`;
+      for (let i = 0; i < n; i++) {
+        const d = wrapDeg(i * step + angle);
+        const facing = Math.cos((d * TAU) / 360);
+        const front = Math.max(0, 1 - Math.abs(d) / step);
+        const ease = front * front * (3 - 2 * front);
+        faces[i].style.transform = `rotateY(${i * step}deg) translateZ(${radius + lift * ease}px) scale(${1 + 0.08 * ease})`;
+        faces[i].style.opacity = facing > -0.05 ? '1' : '0';
+        shades[i].style.opacity = String(Math.min(0.68, (1 - facing) * 0.58 + (1 - ease) * 0.16));
+      }
+      const idx = (((Math.round(-angle / step) % n) + n) % n);
+      if (idx !== shown) {
+        shown = idx;
+        active = idx;
+        updateMeta(idx);
+      }
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (still || !interval || !visible || hovered || focused || drag) return;
+      timer = setTimeout(() => go(Math.round(target / step) * step - step), interval * 1000);
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!drag) {
+        if (still) { angle = target; velocity = 0; }
+        else {
+          const k = 110, c = 2 * Math.sqrt(k);
+          velocity += (k * (target - angle) - c * velocity) * dt;
+          angle += velocity * dt;
+        }
+      }
+      draw();
+      const settled = !drag && Math.abs(target - angle) < 0.02 && Math.abs(velocity) < 0.05;
+      if (settled) { angle = target; velocity = 0; draw(); }
+      if (!visible || settled) { running = false; schedule(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function wake() {
+      if (running || !visible) return;
+      running = true; last = performance.now(); raf = requestAnimationFrame(tick);
+    }
+    function go(to) { target = to; clearTimeout(timer); wake(); }
+
+    const faceAt = (x, y) => {
+      const hit = document.elementFromPoint(x, y)?.closest('[data-face]');
+      return hit ? Number(hit.dataset.face) : -1;
+    };
+
+    host.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, angle, moved: false, t: performance.now(), lastX: e.clientX };
+      velocity = 0; clearTimeout(timer);
+    });
+    host.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        if (e.pointerType !== 'mouse' && Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+        drag.moved = true; host.setPointerCapture(e.pointerId); host.dataset.dragging = '';
+      }
+      const now = performance.now(), dt = Math.max(0.008, (now - drag.t) / 1000);
+      velocity = velocity * 0.6 + (((e.clientX - drag.lastX) * degPerPx) / dt) * 0.4;
+      drag.lastX = e.clientX; drag.t = now;
+      angle = drag.angle + dx * degPerPx; target = angle;
+      wake();
+    });
+    const endDrag = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const wasDrag = drag.moved, held = performance.now() - drag.t > 90;
+      drag = null; delete host.dataset.dragging;
+      if (wasDrag) {
+        velocity = held ? 0 : Math.max(-720, Math.min(720, velocity));
+        go(Math.round((angle + velocity * 0.32) / step) * step);
+      } else {
+        const i = faceAt(e.clientX, e.clientY);
+        if (i >= 0) go(angle - wrapDeg(i * step + angle));
+      }
+    };
+    host.addEventListener('pointerup', endDrag);
+    host.addEventListener('pointercancel', endDrag);
+    host.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; clearTimeout(timer); } });
+    host.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    host.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(Math.round(target / step) * step + (e.key === 'ArrowRight' ? -step : step));
+    });
+    host.addEventListener('focusin', () => { focused = host.matches(':focus-visible'); if (focused) clearTimeout(timer); });
+    host.addEventListener('focusout', () => { focused = false; schedule(); });
+
+    const prevBtn = document.getElementById('cylPrev');
+    const nextBtn = document.getElementById('cylNext');
+    if (prevBtn) prevBtn.addEventListener('click', () => go(Math.round(target / step) * step + step));
+    if (nextBtn) nextBtn.addEventListener('click', () => go(Math.round(target / step) * step - step));
+
+    measure();
+    draw();
+    new ResizeObserver(() => { measure(); draw(); }).observe(host);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) { wake(); schedule(); } else clearTimeout(timer);
+    }).observe(host);
   })();
   </script>
 </body>
