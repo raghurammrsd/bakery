@@ -8,8 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500;1,6..96,600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
-  <link rel="preload" as="fetch" href="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_024045_f0fa407b-052a-4711-8b6b-f4a0814440a9.mp4" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="assets/rubelle-1.mp4" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -522,9 +521,9 @@
       });
     }
 
-    /* ---------- Rubelle Assets (FULL 1080p HD from CloudFront CDN + Cache API) ---------- */
-    const V1 = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_024045_f0fa407b-052a-4711-8b6b-f4a0814440a9.mp4';
-    const V2 = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_120414_6b08c7e4-e655-4af2-9840-86e98377dbe0.mp4';
+    /* ---------- Rubelle Assets (Optimized 720p, short GOP, zero B-frames + Cache API) ---------- */
+    const V1 = 'assets/rubelle-1.mp4';
+    const V2 = 'assets/rubelle-2.mp4';
     const STILL_SRC = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_115658_f56b9fdb-2abf-43f5-bd03-04c269af288a.png';
     const still = w => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(STILL_SRC) + '&w=' + w + '&q=85';
 
@@ -951,7 +950,7 @@
      ============================================================ */
   (() => {
     'use strict';
-    const VIDEO = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_120245_5b94aaa4-af86-4b1f-a152-a309b563b1b3.mp4';
+    const VIDEO = 'assets/orchard.mp4';
     const POSTER = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261218_120109_18f5a787-4b33-4912-82c6-a4c0150fa056.png&w=1600&q=85';
     const FPS = 25, NF = 178, F0 = 20, F1 = 224, PXF = 16, VMAX = 120;
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
