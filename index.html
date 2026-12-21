@@ -735,7 +735,8 @@
         return false;
       }
 
-      if (!clip.seeking && Math.abs(clampedT - clip.v.currentTime) > 0.016) {
+      const seekStep = portrait ? 0.06 : 0.016;
+      if (!clip.seeking && Math.abs(clampedT - clip.v.currentTime) > seekStep) {
         clip.seeking = true;
         clip.v.currentTime = clampedT;
       }
@@ -755,8 +756,9 @@
       ch = cw * 9 / 16;
       stage.style.width = cw + 'px';
       stage.style.height = ch + 'px';
-      const dpr = Math.min(devicePixelRatio || 1, 1.5);
-      const bw = Math.round(Math.min(cw * dpr, 1920)), bh = Math.round(bw * 9 / 16);
+      const dpr = portrait ? 1 : Math.min(devicePixelRatio || 1, 1.5);
+      const maxBw = portrait ? 640 : 1920;
+      const bw = Math.round(Math.min(cw * dpr, maxBw)), bh = Math.round(bw * 9 / 16);
       if (stage.width !== bw || stage.height !== bh) {
         stage.width = bw; stage.height = bh; keyA = keyB = null; texASize = texBSize = ''; needDraw = true;
       }
@@ -833,15 +835,16 @@
         const k = 1;
         let cx, cy;
         if (portrait) {
-          const fx = isV2 ? .5 : (t < 2.0 ? .36 : t < 2.6 ? .36 + (t - 2.0) / .6 * .14 : .5);
+          // Center subject cleanly on narrow phones; shift slightly lower so top copy never crowds it
+          const fx = isV2 ? .5 : (t < 1.8 ? .38 : t < 2.6 ? .38 + (t - 1.8) / .8 * .12 : .5);
           cx = clamp(vw / 2 + (.5 - fx) * cw, vw - cw / 2, cw / 2);
-          cy = vh / 2;
+          cy = vh * 0.6;
         } else {
           cx = vw / 2;
           cy = vh / 2;
         }
         let tf = 'translate3d(' + (cx - cw * k / 2).toFixed(1) + 'px,' + (cy - ch * k / 2).toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
-        if (!reduced) {
+        if (!reduced && !portrait) {
           const w = 1 - ramp(s, 0, .1);
           if (w > 0) {
             const ang = 8 * Math.sin((now - t0) / 4400 * Math.PI * 2) * w;
